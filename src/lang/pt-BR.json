@@ -1,0 +1,82 @@
+{
+  "__MODULE_ID__": {
+    "use-token-image-s": "Usar imagem do Token",
+    "use-token-image-l": "Use a imagem do Token do ator ao invés da imagem comum do ator.",
+    "border-shape-s": "Forma da Borda do Retrato",
+    "border-shape-l": "Configure a forma da borda dos retratos exibidos nas mensagens de chat.",
+    "square": "Quadrado",
+    "circle": "Círculo",
+    "none": "Nenhuma",
+    "force-name-search-s": "Forçar Busca por Nome",
+    "force-name-search-l": "Se não há um ator nos dados da mensagem de chat, buscar por um ator cujo nome corresponde ao alias do interlocutor da mensagem. Essa opção é necessária para a compatibilidade com o módulo Theatre Insert.",
+    "labels": {
+      "check": "Verifica",
+      "ability": "habilidade",
+      "skill": "habilidade",
+      "checkEN": "check",
+      "abilityEN": "ability",
+      "skillEN": "skill"
+    },
+    "save": "Salvar Alterações",
+    "form": "Configuração da Imagem do Chat",
+    "form-title": "Configuração da Imagem do Chat",
+    "reset": "Restaurar Padrões",
+    "portrait-size-s": "Tamanho Imagem (px)",
+    "portrait-size-l": "Configure o tamanho da imagem de retrato nas mensagens de chat. O padrão é 36 pixels",
+    "user-color-as-border-color": "Use a cor do jogador para a borda da imagem",
+    "border-color": "Cor da borda da imagem",
+    "border-width-s": "Largura da borda da imagem (px)",
+    "border-width-l": "Configure a largura da borda da imagem. O padrão é 2 pixels",
+    "user-color-as-chat-border-color-s": "Alterar a cor da borda da mensagem",
+    "user-color-as-chat-border-color-l": "Use a cor do ator do jogador para a borda de toda a mensagem de chat",
+    "user-color-as-chat-background-color-s": "Alterar a cor do fundo da mensagem",
+    "user-color-as-chat-background-color-l": "Use a cor do ator do jogador para o plano de fundo de toda a mensagem de chat",
+    "flavor-next-to-portrait": "Exibir texto customizado do chat ao lado da Imagem",
+    "portrait-size-item-s": "Tamanho da Imagem para outras imagens (px)",
+    "portrait-size-item-l": "Configure o tamanho da imagem de retrato para qualquer outra imagem na mensagem de chat (exceto a de imagem de retrato). O padrão é 36 pixels",
+    "noTokenFound": "Nenhum token encontrado.",
+    "noSceneFound": "Nenhuma cena encontrada.",
+    "notInSight": "{name} não está em nenhum lugar para ser visto.",
+    "checkScene": "Verifique a cena '{sceneName}'.",
+    "genericName": "Esta criatura",
+    "instructionsTitle": "Controles de link de chat de token",
+    "gmClick": "Clique: selecione",
+    "gmCtrlClick": "Control + clique: adicionar/remover selecão",
+    "gmCtrlShiftClick": "Control + Shift + clique: adicionar/remover alvo",
+    "playerClick": "Clique: selecionar/alvo",
+    "playerCtrlClick": "Control + clique: adicionar/remover selecão/alvo",
+    "playerCtrlShiftClick": "Control + Shift + clique: adicionar/remover alvo",
+    "shiftClick": "Shift + clique: alvo",
+    "doubleClick": "Clique duas vezes: deslocar para",
+    "from": "De",
+    "whisper": "Sussurrar",
+    "settings": {
+      "useTokenImage": {
+        "name": "Usar imagem de token",
+        "hint": "Use a imagem do Token do ator em vez da imagem padrão do ator."
+      },
+      "doNotUseTokenImageWithSpecificType": {
+        "name": "Não use Imagem de Token com o seguinte tipo de atores (por exemplo, personagem, PdM. separados pelo caractere ',')",
+        "hint": "Lembre-se de que o tipo de ator diferencia maiúsculas de minúsculas. Faz sentido apenas com a configuração 'Usar imagem de token' definida como verdadeira"
+      },
+      "portraitSize": {
+        "name": "Tamanho Retrato (px)",
+        "hint": "Configure o tamanho da imagem de retrato nas mensagens de chat. O padrão é 36 pixels"
+      },
+      "portraitSizeItem": {
+        "name": "Tamanho do retrato para outras imagens (px)",
+        "hint": "Configure o tamanho da imagem de retrato para qualquer outra imagem na mensagem de chat (exceto a de retrato). O padrão é 36 pixels"
+      },
+      "borderShape": {
+        "name": "Forma de Borda do Retrato",
+        "hint": "Configure a forma da borda dos retratos exibidos nas mensagens de chat. Definir como Nenhum desativa outras opções de borda",
+        "choice": {
+          "square": "quadrado",
+          "circle": "circular",
+          "none": "nenhum"
+        }
+      }
+    },
+    "form-hint": "Abrir a janela de configuração. Atualiza a página atual ao salvar"
+  }
+}

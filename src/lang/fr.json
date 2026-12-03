@@ -1,0 +1,293 @@
+{
+  "__MODULE_ID__": {
+    "save": "Enregistrer les modifications",
+    "reset": "Réinitialiser les valeurs par défaut",
+    "use-token-image-s": "Utiliser l'image du token",
+    "portrait-size-s": "Taille du portrait (px)",
+    "form-title": "Configuration du portrait de conversation",
+    "square": "Carré",
+    "circle": "Cercle",
+    "none": "Aucun",
+    "border-color": "Couleur de la bordure du portrait",
+    "border-width-s": "Largeur de la bordure du portrait (px)",
+    "user-color-as-chat-background-color-s": "Changer la couleur de l'arrière-plan du message",
+    "user-color-as-chat-background-color-l": "Utilisez la couleur du joueur de l'acteur pour l'arrière-plan de l'ensemble du message de discussion",
+    "noTokenFound": "Aucun token trouvé.",
+    "noSceneFound": "Aucune scène trouvée.",
+    "checkScene": "Vérifiez la scène '{sceneName}'.",
+    "gmCtrlClick": "Contrôle+clic : ajouter/supprimer la sélection",
+    "playerClick": "Cliquez : sélectionner/cibler",
+    "playerCtrlShiftClick": "Contrôle+maj+clic : ajouter/supprimer une cible",
+    "shiftClick": "Shift+clic : cible",
+    "doubleClick": "Double-clic : panoramique sur",
+    "from": "De",
+    "whisper": "Murmure",
+    "settings": {
+      "useTokenImage": {
+        "name": "Utiliser l'image du token",
+        "hint": "Utiliser l'image du token de l'acteur au lieu de l'image standard de l'acteur."
+      },
+      "portraitSize": {
+        "name": "Taille du portrait (px)",
+        "hint": "Configurez la taille de l'image portrait sur les messages de chat. La valeur par défaut est 36 px"
+      },
+      "useUserColorAsBorderColor": {
+        "name": "Utiliser la couleur du joueur pour la bordure du portrait",
+        "hint": " "
+      },
+      "borderColor": {
+        "hint": " ",
+        "name": "Couleur de la bordure du portrait"
+      },
+      "useUserColorAsChatBorderColor": {
+        "name": "Modifier la couleur de la bordure du message",
+        "hint": "Utiliser la couleur du joueur de l'acteur pour la bordure de l'ensemble du message de discussion"
+      },
+      "textSizeName": {
+        "hint": "Taille du texte du nom sur le chat (px), la valeur 0 désactive ce paramètre",
+        "name": "Taille du texte du nom sur la discution (px)"
+      },
+      "displaySetting": {
+        "choice": {
+          "allCards": "Affecter chaque message.",
+          "selfAndGM": "Affecter ses propres messages et ceux du MJ.",
+          "self": "N'affecte que ses propres messages.",
+          "gm": "N'affecte que les messages du MJ.",
+          "none": "N'affecte aucun message.",
+          "player": "Affecte seulement les message du joueur."
+        },
+        "name": "Paramètres d'affichage",
+        "hint": "Configurez les messages qui doivent recevoir un style personnalisé et ceux qui doivent être laissés par défaut. Pour modifier ces paramètres, vous devrez peut-être rafraîchir votre fenêtre."
+      },
+      "displayUnknown": {
+        "choice": {
+          "allCards": "Affecter chaque message.",
+          "selfAndGM": "Affecter ses propres messages et ceux du MJ.",
+          "self": "N'affecte que ses propres messages.",
+          "gm": "N'affecte que les messages du MJ.",
+          "player": "Affecte seulement les message du joueur.",
+          "none": "N'affecte aucun message.",
+          "onlyNpc": "Affecter PNJ messages (besoin d'un système compatible avec le type 'PNJ' comme D&D5)."
+        },
+        "name": "Affichage inconnu",
+        "hint": "Configurez les messages qui doivent recevoir le style personnalisé \"inconnu\" et ceux qui doivent être laissés par défaut. Pour modifier ces paramètres, vous devrez peut-être rafraîchir votre fenêtre."
+      },
+      "useTokenName": {
+        "hint": "Si vrai, force à utiliser le nom du token de l'acteur au lieu du nom standard de l'acteur.",
+        "name": "Utiliser le nom du token"
+      },
+      "displaySettingOTHER": {
+        "hint": "Configurer un style personnalisé pour le message de type AUTRES",
+        "name": "Afficher le message de discussion de type AUTRES"
+      },
+      "displaySettingOOC": {
+        "name": "Afficher un message de discussion de type OOC",
+        "hint": "Configurer un style personnalisé pour les messages de type OOC"
+      },
+      "displaySettingIC": {
+        "hint": "Configurer un style personnalisé pour les messages de type IC",
+        "name": "Afficher le message de discussion de type IC"
+      },
+      "displaySettingEMOTE": {
+        "hint": "Configurer le style personnalisé pour le message de type EMOTE",
+        "name": "Afficher le message de conversation de type EMOTE"
+      },
+      "displaySettingWHISPER": {
+        "name": "Afficher le message de conversation de type MURMURER",
+        "hint": "Configurer le style personnalisé pour le message de type MURMURER"
+      },
+      "displayMessageTag": {
+        "name": "Ajoute une balise textuelle aux messages de discussion",
+        "hint": "Ajout d'une balise textuelle aux messages de discussion pour identifier facilement si le message est un chuchotement, un jet caché ou un jet personnel à côté de l'horodatage"
+      },
+      "useImageReplacer": {
+        "name": "Utiliser la fonction de remplacement d'image",
+        "hint": "Certaines personnes n'aiment pas les images de l'Image Replacer ; vous pouvez maintenant désactiver cette fonction"
+      },
+      "disablePortraitForAliasGmMessage": {
+        "name": "Désactiver le portrait de discution si l'alias du message de chat provient d'un MJ",
+        "hint": "Si l'option est activée, chaque message de discussion effectué avec un alias référencé à un MJ n'appliquera pas le mécanisme de portrait de discussion"
+      },
+      "setUpPortraitForAliasGmMessage": {
+        "name": "Configurer une image spécifique si l'alias du message de chat provient d'un MJ",
+        "hint": "S'il est activé, l'image sélectionnée sera utilisée pour chaque message de discussion effectué avec un alias référencé à un MJ. Si l'option \"Désactiver le portrait du discussion si l'alias du message de discussion est celui d'un MJ\" est activée, ce paramètre sera ignoré"
+      },
+      "doNotUseTokenImageWithSpecificType": {
+        "name": "Ne pas utiliser l'image du token avec les types d'acteurs suivants (par exemple, personnage, pnj, etc. séparés par le caractère ',')",
+        "hint": "Ne pas oublier que le type d'acteur est sensible à la casse. N'a de sens que si le paramètre 'Utiliser l'image du token' est utilisé"
+      },
+      "portraitSizeItem": {
+        "name": "Taille du portrait pour les autres images (px)",
+        "hint": "Configurez la taille de l'image portrait pour toute autre image du message de chat (autre que l'image portrait). La valeur par défaut est 36 px"
+      },
+      "borderShape": {
+        "name": "Forme de la bordure du portrait",
+        "hint": "Configurer la forme de la bordure des portraits affichés sur les messages de la conversation. Définir cette option sur Aucun désactive les autres options",
+        "choice": {
+          "square": "carré",
+          "circle": "cercle",
+          "none": "aucun"
+        }
+      },
+      "borderWidth": {
+        "name": "Largeur de la bordure du portrait (px)",
+        "hint": "Configurer la largeur de la bordure du portrait. Valeur par défaut : 2 px"
+      },
+      "useUserColorAsChatBackgroundColor": {
+        "name": "Modifier la couleur de l'arrière-plan du message",
+        "hint": "Utiliser la couleur du joueur de l'acteur pour l'arrière-plan de l'ensemble du message de discussion"
+      },
+      "flavorNextToPortrait": {
+        "hint": " ",
+        "name": "Afficher le contenu du texte de la discussion à côté du portrait"
+      },
+      "hoverTooltip": {
+        "name": "Afficher les instructions de l'info-bulle de survol",
+        "hint": "Affichez les instructions du lien de discussion du token dans une infobulle lorsque vous passez la souris sur le nom d'un intervenant."
+      },
+      "useAvatarImage": {
+        "name": "Utiliser l'image de l'avatar du joueur",
+        "hint": "Utiliser l'image de l'avatar du joueur : Utiliser l'image du token du joueur au lieu de l'image standard Token/Acteur. Note : si vrai, ignorez la première option si un avatar est trouvé ou sinon revenez à l'image standard acteur/token."
+      },
+      "displayPlayerName": {
+        "name": "Affiche le nom du joueur sous le nom de l'acteur",
+        "hint": "Affiche le nom du joueur en dessous du nom de l'acteur pour tout message IC. EST \"DESSOUS\" ET NON \"À CÔTÉ\" POUR MIEUX GÉRER LES LONGS NOMS. ATTENTION : Si vous utilisez \"Illandril's Chat Enhancements\" vous n'avez probablement pas besoin de ceci."
+      },
+      "customStylingMessageSystem": {
+        "name": "Configurer le style personnalisé pour le système actuel.",
+        "hint": "Configurer un style personnalisé supplémentaire sur le message avec le langage CSS basé sur les retours de la communauté, c'est un effort de la communauté pour tous ceux qui ne connaissent pas le langage css (note : remplace toute autre propriété antérieure). Si les paramètres 'Setup additional custom styling on the text chat message' ou 'Setup additional custom styling on the image prepend the text chat message' sont utilisés (pas de texte vide), cette option, même si elle est vraie, est ignorée pour les éléments html concernés."
+      },
+      "customStylingMessageText": {
+        "hint": "Définissez un style personnalisé supplémentaire pour le texte du message de discussion avec le langage CSS (notez qu'il remplace toute autre propriété antérieure)",
+        "name": "Configurer un style personnalisé supplémentaire sur le message de discussion textuel"
+      },
+      "applyPreCreateChatMessagePatch": {
+        "name": "Appliquer le correctif pour 'PreCreateChatMessage'. ",
+        "hint": "Attention : si vous l'activez, il essaie de corriger certains problèmes de midi-qol, cub, dnd5e helper ecc. mais peut causer une incompatibilité avec d'autres modules."
+      },
+      "forceNameSearch": {
+        "name": "Forcer la recherche du nom",
+        "hint": "S'il n'y a pas d'Acteur correspondant aux données du message de discussion, rechercher un acteur dont le nom correspond à celui du message. Cette option est nécessaire pour la compatibilité avec le module Theatre Insert."
+      },
+      "displayUnknownPlaceHolderItemIcon": {
+        "name": "Emplacement pour l'étiquette de l'icône d'élément inconnu",
+        "hint": "Emplacement pour l'icône d'élément inconnu de l'étiquette par défaut est 'modules/chat-portrait/assets/inv-unidentified.png' dépend du paramètre 'Afficher inconnu'"
+      },
+      "displaySettingROLL": {
+        "name": "Afficher le message de discussion de type ROLL",
+        "hint": "Configurer le style personnalisé pour le message de type ROLL"
+      },
+      "displaySettingWhisperToOther": {
+        "name": "Afficher le message de discussion ou chuchoter à l'autre",
+        "hint": "Configuration d'un style personnalisé pour le message de chuchotement à l'autre"
+      },
+      "customStylingMessageImage": {
+        "name": "Configuration d'un style personnalisé supplémentaire sur l'image avant le texte du message de discussion",
+        "hint": "Configurez un style personnalisé supplémentaire sur l'image ajoutez au message de discussion textuel au message de discussion avec le langage CSS (notez qu'il remplace toute autre propriété précédente)"
+      },
+      "displayMessageTagNextToName": {
+        "name": "Afficher la balise textuelle, mais à côté du nom au lieu de l'horodatage",
+        "hint": "Ce paramètre n'a de sens que si l'option \"Ajoute une étiquette textuelle aux messages de discussion\" est activée, car elle annule la position de l'étiquette et la place à côté du nom plutôt que de l'horodatage de discussion"
+      },
+      "useImageReplacerDamageType": {
+        "name": "Utiliser Image Replacer pour la fonction \"Type de dégâts\"",
+        "hint": "Certaines personnes n'aiment pas les images de l'Image Replacer pour le \"type de dégâts\" ; vous pouvez désormais désactiver cette fonction"
+      },
+      "applyOnCombatTracker": {
+        "name": "Appliquer le portrait de discussion sur le \"Combat tracker\"",
+        "hint": "Appliquez la récupération de l'image sur le traqueur de combat. Note : si vous êtes un MJ et que le combattant n'appartient pas à un joueur, l'option 'Utiliser l'image du token' est quand même activée"
+      },
+      "displayUnknownPlaceHolderActorName": {
+        "name": "Emplacement pour l'étiquette inconnue Nom de l'acteur",
+        "hint": "Emplacement pour l'étiquette \"Inconnu\" Le nom de l'acteur est par défaut \"Acteur inconnu\", en fonction du paramètre \"Afficher inconnu\""
+      },
+      "displayUnknownPlaceHolderItemName": {
+        "name": "Emplacement pour l'étiquette nom de l'élément inconnu",
+        "hint": "Emplacement pour le nom de l'élément inconnu de l'étiquette par défaut est «Élément inconnu» dépend du paramètre «Afficher un élément inconnu»"
+      },
+      "enableSpeakAs": {
+        "hint": "Une intégration du module \"Parler en tant que...\"",
+        "name": "Activer la fonction \"Parler en tant que...\" intégrée"
+      },
+      "enableSpeakingAs": {
+        "name": "Activer la fonction \"Parler en tant que\" intégrée",
+        "hint": "Une intégration du module \"Parler comme\""
+      },
+      "speakingAsWarningCharacters": {
+        "name": "[SEULEMENT AVEC \"la fonction 'Parler comme' intégrée activée] Avertissement si vous parlez avec des caractères spéciaux",
+        "hint": "Illumine la fenêtre de conversation si vous utilisez des caractères réservés tel que \"parenthèses\" ou d'autres caractères de votre choix lorsque vous parle en dehors de votre personnage. Si le réglage est vide, aucun avertissement ne sera donné. Cela utilise les regex."
+      },
+      "disableChatPortrait": {
+        "name": "Désactiver le portrait de la conversation",
+        "hint": "Si vous n'avez pas besoin du portrait de la conversation généré par ce module parce que le système que vous utilisez le prend déjà en charge."
+      }
+    },
+    "setting": {
+      "reset": {
+        "label": "Remettre les Réglages Par Défaut",
+        "name": "Réinitialiser les paramètres par défaut",
+        "hint": "Cela réinitialisera tous les paramètres par défaut du système de jeu actif."
+      },
+      "debug": {
+        "name": "Activer le débogage",
+        "label": "Imprime les messages de débogage sur la console",
+        "hint": " "
+      }
+    },
+    "dialogs": {
+      "resetsettings": {
+        "confirm": "Réinitialiser les paramètres du module",
+        "cancel": "Annuler",
+        "title": "Réinitialiser les paramètres du module",
+        "content": "Êtes-vous sûr de vouloir réinitialiser tous les réglages du module aux valeurs par défaut du système actuel ? <strong>NE PEUT PAS ÊTRE ANNULÉ !</strong>"
+      },
+      "nosystemfound": {
+        "title": "Système non reconnu",
+        "content": "Ce système n'est actuellement pas entièrement pris en charge. Cela signifie que le module ne sait pas comment traiter au mieux les éléments de ce système, mais qu'il peut encore fonctionner de manière limitée.<br><br>Vous pouvez configurer les paramètres du module vous-même, mais cela nécessite un peu de connaissances techniques.<br><br>Si vous avez des questions, envoyez un message à <strong>Wasp#2005</strong> sur le discord Foundry."
+      },
+      "systemfound": {
+        "title": "Système reconnu",
+        "confirm": "Appliquer les valeurs par défaut du système",
+        "content": "Ce système n'était auparavant pas pris en charge, mais dans une mise à jour récente, il a été ajouté comme système pris en charge !<br><br>Voulez-vous charger les paramètres de pile d'objets par défaut de ce système ?"
+      }
+    },
+    "labels": {
+      "check": "vérifier",
+      "skill": "compétence",
+      "checkEN": "vérifier",
+      "skillEN": "compétence",
+      "ability": "capacité",
+      "abilityEN": "capacité"
+    },
+    "form-hint": "Ouvre la fenêtre de configuration. Rafraîchit la page actuelle lors de la sauvegarde",
+    "use-token-image-l": "Utilisez l'image du token de l'acteur au lieu de l'image standard de l'acteur.",
+    "border-shape-s": "Forme de la bordure du portrait",
+    "user-color-as-border-color": "Utiliser la couleur du joueur pour la bordure du portrait",
+    "border-width-l": "Configurer la largeur de la bordure du portrait. La valeur par défaut est de 2 px",
+    "user-color-as-chat-border-color-s": "Modifier la couleur de la bordure du message",
+    "user-color-as-chat-border-color-l": "Utilisez la couleur du joueur de l'acteur pour la bordure de l'ensemble du message de conversation",
+    "portrait-size-item-s": "Taille du portrait pour les autres images (px)",
+    "portrait-size-item-l": "Configurez la taille de l'image portrait pour toute autre image du message de chat (autre que l'image portrait). La valeur par défaut est 36 px",
+    "genericName": "Cette créature",
+    "gmClick": "Cliquez : sélectionnez",
+    "gmCtrlShiftClick": "Contrôle+maj+clic : ajouter/supprimer une cible",
+    "playerCtrlClick": "Contrôle+clic : ajouter/supprimer la cible",
+    "form": "Configuration du portrait de conversation",
+    "portrait-size-l": "Configurez la taille de l'image du portrait sur les messages de conversation. Valeur par défaut : 36 px",
+    "border-shape-l": "Configurez la forme de la bordure des portraits affichés sur les messages de conversation. Régler sur Aucun désactive les autres options de bordure",
+    "flavor-next-to-portrait": "Afficher le contenu textuel de la conversation à côté du portrait",
+    "force-name-search-s": "Recherche du nom forcée",
+    "force-name-search-l": "S'il n'y a pas d'Acteur correspondant aux données du message de discussion, rechercher un acteur dont le nom correspond à l'alias de celui qui prononce message. Cette option est nécessaire pour la compatibilité avec le module 'Theatre Insert'.",
+    "notInSight": "{name} est introuvable.",
+    "instructionsTitle": "Contrôles des liens du token de discussion",
+    "unlocked": "Rien ne vous empêche de parler en tant que ce personnage.",
+    "locked": "{module} vous a verrouillé sur cet orateur.",
+    "self-locked": "Vous vous êtes verrouillé pour parler hors votre personnage.",
+    "buttonHint": "Cliquez pour parler en dehors du personnage pour le message suivant. Double-cliquez pour continuer ainsi jusqu'à ce que vous cliquiez à nouveau.",
+    "speakingAs": {
+      "buttonHint": {
+        "warning": "Vous êtes en train d'utiliser les caractères ({characters}) lorsque vous parlez hors de votre personnage ! Ne voulez-vous pas plutôt parler en tant que personnage ?"
+      }
+    }
+  }
+}

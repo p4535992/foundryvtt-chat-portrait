@@ -1,0 +1,365 @@
+{
+  "schemaVersion": 1,
+  "repository": "p4535992/foundryvtt-module-template",
+  "ref": "main",
+  "reviewedOn": "2026-12-03",
+  "files": [
+    {
+      "path": ".editorconfig",
+      "gitBlobSha": "a9ed98dd10a5da1e1d01c6d3149c5d4b68726d64"
+    },
+    {
+      "path": ".gitattributes",
+      "gitBlobSha": "513aefdda502539f62ea5c7c6e1f2235a1779bc4"
+    },
+    {
+      "path": ".github/FUNDING.yml",
+      "gitBlobSha": "5dae04d4539a550c25abb59a12e5c4320ce2fe47"
+    },
+    {
+      "path": ".github/RELEASE_TEMPLATE.md",
+      "gitBlobSha": "a8050627c7eac5263130193b4e10373a56027c73"
+    },
+    {
+      "path": ".github/workflows/check.yml",
+      "gitBlobSha": "629d33c14bd09a1aa43e9cff2e81e92973e0f6dd"
+    },
+    {
+      "path": ".github/workflows/release.yml",
+      "gitBlobSha": "9f7104550f4c7ab97cc24a6eaf886e4956a67527"
+    },
+    {
+      "path": ".gitignore",
+      "gitBlobSha": "17ef16e8e4219237ada15be8e3dd16cc5ca9b3e4"
+    },
+    {
+      "path": ".nvmrc",
+      "gitBlobSha": "a45fd52cc5891570d6299fab38643103c3955474"
+    },
+    {
+      "path": ".prettierignore",
+      "gitBlobSha": "fb2f4c910cf9087e33f75a5408d0b665b6f9319a"
+    },
+    {
+      "path": ".prettierrc.json",
+      "gitBlobSha": "c3c040ce887e69786f081b4fd3ac7dc124e1d229"
+    },
+    {
+      "path": "AGENTS.md",
+      "gitBlobSha": "ec75cd22497560f924dfec982db0414a0d0181a1"
+    },
+    {
+      "path": "CHANGELOG.md",
+      "gitBlobSha": "8cf8f008cc868afecb8198cc3318feaa0e18ab9f"
+    },
+    {
+      "path": "LICENSE",
+      "gitBlobSha": "c7fdb0537c9a008b6ea443a6511a389f4d00c5be"
+    },
+    {
+      "path": "README.md",
+      "gitBlobSha": "cdc66c4f451ee548cf6f016d8c9fe62a01fd5786"
+    },
+    {
+      "path": "build/README.md",
+      "gitBlobSha": "4a9808d0ee12898aa74d354f8c9e34c558fc3996"
+    },
+    {
+      "path": "build/build.js",
+      "gitBlobSha": "c5c279f13499a5bb2c8a8f27d05e1a350aa63c51"
+    },
+    {
+      "path": "build/check-dist.js",
+      "gitBlobSha": "e9339ef692cdae1e5312dec9d939e5eb0182a275"
+    },
+    {
+      "path": "build/check-source.js",
+      "gitBlobSha": "c0b5516c5265d54f77f62798a6543f3ed38125d6"
+    },
+    {
+      "path": "build/clean.js",
+      "gitBlobSha": "fb1613a5268d1557b44ee208833e99888725715a"
+    },
+    {
+      "path": "build/config.js",
+      "gitBlobSha": "e369f2fb76250f2b8c2f4d9eee711b100ac47aeb"
+    },
+    {
+      "path": "build/foundry.js",
+      "gitBlobSha": "867e22155f2edc700b4f2d170afe08bfe6efcad4"
+    },
+    {
+      "path": "build/identity.js",
+      "gitBlobSha": "b66e338c543b5c92807363fc9f8b59d56174dcdc"
+    },
+    {
+      "path": "build/link.js",
+      "gitBlobSha": "8b722524f6a4ef7bbe643954a2b564dac4eced0c"
+    },
+    {
+      "path": "build/packs.js",
+      "gitBlobSha": "4176e73c2ca75e97868bf61cb03b25403cbd2e10"
+    },
+    {
+      "path": "build/publish-release.js",
+      "gitBlobSha": "1635e220b724431a131f9ffd9e2a347630fc24f7"
+    },
+    {
+      "path": "build/release.js",
+      "gitBlobSha": "e63dbec1d126e88a99bb5d7c5dc426e6093ab75d"
+    },
+    {
+      "path": "build/rename.js",
+      "gitBlobSha": "797c79a9b6e0cd2af21e830b40e2925df5723c24"
+    },
+    {
+      "path": "build/types.js",
+      "gitBlobSha": "0daa3400d2bf9ab87177e797eac0e73ff7a6d33e"
+    },
+    {
+      "path": "build/upstream.js",
+      "gitBlobSha": "eaabdf4f977fe4778f2ee5822368e2c3e31be143"
+    },
+    {
+      "path": "build/verify-package.js",
+      "gitBlobSha": "aa558bdfba23d13257c3d9f5eadb302c47fa9ce7"
+    },
+    {
+      "path": "build/zip.js",
+      "gitBlobSha": "020fe62bbd0a07f3291d3e1d6cd09cb466a6f41a"
+    },
+    {
+      "path": "eslint.config.js",
+      "gitBlobSha": "f5fee570b31a00588738e5eed8e92e69561433e7"
+    },
+    {
+      "path": "foundryconfig.example.json",
+      "gitBlobSha": "5489f71166fcb8e8d2203724830aea316ed3a2bb"
+    },
+    {
+      "path": "jsconfig.json",
+      "gitBlobSha": "488b87653921296e01a8c19863e311ea85647313"
+    },
+    {
+      "path": "jsconfig.validation.json",
+      "gitBlobSha": "0685c6865da8280b2590959412e4b27eb9d58137"
+    },
+    {
+      "path": "package-lock.json",
+      "gitBlobSha": "21b8e67071cfb922f30b0f97befe3ac15638232b"
+    },
+    {
+      "path": "package.json",
+      "gitBlobSha": "487657c90ff5b1cda43c3b41d05b2e185599b816"
+    },
+    {
+      "path": "src/assets/module-icon.svg",
+      "gitBlobSha": "a29c829f37f593a83933858ab9dcf964210c6326"
+    },
+    {
+      "path": "src/lang/en.json",
+      "gitBlobSha": "00693da75e05eb7bfc5e09da0e86a5024e82a186"
+    },
+    {
+      "path": "src/module.js",
+      "gitBlobSha": "263e351c9f6354fba3c9ebe1fcf4f2e33eef405c"
+    },
+    {
+      "path": "src/module.json",
+      "gitBlobSha": "8d858e5241dad448a87d003f3b008aae69f4b489"
+    },
+    {
+      "path": "src/scripts/api.js",
+      "gitBlobSha": "593b4c32ef0ff04966b85083d5419963a7ec67a2"
+    },
+    {
+      "path": "src/scripts/applications/module-settings.js",
+      "gitBlobSha": "07265631df56aa8760230fcc08daa27e8f157e2d"
+    },
+    {
+      "path": "src/scripts/constants.js",
+      "gitBlobSha": "32b1f301c01ccf6a855f6b8518566394b4007477"
+    },
+    {
+      "path": "src/scripts/handlebars-helpers.js",
+      "gitBlobSha": "fca17967f81520156d828967923bf7bcb81d1909"
+    },
+    {
+      "path": "src/scripts/hooks/index.js",
+      "gitBlobSha": "e8eff99b85dd9b5c011aa376ba8992d0e245b9fc"
+    },
+    {
+      "path": "src/scripts/hooks/init.js",
+      "gitBlobSha": "1d1b50ec8a5dd974b79ef29c0c56d969cfa7503c"
+    },
+    {
+      "path": "src/scripts/hooks/ready.js",
+      "gitBlobSha": "a000cc8012c22edfd3ecdebb3d32d91f54d5b057"
+    },
+    {
+      "path": "src/scripts/hooks/setup.js",
+      "gitBlobSha": "a37adb3d07674f229f5447cc90bcaddab853c0c8"
+    },
+    {
+      "path": "src/scripts/lib/libwrapper-shim.js",
+      "gitBlobSha": "4676c2859a8e73ce2f4d8260400f34b2cc66f9c1"
+    },
+    {
+      "path": "src/scripts/logger.js",
+      "gitBlobSha": "96d79be2c3ba833a766e75bfc71e3a89506eec75"
+    },
+    {
+      "path": "src/scripts/module-registry.js",
+      "gitBlobSha": "f8b84d53c37e5a8c0b53b43ebfc0d6741ddd5218"
+    },
+    {
+      "path": "src/scripts/settings.js",
+      "gitBlobSha": "43e1909dd64700859778af92eb1e64dae8f31623"
+    },
+    {
+      "path": "src/scripts/socket/handlers.js",
+      "gitBlobSha": "c04cdbd42d4c322588d1e5fee3858fef530bad40"
+    },
+    {
+      "path": "src/scripts/socket/module-socket.js",
+      "gitBlobSha": "79df15450082322221ba12fd7d13216108e11e91"
+    },
+    {
+      "path": "src/scripts/socket/socketlib-proxy.js",
+      "gitBlobSha": "3a4e7385add865cf8a70db3fef9f2bedb226b40b"
+    },
+    {
+      "path": "src/scripts/types.js",
+      "gitBlobSha": "b2b40fd960514168e8176d977f682e0f38d092ae"
+    },
+    {
+      "path": "src/scripts/wrappers.js",
+      "gitBlobSha": "80ac79b1b7653ee8ce4747ab709d670b867b37f3"
+    },
+    {
+      "path": "src/styles/module.scss",
+      "gitBlobSha": "6a1472c25c8bd4703b205dceaac73af5519c3883"
+    },
+    {
+      "path": "src/templates/module-settings.hbs",
+      "gitBlobSha": "4be285bd2fd1afb19138b0256eba500a38cde1e9"
+    },
+    {
+      "path": "tests/build-tools.test.js",
+      "gitBlobSha": "e06589d31a8faeba7ebb0b11cc5b0f1ce438e36f"
+    },
+    {
+      "path": "tests/identity.test.js",
+      "gitBlobSha": "0b7512938e97ceb4fd30544484d4ff65aa3c7c13"
+    },
+    {
+      "path": "tests/module-registry.test.js",
+      "gitBlobSha": "d4a7c59be813f567578e45c73954f8b459dfaa52"
+    },
+    {
+      "path": "tests/publish-release.test.js",
+      "gitBlobSha": "004f1716c2dc4b135a23b821363ea95160d8573c"
+    },
+    {
+      "path": "tests/release.test.js",
+      "gitBlobSha": "11b6801304b40983e4a56fab8f2d839dbf655689"
+    },
+    {
+      "path": "tests/runtime.test.js",
+      "gitBlobSha": "f368a00fdd3663562bb9b5f6524ef52b4140516d"
+    },
+    {
+      "path": "tests/socket.test.js",
+      "gitBlobSha": "ff10733850b1d70be966bebffa613d4b20fe4416"
+    },
+    {
+      "path": "tests/socketlib-proxy.test.js",
+      "gitBlobSha": "f0a6fd82e0059fa8a892bd70a194d358d658be03"
+    },
+    {
+      "path": "tests/types/consumer.js",
+      "gitBlobSha": "f4e244f49878862dde0f689e2bce10198650205b"
+    },
+    {
+      "path": "typedoc.json",
+      "gitBlobSha": "b277d499762f75c6d5e063ff43e98fd5828015e0"
+    },
+    {
+      "path": "vite.config.js",
+      "gitBlobSha": "6c067e486d6b7b48ddb5d2d4939c2e11a5a3feb0"
+    }
+  ],
+  "actionPins": [
+    {
+      "repository": "actions/checkout",
+      "tag": "v7",
+      "sha": "3d3c42e5aac5ba805825da76410c181273ba90b1",
+      "verifiedOn": "2026-11-19"
+    },
+    {
+      "repository": "actions/setup-node",
+      "tag": "v7",
+      "sha": "949feb2413d6458794dcd2491c4babbbce0c15c1",
+      "verifiedOn": "2026-11-19"
+    },
+    {
+      "repository": "actions/upload-artifact",
+      "tag": "v7.0.2",
+      "sha": "cf430e030ddbb5b0abf93d22962f4752f3646cd9",
+      "verifiedOn": "2026-11-19"
+    },
+    {
+      "repository": "actions/download-artifact",
+      "tag": "v8.0.2",
+      "sha": "9000827ccba6bdab643e8b6fd33ac0654aef8333",
+      "verifiedOn": "2026-11-19"
+    }
+  ],
+  "localAdditions": [
+    {
+      "localPaths": [
+        "src/scripts/api.js",
+        "src/scripts/module-registry.js",
+        "src/scripts/applications/module-settings.js",
+        "src/templates/module-settings.hbs"
+      ],
+      "decision": "Original ModuleApi readiness and status contract, reusable client-debug settings application, and guarded runtime socket alias preserving serialized manifest data."
+    },
+    {
+      "localPaths": [
+        "src/scripts/socket/module-socket.js",
+        "src/scripts/socket/handlers.js"
+      ],
+      "decision": "Original native Foundry 14 query adapter with namespaced registration, canonical caller context, explicit authorization, QUERY_USER checks, and unchanged multi-user settled results. No socketlib implementation is copied or required.",
+      "references": [
+        "https://foundryvtt.com/api/v14/variables/CONFIG.queries.html",
+        "https://foundryvtt.com/api/v14/classes/foundry.documents.User.html#query",
+        "https://foundryvtt.com/api/v14/classes/foundry.documents.User.html#queryMany",
+        "https://foundryvtt.com/api/v14/classes/foundry.documents.collections.Users.html#activeGM",
+        "https://foundryvtt.com/api/v14/variables/CONST.USER_PERMISSIONS.html"
+      ]
+    },
+    {
+      "localPaths": [
+        "build/identity.js",
+        "build/rename.js"
+      ],
+      "decision": "Original validation of the three authored identity files, structural language-root transformation, and targeted renaming with generated lockfile metadata."
+    },
+    {
+      "localPaths": [
+        "src/scripts/socket/socketlib-proxy.js",
+        "wiki/socketlib-migration.md"
+      ],
+      "decision": "Original opt-in adapter for documented socketlib instance methods over ModuleSocket: variadic arguments, local handler-reference lookup, awaited single-user results including undefined, non-blocking broadcasts with error reporting, explicit caller authorization, and ownership-guarded cleanup. API contracts were reviewed without copying socketlib implementation code or emulating its globals, factories, events, protocol, or error classes.",
+      "references": [
+        "https://github.com/farling42/foundryvtt-socketlib/blob/develop/README.md",
+        "https://github.com/farling42/foundryvtt-socketlib/blob/develop/src/socketlib.js",
+        "https://foundryvtt.com/api/v14/variables/CONFIG.queries.html",
+        "https://foundryvtt.com/api/v14/classes/foundry.documents.User.html#query",
+        "https://foundryvtt.com/api/v14/classes/foundry.documents.User.html#queryMany"
+      ]
+    }
+  ],
+  "reviewedCommit": "fccac9c79d5cc3ba3a327fb2afb4a1d79937a8ba"
+}

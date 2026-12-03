@@ -1,0 +1,16 @@
+{
+  "entryPoints": ["src", "build", "vite.config.js", "eslint.config.js", "tests/*.test.js"],
+  "entryPointStrategy": "expand",
+  "tsconfig": "jsconfig.json",
+  "out": ".generated/reference",
+  "name": "Chat Portrait developer reference",
+  "readme": "build/README.md",
+  "githubPages": false,
+  "treatWarningsAsErrors": true,
+  "disableSources": true,
+  "validation": {
+    "notDocumented": true
+  },
+  "requiredToBeDocumented": ["Class", "Function", "Method", "Accessor"],
+  "exclude": ["src/scripts/portrait/**"]
+}

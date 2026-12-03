@@ -1,0 +1,173 @@
+{
+  "__MODULE_ID__": {
+    "form": "Chat Portrait Konfiguration",
+    "form-title": "Chat Portrait Konfiguration",
+    "form-hint": "Öffnet das Einstellungsmenü. Aktuelle Seite wird beim Speichern neu geladen",
+    "save": "Änderungen speichern",
+    "reset": "Auf Standardwerte zurücksetzen",
+    "use-token-image-s": "Benutze das Token-Bild",
+    "use-token-image-l": "Benutze das Token-Bild des Aktors anstelle des Standardbilds des Aktors.",
+    "portrait-size-s": "Portraitgröße (px)",
+    "portrait-size-l": "Ändert die Größe des Portraits in den Chat-Nachrichten. Standard sind 36 px",
+    "border-shape-s": "Portraitrahmenform",
+    "border-shape-l": "Ändert die Form des Rahmens des Portraits in den Chat-Nachrichten. Der Wert 'Keine' deaktiviert alle weiteren Rahmenoptionen",
+    "square": "Quadrat",
+    "circle": "Kreis",
+    "none": "Keine",
+    "user-color-as-border-color": "Benutze Spielerfarben für den Portraitrahmen",
+    "border-color": "Portraitrahmenfarbe",
+    "border-width-s": "Portraitrahmenbreite (px)",
+    "border-width-l": "Ändert die Portraitrahmenbreite. Standard sind 2 px",
+    "user-color-as-chat-border-color-s": "Ändert die Farbe des Nachrichtenrahmens",
+    "user-color-as-chat-border-color-l": "Benutze die Spielerfarbe für den Rahmen der Chat-Nachricht",
+    "user-color-as-chat-background-color-s": "Ändert die Farbe des Nachrichtenhintergrunds",
+    "user-color-as-chat-background-color-l": "Benutze die Spielerfarbe für den Hintergrund der Chat-Nachricht",
+    "flavor-next-to-portrait": "Zeige den Chat-Flavour-Text neben dem Portrait",
+    "force-name-search-s": "Erzwinge Namenssuche",
+    "force-name-search-l": "Wenn kein Aktor in der Chat-Nachricht enthalten ist, dann suche nach einem Aktor dessen Name dem Namen des Sprechers der Nachricht entspricht. Diese Option wird für das Theatre Insert Modul benötigt.",
+    "labels": {
+      "check": "überprüfen",
+      "ability": "Fähigkeit",
+      "skill": "Können",
+      "checkEN": "check",
+      "abilityEN": "ability",
+      "skillEN": "skill"
+    },
+    "portrait-size-item-s": "Porträt Größe anderer Bilder (px)",
+    "portrait-size-item-l": "Konfiguriere die Porträt Bildgröße aller anderen Bilder in einer Chat Nachricht (außer des Porträts selber). Standard = 36px",
+    "noTokenFound": "Keine Spielfigur gefunden.",
+    "noSceneFound": "Keine Szene gefunden.",
+    "notInSight": "{name} ist nicht auffindbar.",
+    "genericName": "Diese Kreatur",
+    "gmClick": "Klick: Auswahl",
+    "gmCtrlClick": "Steuerung+Klick: Auswahl auswählen/abwählen",
+    "gmCtrlShiftClick": "Steuerung+Shift+Klick: Ziel hinzufügen/entfernen",
+    "playerClick": "Klick: auswählen/anvisieren",
+    "playerCtrlShiftClick": "Steuerung+Shift+Klick: Ziel hinzufügen/entfernen",
+    "shiftClick": "Shift+Klick: Anvisieren",
+    "doubleClick": "Doppelklick: schwenke zu",
+    "from": "Von",
+    "whisper": "Flüstern",
+    "settings": {
+      "useTokenImage": {
+        "name": "Nutze Spielfiguren Bild",
+        "hint": "Nutze das Spielfigurenbild des Akteurs anstatt dessen Standard Bildes."
+      },
+      "doNotUseTokenImageWithSpecificType": {
+        "name": "Nutze kein Spielfigurenbild von folgenden Akteueren (z.B. Charakter, NSC etc. Nutze \",\" zum trennen)",
+        "hint": "Beachte, dass der Akteur Typus Groß- und Kleinschreibung beachtet. Macht nur Sinn wenn \"Nutze Spielfiguren Bild\" aktiv ist"
+      },
+      "portraitSize": {
+        "name": "Porträt Größe (px)",
+        "hint": "Konfiguriere die Porträt Größe in einer Chat Nachricht. Standard = 36px"
+      },
+      "portraitSizeItem": {
+        "name": "Porträt Größe anderer Bilder (px)",
+        "hint": "Konfiguriere die Porträt Bildgröße für andere Bilder in einer Chat Nachtricht (außer dem Porträt selbst). Standard = 36 px"
+      },
+      "borderShape": {
+        "choice": {
+          "square": "Viereck",
+          "circle": "Kreis",
+          "none": "keiner"
+        },
+        "name": "Porträt Rahmen Form",
+        "hint": "Konfiguriere die Form des Porträt in einer Chat Nachricht. Wird \"keiner\" angewählt, deaktivieren sich weitere Rahmen Optionen"
+      },
+      "useUserColorAsBorderColor": {
+        "name": "Nutze die Spielerfarbe für Porträt Rahmen",
+        "hint": " "
+      },
+      "borderColor": {
+        "name": "Porträt Rahmenfarbe",
+        "hint": " "
+      },
+      "borderWidth": {
+        "name": "Porträt Rahmen Dicke (px)",
+        "hint": "Konfiguriere die Rahmen Dicke. Standard = 2 px"
+      },
+      "useUserColorAsChatBackgroundColor": {
+        "name": "Ändere die Farbe des Nachrichten Hintergrunds",
+        "hint": "Nutze die Spielerfarbe für den Hintergrund der gesamten Chat Nachricht"
+      },
+      "useUserColorAsChatBorderColor": {
+        "name": "Ändere die Rahmenfarbe einer Nachricht",
+        "hint": "Nutze die Spielerfarbe für den Rahmen einer gesamten Chat Nachricht"
+      },
+      "flavorNextToPortrait": {
+        "name": "Zeige Anekdotentext neben dem Porträt",
+        "hint": " "
+      },
+      "forceNameSearch": {
+        "name": "Erzwinge Namenssuche",
+        "hint": "Ist kein Akteur vorhanden der den Daten einer Chat Nachricht entspricht, wird ein Akteur gesucht, dessen Name mit dem Alias des Sprechers übereinstimmt. Diese Option wird für das \"Theatre Insert\" Modul benötigt."
+      },
+      "textSizeName": {
+        "name": "Größe des Namenstext im Chat (px)",
+        "hint": "Die Größe des Namenstext im CHat (px), der Wert 0 deaktiviert diese Einstellung"
+      },
+      "displaySetting": {
+        "name": "Anzeige Einstellung",
+        "hint": "Konfiguriere welche Nachricht einen Benutzerdefinierten Stil erhält und welche auf den Standardeinstellungen verbleibt. Das Ändern dieser Einstellung kann ein erneutes öffnen des Fensters von Nöten machen.",
+        "choice": {
+          "allCards": "Beeinflusse jede Nachricht.",
+          "self": "Beeinflusse nur eigene Nachrichten.",
+          "gm": "Beeinflusse nur SL Nachrichten.",
+          "player": "Beeinflusse nur Spieler Nachrichten.",
+          "none": "Beeinflusse keine Nachrichten.",
+          "selfAndGM": "Beeinflusse eigene Nachrichten und SL Nachrichten."
+        }
+      },
+      "useAvatarImage": {
+        "name": "Nutze Spieleravatar",
+        "hint": "Spieler Avatar Bild nutzen: Nutze das Bild des Spieler-Tokens als Chat Portrait, anstelle des standard Charakter-Bildes. Beachte: Wenn aktiviert, wird die erste Option ignoriert wenn ein Avatar gefunden wurde, ansonsten wird das standard Charakter-Bild verwendet."
+      },
+      "hoverTooltip": {
+        "hint": "Zeige die Spielfiguren Chat Verknüpfungs-Instruktionen in einer Schnellinfo wenn der Mauszeiger über dem Namen des Sprecher steht.",
+        "name": "Zeige schwebende Schnellinfos"
+      },
+      "displayUnknown": {
+        "name": "Unbekannte Anzeige",
+        "choice": {
+          "allCards": "Beeinflusst jede Nachricht.",
+          "selfAndGM": "Beeinflusst eigene und SL-Nachrichten.",
+          "self": "Beinflusst nur eigene Nachrichten.",
+          "gm": "Beeinflusst nur SL-Nachrichten.",
+          "player": "Beeinflusst nur Spielernachrichten.",
+          "none": "Beeinflusst keine Nachrichten.",
+          "onlyNpc": "Betrifft NSC Nachrichten (Benötigt kompatibles System mit dem 'NSC' Typ wie D&D5)."
+        }
+      },
+      "displayUnknownPlaceHolderActorName": {
+        "name": "Platzhalter für das Label Unbekannter Akteur Name",
+        "hint": "Platzhalter für das Label unbekannter Akteur Name ist gewönlich 'Unbekannter Akteur', abhängig von den 'UNbekannte Anzeige' Einstellungen"
+      },
+      "displayUnknownPlaceHolderItemName": {
+        "name": "Platzhalter für das Label Unbakanntes Item Name",
+        "hint": "Platzhalter für das Label Unbakanntes Item Name ist 'Unbekanntes Item', abhängig von den 'Unbekannte Anzeige' Einstellungen"
+      },
+      "disableChatPortrait": {
+        "name": "Deaktiviere Chatportrait",
+        "hint": "Falls du das durch dieses Modul erzeugte Chatportrait nicht benötigst, da das istallierte System ein eigenes erstellt."
+      },
+      "displayUnknownPlaceHolderItemIcon": {
+        "name": "Platzhalter für das Label Unbekanntes Item Symbol",
+        "hint": "Platzhalter für das Label Unbekanntes Item Symbol ist 'modules/chat-portrait/assets/inv-unidentified.png', abhängig von den 'Unbekannte Anzeige' Einstellungen"
+      },
+      "useTokenName": {
+        "name": "Benutze Token Name",
+        "hint": "Wenn angegeben, nutze den Namen des Tokens anstatt den Standardnamen des Akteurs."
+      },
+      "displaySettingOTHER": {
+        "name": "Zeige chatnachricht des Typs ANDERE",
+        "hint": "Konfiguriere maßgeschneidertes Styling für Nachrichten des Typs ANDERE"
+      },
+      "displaySettingOOC": {
+        "name": "Zeige Chatnachricht des Typs OOC"
+      }
+    },
+    "checkScene": "Überprüfe Szene '{sceneName}'.",
+    "instructionsTitle": "Spielfiguren Chat-Verknüpfungs Steuerung",
+    "playerCtrlClick": "Steuerung+Klick: Auswahl/Ziel hinzufügen/entfernen"
+  }
+}

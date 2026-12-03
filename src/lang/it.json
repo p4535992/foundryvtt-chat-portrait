@@ -1,0 +1,293 @@
+{
+  "__MODULE_ID__": {
+    "form": "Configurazione Chat Portrait",
+    "form-title": "Configurazione Chat Portrait",
+    "form-hint": "Aprire la finestra di configurazione. Aggiorna la pagina corrente al momento del salvataggio",
+    "save": "Salva le modifiche",
+    "reset": "Ripristina le impostazioni predefinite",
+    "use-token-image-s": "Usa l'immagine del token",
+    "use-token-image-l": "Usa l'immagine del token dell'attore invece dell'immagine standard dell'attore.",
+    "portrait-size-s": "Dimensione ritratto (px)",
+    "portrait-size-l": "Configura la dimensione dell'immagine ritratto nei messaggi di chat. L'impostazione predefinita è 36 px",
+    "border-shape-s": "Forma del bordo del ritratto",
+    "border-shape-l": "Configura la forma del bordo dei ritratti visualizzati nei messaggi di chat. Impostando questo valore come Nessuno, si disabilitano le altre opzioni di bordo",
+    "square": "Quadrato",
+    "circle": "Cerchio",
+    "none": "Nessuno",
+    "user-color-as-border-color": "Usa il colore del giocatore per il bordo del ritratto",
+    "border-color": "Colore del bordo del ritratto",
+    "border-width-s": "Larghezza bordo ritratto (px)",
+    "border-width-l": "Configura la larghezza del bordo del ritratto. L'impostazione predefinita è 2 px",
+    "user-color-as-chat-border-color-s": "Cambia il colore del bordo del messaggio",
+    "user-color-as-chat-border-color-l": "Usa il colore del giocatore dell'attore per il bordo dell'intero messaggio di chat",
+    "user-color-as-chat-background-color-s": "Cambia il colore dello sfondo del messaggio",
+    "user-color-as-chat-background-color-l": "Usa il colore del giocatore dell'attore per lo sfondo dell'intero messaggio di chat",
+    "flavor-next-to-portrait": "Visualizza il testo del sapore della chat accanto al ritratto",
+    "force-name-search-s": "Forza la ricerca del nome",
+    "force-name-search-l": "Se non c'è un attore corrispondente ai dati del messaggio di chat, cerca un attore il cui nome corrisponda all'alias dell'oratore del messaggio. Questa opzione è necessaria per la compatibilità con il modulo Theatre Insert.",
+    "portrait-size-item-s": "Dimensione ritratto per altre immagini (px)",
+    "portrait-size-item-l": "Configura la dimensione dell'immagine ritratto per qualsiasi altra immagine del messaggio di chat (diversa da quella ritratto). Il valore predefinito è 36 px",
+    "noTokenFound": "Nessun token trovato.",
+    "noSceneFound": "Nessuna scena trovata.",
+    "notInSight": "{nome} non si vede da nessuna parte.",
+    "checkScene": "Controlla la scena '{nomeScena}'.",
+    "genericName": "Questa creatura",
+    "instructionsTitle": "Controlli dei link della chat con i gettoni",
+    "gmClick": "Clicca: seleziona",
+    "gmCtrlClick": "Control+click: aggiungi/rimuovi selezione",
+    "gmCtrlShiftClick": "Control+shift+click: aggiungi/rimuovi bersaglio",
+    "playerClick": "Clicca: seleziona/rimuovi bersaglio",
+    "playerCtrlClick": "Control+click: aggiungi/rimuovi selezione/obiettivo",
+    "playerCtrlShiftClick": "Control+shift+click: aggiungi/rimuovi target",
+    "shiftClick": "Shift+click: obiettivo",
+    "doubleClick": "Doppio clic: panoramica verso",
+    "from": "Da",
+    "whisper": "Sussurro",
+    "settings": {
+      "useTokenImage": {
+        "name": "Usa immagine token",
+        "hint": "Usa l'immagine del token dell'attore invece dell'immagine standard dell'attore."
+      },
+      "doNotUseTokenImageWithSpecificType": {
+        "name": "Non utilizzare l'immagine del token con i seguenti tipi di attori (ad esempio, personaggio, npc, ecc. separati dal carattere ',')",
+        "hint": "Ricordate che il tipo di attore è sensibile alle maiuscole e alle minuscole. Ha senso solo con l'impostazione 'Use Token Image' impostata su true"
+      },
+      "portraitSize": {
+        "name": "Dimensione ritratto (px)",
+        "hint": "Configura la dimensione dell'immagine verticale nei messaggi di chat. L'impostazione predefinita è 36 px"
+      },
+      "portraitSizeItem": {
+        "name": "Dimensione ritratto per altre immagini (px)",
+        "hint": "Configura la dimensione dell'immagine verticale per qualsiasi altra immagine del messaggio di chat (diversa da quella verticale). Il valore predefinito è 36 px"
+      },
+      "borderShape": {
+        "name": "Forma del bordo del ritratto",
+        "hint": "Configura la forma del bordo dei ritratti visualizzati nei messaggi di chat. Impostando questo valore come Nessuno, si disabilitano le altre opzioni di bordo",
+        "choice": {
+          "square": "quadrato",
+          "circle": "cerchio",
+          "none": "nessuno"
+        }
+      },
+      "useUserColorAsBorderColor": {
+        "name": "Usa il colore del giocatore per il bordo del ritratto",
+        "hint": " "
+      },
+      "borderColor": {
+        "name": "Colore del bordo del ritratto",
+        "hint": " "
+      },
+      "borderWidth": {
+        "name": "Larghezza bordo ritratto (px)",
+        "hint": "Configura la larghezza del bordo del ritratto. L'impostazione predefinita è 2 px"
+      },
+      "useUserColorAsChatBackgroundColor": {
+        "name": "Cambia il colore dello sfondo del messaggio",
+        "hint": "Usa il colore del giocatore dell'attore per lo sfondo dell'intero messaggio di chat"
+      },
+      "useUserColorAsChatBorderColor": {
+        "name": "Cambia il colore del bordo del messaggio",
+        "hint": "Usa il colore del giocatore dell'attore per il bordo dell'intero messaggio di chat"
+      },
+      "flavorNextToPortrait": {
+        "name": "Visualizza il testo del sapore della chat accanto al ritratto",
+        "hint": " "
+      },
+      "forceNameSearch": {
+        "name": "Forza la ricerca del nome",
+        "hint": "Se non c'è una corrispondenza tra attore e dati del messaggio di chat, cerca un attore il cui nome corrisponde all'alias dell'oratore del messaggio. Questa opzione è necessaria per la compatibilità con il modulo Theatre Insert."
+      },
+      "hoverTooltip": {
+        "name": "Mostra istruzioni per l'hover tooltip",
+        "hint": "Mostra le istruzioni per il collegamento al token chat in un tooltip quando si passa il mouse sul nome di un oratore."
+      },
+      "textSizeName": {
+        "name": "Dimensione del testo del nome sulla chat (px)",
+        "hint": "Dimensione del testo del nome sulla chat (px), '0' disabilita l'impostazione"
+      },
+      "displaySetting": {
+        "name": "Impostazione display",
+        "hint": "Configura quali messaggi devono ricevere uno stile personalizzato e quali devono essere lasciati come predefiniti. La modifica di questa impostazione può richiedere l'aggiornamento della finestra.",
+        "choice": {
+          "allCards": "Influenza tutti i messaggi.",
+          "selfAndGM": "Influenza i propri messaggi e quelli del GM.",
+          "self": "Influenza solo i propri messaggi.",
+          "gm": "Influenza solo i messaggi del GM.",
+          "player": "Influenza solo i messaggi dei giocatori.",
+          "none": "Non influisce su nessun messaggio."
+        }
+      },
+      "useAvatarImage": {
+        "name": "Usa l'immagine del giocatore Avatar",
+        "hint": "Usa l'immagine dell'avatar del giocatore: Usa l'immagine del token del giocatore invece dell'immagine standard del token/attore. Nota: se è vero, ignora la prima opzione se viene trovato un avatar, altrimenti torna all'immagine standard dell'attore/token."
+      },
+      "displayUnknown": {
+        "name": "Mostra sconosciuto",
+        "hint": "Configura quali messaggi devono utilizzare lo stile personalizzato sconosciuto e quali devono essere lasciati come predefiniti. La modifica può richiedere l'aggiornamento della finestra.",
+        "choice": {
+          "allCards": "Influenza tutti i messaggi.",
+          "selfAndGM": "Influenza i propri messaggi e quelli del GM.",
+          "self": "Influenza solo i propri messaggi.",
+          "gm": "Influenza solo i messaggi del GM.",
+          "player": "Influenza solo i messaggi dei giocatori.",
+          "none": "Non influisce su nessun messaggio.",
+          "onlyNpc": "Influenza i messaggi dei PNG (è necessario un sistema compatibile con il tipo 'NPC' come D&D5)."
+        }
+      },
+      "displayUnknownPlaceHolderActorName": {
+        "name": "Segnaposto per l'etichetta Nome attore sconosciuto",
+        "hint": "Il segnaposto per l'etichetta Nome attore sconosciuto per impostazione predefinita è 'Attore sconosciuto', dipende dall'impostazione 'Visualizza sconosciuto'"
+      },
+      "displayUnknownPlaceHolderItemName": {
+        "name": "Segnaposto per l'etichetta Nome elemento sconosciuto",
+        "hint": "Il segnaposto per l'etichetta nome elemento sconosciuto per impostazione predefinita è 'Unknown Item', dipende dall'impostazione 'Display Unknown'"
+      },
+      "displayUnknownPlaceHolderItemIcon": {
+        "name": "Segnaposto per l'icona dell'elemento sconosciuto",
+        "hint": "Il segnaposto per l'icona dell'elemento sconosciuto dell'etichetta per impostazione predefinita è 'modules/chat-portrait/assets/inv-unidentified.png', dipende dall'impostazione 'Display Unknown'"
+      },
+      "useTokenName": {
+        "name": "Usa nome token",
+        "hint": "Se vero forza l'uso del nome Token dell'attore invece del nome standard dell'attore."
+      },
+      "displaySettingOTHER": {
+        "name": "Visualizza messaggio di chat di tipo ALTRO",
+        "hint": "Configura uno stile personalizzato per i messaggi di tipo ALTRO"
+      },
+      "displaySettingOOC": {
+        "name": "Visualizza messaggio di chat di tipo OOC",
+        "hint": "Configura uno stile personalizzato per i messaggi di tipo OOC"
+      },
+      "displaySettingIC": {
+        "name": "Visualizza messaggio di chat di tipo IC",
+        "hint": "Configura uno stile personalizzato per i messaggi di tipo IC"
+      },
+      "displaySettingEMOTE": {
+        "name": "Visualizza messaggio di chat di tipo EMOTE",
+        "hint": "Configura uno stile personalizzato per i messaggi di tipo EMOTE"
+      },
+      "displaySettingWHISPER": {
+        "name": "Visualizza messaggio di chat di tipo WHISPER",
+        "hint": "Configura uno stile personalizzato per i messaggi di tipo WHISPER"
+      },
+      "displaySettingROLL": {
+        "name": "Visualizza messaggio di chat di tipo ROLL",
+        "hint": "Configura uno stile personalizzato per i messaggi di tipo ROLL"
+      },
+      "displaySettingWhisperToOther": {
+        "name": "Visualizza messaggio chat di sussurro ad altri",
+        "hint": "Configura uno stile personalizzato per il messaggio del sussurro all'altro"
+      },
+      "displayPlayerName": {
+        "name": "Mostra il nome del giocatore sotto al nome dell'attore",
+        "hint": "Mostra il nome del giocatore sotto al nome dell'attore per eventuali messaggi IC. \"SOTTO\" NON \"AVANTI\" PER GESTIRE MEGLIO I NOMI LUNGHI. ATTENZIONE: se non si utilizza 'Miglioramenti della chat di Illandril', probabilmente non è necessario."
+      },
+      "customStylingMessageSystem": {
+        "name": "Imposta lo stile personalizzato per il sistema corrente.",
+        "hint": "Imposta uno stile personalizzato aggiuntivo per i messaggi con un linguaggio CSS basato sul feedback della comunità. È uno sforzo della comunità per chiunque non conosca il linguaggio css (nota: sovrascrive qualsiasi altra proprietà precedente). Se si utilizzano le impostazioni 'Imposta uno stile personalizzato aggiuntivo sul messaggio di chat testuale' o 'Imposta uno stile personalizzato aggiuntivo sull'immagine che precede il messaggio di chat testuale' (senza testo vuoto), questa opzione, anche se vera, viene ignorata per gli elementi html coinvolti."
+      },
+      "customStylingMessageText": {
+        "name": "Imposta uno stile personalizzato aggiuntivo per il messaggio di chat di testo",
+        "hint": "Imposta uno stile personalizzato aggiuntivo per il messaggio di chat di testo con il linguaggio CSS (nota: sovrascrive qualsiasi altra proprietà precedente)"
+      },
+      "customStylingMessageImage": {
+        "name": "Imposta uno stile personalizzato aggiuntivo sull'immagine che precede il messaggio di chat",
+        "hint": "Imposta uno stile personalizzato aggiuntivo sull'immagine anteponendo il messaggio di testo della chat al messaggio della chat con il linguaggio CSS (nota che sovrascrive qualsiasi altra proprietà precedente)"
+      },
+      "displayMessageTag": {
+        "name": "Aggiunge un tag testuale ai messaggi di chat",
+        "hint": "Aggiunge un tag testuale ai messaggi di chat per identificare facilmente se il messaggio è un sussurro, un blind roll o un self roll accanto al timestamp"
+      },
+      "displayMessageTagNextToName": {
+        "name": "Mostra il tag testuale, ma accanto al nome invece del timestamp",
+        "hint": "Questa impostazione ha senso solo con 'Aggiunge un tag testuale ai messaggi di chat' abilitato, finché non sovrascrive la posizione del tag e lo metterà accanto al nome invece che al timestamp della chat"
+      },
+      "useImageReplacer": {
+        "name": "Usa la funzione Rimpiazza immagine",
+        "hint": "Ad alcune persone non piacciono le immagini di Rimpiazza immagine, ora è possibile disabilitare questa funzione"
+      },
+      "useImageReplacerDamageType": {
+        "name": "Usa Rimpiazza immagine per la funzione Tipo di danno",
+        "hint": "Ad alcune persone non piacciono le immagini della funzione Rimpiazza immagine per Tipo di danno, ora è possibile disabilitare questa funzione"
+      },
+      "applyOnCombatTracker": {
+        "name": "Applica il ritratto della chat al segnalatore di combattimento",
+        "hint": "Applica il recupero dell'immagine sul segnalatore di combattimento. Nota: se si è un GM e il combattente non è posseduto da un giocatore, l'opzione 'Usa immagine token' è comunque abilitata"
+      },
+      "applyPreCreateChatMessagePatch": {
+        "name": "Applica la patch per 'PreCreateChatMessage' ",
+        "hint": "Attenzione: se abilitato, cerca di correggere alcuni bug di midi-qol, cub, dnd5e helper ecc. ma può causare incompatibilità con altri moduli."
+      },
+      "disablePortraitForAliasGmMessage": {
+        "name": "Disattiva il ritratto della chat se l'alias del messaggio di chat è di un GM",
+        "hint": "Se abilitato, ogni messaggio di chat fatto con un alias riferito a un GM non applicherà il meccanismo del ritratto di chat"
+      },
+      "setUpPortraitForAliasGmMessage": {
+        "name": "Imposta un'immagine specifica se l'alias id chat è di un GM",
+        "hint": "Se attivo usa l'immagine qui selezionata per ogni messaggio con l'alias di riferimento del GM. Se \"Disattiva il ritratto della chat se l'alias del messaggio di chat è di un GM\" è attivo questa configurazione verrà ignorata"
+      },
+      "disableChatPortrait": {
+        "name": "Disabilita il ritratto della chat",
+        "hint": "Se non hai bisogno del ritratto della chat generato da questo modulo perché il sistema che utilizzi lo supporta già autonomamente."
+      },
+      "enableSpeakAs": {
+        "name": "Abilita 'Parla come...' incorporato",
+        "hint": "Un'integrazione incorporata del modulo 'Speak As...' incorporato"
+      },
+      "speakingAsWarningCharacters": {
+        "name": "[SOLO CON \"Abilita 'Parla come' incorporato\" abilitato] Avvisa se si parla con caratteri speciali",
+        "hint": "Evidenzia la chatbox se stai usando caratteri riservati come \"virgolette\" o altri caratteri di tua scelta quando parli fuori dal personaggio. Se l'impostazione è vuota, non verrà dato alcun avviso. Questo usa Regex."
+      },
+      "enableSpeakingAs": {
+        "name": "Abilita \"Parla come\" incorporato",
+        "hint": "Un'integrazione incorporata del modulo 'Parlando come' incorporato"
+      }
+    },
+    "setting": {
+      "reset": {
+        "name": "Ripristina le impostazioni predefinite",
+        "label": "Ripristina le impostazioni predefinite",
+        "hint": "Questo ripristinerà tutte le impostazioni predefinite del sistema di gioco attivo."
+      },
+      "debug": {
+        "name": "Abilita il debug",
+        "label": "Stampa messaggi di debug sulla console",
+        "hint": " "
+      }
+    },
+    "dialogs": {
+      "resetsettings": {
+        "title": "Ripristina impostazioni modulo",
+        "content": "Vuoi davvero ripristinare tutte le impostazioni del modulo ai valori predefiniti del sistema attuale? <strong>QUESTO NON PUÒ ESSERE ANNULLATO!</strong>",
+        "confirm": "Ripristina impostazioni modulo",
+        "cancel": "Cancellare"
+      },
+      "nosystemfound": {
+        "title": "Sistema non riconosciuto",
+        "content": "Questo sistema al momento non è completamente supportato. Ciò significa che il modulo non sa come gestire al meglio gli elementi di questo sistema, ma può comunque funzionare in modo limitato.<br><br>È possibile configurare le impostazioni del modulo autonomamente, ma è richiesta una certa competenza tecnica.<br><br>In caso di domande, inviare un ping a <strong>Wasp#2005</strong> sul discord di Foundry."
+      },
+      "systemfound": {
+        "title": "Sistema riconosciuto",
+        "content": "In precedenza questo sistema non era supportato, ma in un recente aggiornamento è stato aggiunto come sistema supportato!<br><br>Vuoi caricare le impostazioni predefinite della pila degli oggetti di questo sistema?",
+        "confirm": "Applica impostazioni predefinite di sistema"
+      }
+    },
+    "labels": {
+      "check": "spuntare",
+      "ability": "abilità",
+      "skill": "abilità",
+      "checkEN": "spuntare",
+      "abilityEN": "capacità",
+      "skillEN": "abilità"
+    },
+    "locked": "{modulo} ti ha bloccato su questo altoparlante.",
+    "unlocked": "Niente ti impedisce di parlare come questo personaggio.",
+    "self-locked": "Ti sei imposto di parlare in modo diverso dal solito.",
+    "speakingAs": {
+      "buttonHint": {
+        "warning": "Stai usando lettere riservate ({characters}) quando parli fuori dal personaggio! Volevi parlare invece nel personaggio?"
+      }
+    },
+    "buttonHint": "Fai clic per parlare fuori dal personaggio per il messaggio successivo. Fai doppio clic per farlo finché non clicchi di nuovo."
+  }
+}

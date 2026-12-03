@@ -20,9 +20,9 @@ A Foundry VTT module that displays the Actor's portrait images on the chat messa
 
 This is a upgrade of the project [Chat Portrait by ShoyuVanilla](https://github.com/ShoyuVanilla/FoundryVTT-Chat-Portrait) ty to [ShoyuVanilla](https://github.com/ShoyuVanilla)
 
-![Settings](./wiki/images/image01.png)
+![Settings](https://github.com/p4535992/foundryvtt-chat-portrait/raw/bb6a2131b180435ebd4a422261113e5664090936/wiki/images/image01.png)
 
-![Preview](./wiki/images/image02.png)
+![Preview](https://github.com/p4535992/foundryvtt-chat-portrait/raw/bb6a2131b180435ebd4a422261113e5664090936/wiki/images/image02.png)
 
 
 ## Installation
@@ -33,7 +33,7 @@ To install this module manually:
 1.  Inside the Foundry "Configuration and Setup" screen, click "Add-on Modules"
 2.  Click "Install Module"
 3.  In the "Manifest URL" field, paste the following url:
-`https://raw.githubusercontent.com/p4535992/foundryvtt-chat-portrait/master/src/module.json`
+`https://github.com/p4535992/foundryvtt-chat-portrait/releases/latest/download/module.json`
 4.  Click 'Install' and wait for installation to complete
 5.  Don't forget to enable the module in game using the "Manage Module" button
 
@@ -46,8 +46,8 @@ Now the community can "come" to me a little, testing the css on their browser an
 So the steps to follow to create or update a system are:
 
 1) Creation or update of the style file in the [styles](https://github.com/p4535992/foundryvtt-chat-portrait/blob/master/src/styles) directory the file must respect the `chat-portrait-style-XXX.css` nomenclature where XXX is the system id e.g. "dnd5e".
-2) Creation or update of the typescript file for the mapping of the "ImageReplacer" feature if you do not want to use this feature create the file as empty and I'll take care of integrating the version with the empty arrays. **In the minimal case** you just need to copy the contents of the file [generic.js](https://github.com/p4535992/foundryvtt-chat-portrait/blob/master/src/scripts/systems/generic.js) and insert the id of your system in the property "SYSTEM_ID" remember that you have to rename the file with the system id.
-3) Insert the system if absent in the configuration file [systems.js](https://github.com/p4535992/foundryvtt-chat-portrait/blob/master/src/scripts/systems.js)
+2) Creation or update of the JavaScript file for the mapping of the "ImageReplacer" feature if you do not want to use this feature create the file as empty and I'll take care of integrating the version with the empty arrays. **In the minimal case** you just need to copy the contents of the file [generic.js](https://github.com/p4535992/foundryvtt-chat-portrait/blob/master/src/scripts/portrait/systems/generic.js) and insert the id of your system in the property "SYSTEM_ID" remember that you have to rename the file with the system id.
+3) Insert the system if absent in the configuration file [systems.js](https://github.com/p4535992/foundryvtt-chat-portrait/blob/master/src/scripts/portrait/systems.js)
 4) Open a pr on contact me in some way, by open a issue ecc.
 
 NOTE: You can use other modules like [Custom CSS](https://github.com/cswendrowski/FoundryVTT-Custom-CSS) for manage the css classes, the module help you by defining two css classes you can customize for the purpose of this module `chat-portrait-text-size-name` for the text chat message (_the 'Setup additional custom styling on the text chat message' setting_) and `chat-portrait-image-size-name` for the image prepend the text chat message (_the 'Setup additional custom styling on the image prepend the text chat message' setting_)
@@ -158,7 +158,7 @@ Hooks.on('ChatPortraitReplaceData', (chatPortraitCustomData, chatMessage) => {
 });
 ```
 
-![hooks feature](./wiki/images/hooks_feature.png)
+![hooks feature](https://github.com/p4535992/foundryvtt-chat-portrait/raw/bb6a2131b180435ebd4a422261113e5664090936/wiki/images/hooks_feature.png)
 
 ## Systems
 
@@ -179,7 +179,7 @@ any other system need some fed back from the community
 
 - **Use Avatar Player Image: Use the player's Avatar image instead of the token/actor standard image**. if true ignore the first option if a avatar image is not found is going back to the standard actor/token image of the 'mistery man', this option is ignored if you are the GM or else because everything you click will have the avatar image of the GM expect for the OOC chat message. NOTE: Every OOC message by default activate this mode because make sense no token must be associated with a OOC message even for player.
 
-![avatar](./wiki/images/use_image_avatar_feature.png)
+![avatar](https://github.com/p4535992/foundryvtt-chat-portrait/raw/bb6a2131b180435ebd4a422261113e5664090936/wiki/images/use_image_avatar_feature.png)
 
 - **Apply chat portrait on combat tracker**: Apply the recovery of the image on the combat tracker.
 
@@ -207,7 +207,7 @@ any other system need some fed back from the community
 - **Change Color of Message Background**: Use the actor's player's color for the background of the entire chat message
 
 
-![background](./wiki/images/background_color_feature.png)
+![background](https://github.com/p4535992/foundryvtt-chat-portrait/raw/bb6a2131b180435ebd4a422261113e5664090936/wiki/images/background_color_feature.png)
 
 - **Display Chat Flavor Text next to Portrait**
 
@@ -215,7 +215,7 @@ any other system need some fed back from the community
 
 - **Portrait Size for other images (px)**: Configure portrait image size for any other image on the chat message (other than the portrait one). Default is 36 px
 
-![img1](./wiki/images/chat_image_px.png)![img2](./wiki/images/chat_image_px_2.png)
+![img1](https://github.com/p4535992/foundryvtt-chat-portrait/raw/bb6a2131b180435ebd4a422261113e5664090936/wiki/images/chat_image_px.png)![img2](https://github.com/p4535992/foundryvtt-chat-portrait/raw/bb6a2131b180435ebd4a422261113e5664090936/wiki/images/chat_image_px_2.png)
 
 - **Double Click on the image portrait or the name of the token "pan to token" on the current scene**
 
@@ -229,7 +229,7 @@ any other system need some fed back from the community
 
 - **Adds a textual tag to chat messages to easily identify whether the message is a whisper, blind roll, or self roll**
 
-![tag](./wiki/images/cp_tag_example.png)
+![tag](https://github.com/p4535992/foundryvtt-chat-portrait/raw/bb6a2131b180435ebd4a422261113e5664090936/wiki/images/cp_tag_example.png)
 
 - **Display chat message of type OTHER**: Configure custom styling for message of type OTHER
 
@@ -271,7 +271,7 @@ NOTE: You can use other modules like [Custom CSS](https://github.com/cswendrowsk
 }
 ```
 
-![chat_portrait_feature](./wiki/images/chat_portrait_feature.png)
+![chat_portrait_feature](https://github.com/p4535992/foundryvtt-chat-portrait/raw/bb6a2131b180435ebd4a422261113e5664090936/wiki/images/chat_portrait_feature.png)
 
 - **Image Replacer**: This feature for avoid the double portrait when you roll Ability / Skills / Saving Throw / Tools, for now the support is limited to the following systems :
 
@@ -280,7 +280,7 @@ NOTE: You can use other modules like [Custom CSS](https://github.com/cswendrowsk
 
 If you want to add your own system it's very simple!!! you can just give to me a map of strings key=value of label and image, for a live example check out what i have done for d&d5e with the english language here a example for the dnd5e system [ImageReplacer for dnd5e](https://github.com/p4535992/foundryvtt-chat-portrait/blob/master/src/module/systems/dnd5e.ts). It's ugly but it's simple to integrated.
 
-![replacer](./wiki/images/image_replacer_feature.png)
+![replacer](https://github.com/p4535992/foundryvtt-chat-portrait/raw/bb6a2131b180435ebd4a422261113e5664090936/wiki/images/image_replacer_feature.png)
 
 - **Disable the chat portrait if the alias of the chat message is from a GM**: If enable every chat message done with a alias referenced to a GM will ot apply the chat portrait mechanism
 
@@ -298,74 +298,23 @@ If you want to add your own system it's very simple!!! you can just give to me a
 
 If you want to add your own system it's very simple!!! you can just give to me a map of strings key=value of label and image, for a live example check out what i have done for d&d5e with the english language here a example for the dnd5e system [ImageReplacer for dnd5e](https://github.com/p4535992/foundryvtt-chat-portrait/blob/master/src/module/systems/dnd5e.ts). It's ugly but it's simple to integrated.
 
-![replacer_damage_types](./wiki/images/damage_types_feature.png)
+![replacer_damage_types](https://github.com/p4535992/foundryvtt-chat-portrait/raw/bb6a2131b180435ebd4a422261113e5664090936/wiki/images/damage_types_feature.png)
 
-# Build
+## Development
 
-## Install all packages
+Chat Portrait targets Foundry VTT 14. The source version is 14.0.0. This migration is unreleased. It uses [Foundry VTT Module Template at fccac9c](https://github.com/p4535992/foundryvtt-module-template/tree/fccac9c79d5cc3ba3a327fb2afb4a1d79937a8ba).
 
-```bash
-npm install
-```
-## npm build scripts
+Use Node 24 (see `.nvmrc`) and run `npm ci`. Run `npm run check` for lint, formatting, generated declarations, documentation, tests, production build and distribution verification. The installable output is `dist/chat-portrait/`. For a local world, copy `foundryconfig.example.json` to `foundryconfig.json`, configure your Foundry Data path, run `npm run dev`, then `npm run link`. Use `npm run watch` while editing.
 
-# Build
+Chat Portrait's settings and image-replacer methods retain their original names. The template's client diagnostic setting uses the separate key `clientDebug`. Macros can access the module through `game.modules.get("chat-portrait").api`, await `api.whenReady` and use the native query service through `api.socket`.
 
-## Install all packages
+The Check workflow runs on a branch push or manual dispatch. The release workflow validates and packages a numeric version tag as a draft. Manual dispatch selects a version and a stable or prerelease channel. Add a dated section for that version to [CHANGELOG.md](CHANGELOG.md) before preparing a release. The published assets are `module.json` and `module.zip`.
 
-```bash
-npm install
-```
+See the [build commands](build/README.md) for staging, packaging, compendiums and module linking.
 
-### dev
+## Changelog
 
-`dev` will let you develop you own code with hot reloading on the browser
-
-```bash
-npm run dev
-```
-
-### build
-
-`build` will build and set up a symlink between `dist` and your `dataPath`.
-
-```bash
-npm run build
-```
-
-### build:watch
-
-`build:watch` will build and watch for changes, rebuilding automatically.
-
-```bash
-npm run build:watch
-```
-
-### prettier-format
-
-`prettier-format` launch the prettier plugin based on the configuration [here](./.prettierrc)
-
-```bash
-npm run-script prettier-format
-```
-
-### lint
-
-`lint` launch the eslint process based on the configuration [here](./.eslintrc.json)
-
-```bash
-npm run-script lint
-```
-
-### lint:fix
-
-`lint:fix` launch the eslint process with the fix argument
-
-```bash
-npm run-script lint:fix
-```
-
-## [Changelog](./changelog.md)
+See [CHANGELOG.md](CHANGELOG.md).
 
 ## Issues
 
@@ -401,3 +350,5 @@ Thanks to anyone who helps me with this code! I appreciate the user community's 
 - [Speaking as](https://github.com/MrVauxs/speaking-as)
 - [Speak As……](https://github.com/hktrpg/foundryVTT-speak-as)
 - [Karakara's Chat Enhancements](https://codeberg.org/karakara/foundry-modules/src/branch/main/modules/chat-enhancements)
+
+Spanish translation credit: @Viriato139ac#0342.
