@@ -47,6 +47,10 @@ For the complete and most up-to-date guide, see the [official README on GitHub](
 
 All information about the API can be found here: [API](https://github.com/p4535992/foundryvtt-chat-portrait/blob/master/wiki/api/api.md).
 
+## Issues
+
+Report bugs and feature requests in the [Chat Portrait issue tracker](https://github.com/p4535992/foundryvtt-chat-portrait/issues). You can also use the [Bug Reporter Module](https://foundryvtt.com/packages/bug-reporter/).
+
 ![Settings](https://github.com/p4535992/foundryvtt-chat-portrait/raw/bb6a2131b180435ebd4a422261113e5664090936/wiki/images/image01.png)
 
 ![Preview](https://github.com/p4535992/foundryvtt-chat-portrait/raw/bb6a2131b180435ebd4a422261113e5664090936/wiki/images/image02.png)
@@ -342,10 +346,6 @@ See the [build commands](build/README.md) for staging, packaging, compendiums an
 ## Changelog
 
 See [CHANGELOG.md](CHANGELOG.md).
-
-## Issues
-
-Any issues, bugs, or feature requests are always welcome to be reported directly to the [Issue Tracker](https://github.com/p4535992/foundryvtt-chat-portrait/issues ), or using the [Bug Reporter Module](https://foundryvtt.com/packages/bug-reporter/).
 
 ## License
 
