@@ -16,9 +16,36 @@
 
 ### If you want to buy me a coffee [![alt-text](https://img.shields.io/badge/-Patreon-%23ff424d?style=for-the-badge)](https://www.patreon.com/p4535992)
 
-A Foundry VTT module that displays the Actor's portrait images on the chat messages.
+## Summary
 
-This is a upgrade of the project [Chat Portrait by ShoyuVanilla](https://github.com/ShoyuVanilla/FoundryVTT-Chat-Portrait) ty to [ShoyuVanilla](https://github.com/ShoyuVanilla)
+Chat Portrait enhances Foundry VTT chat messages with recognizable portraits, customizable speaker names and visual styling, making it easier to distinguish characters, players and GMs during gameplay. It provides configurable portrait sources, message appearance, optional combat tracker enhancements and system-specific image replacements.
+
+This module builds on the original [Chat Portrait by ShoyuVanilla](https://github.com/ShoyuVanilla/FoundryVTT-Chat-Portrait).
+
+## Features
+
+- **Chat portraits:** Display actor, token or player avatar images with fallback options.
+- **Speaker identification:** Customize token and actor names, show player names and configure GM portraits.
+- **Portrait appearance:** Adjust image size, border shape, width and color.
+- **Chat styling:** Customize message backgrounds, borders, flavor text and additional image sizes.
+- **Message filters:** Select which users and message types receive custom styling.
+- **Roll visibility indicators:** Identify whispers, blind rolls and self rolls with textual tags.
+- **Token navigation:** Double-click a portrait or token name to pan to its token on the current scene.
+- **Combat tracker portraits:** Optionally apply portrait selection to combatants.
+- **Image replacer:** Use system-specific icons for rolls, damage types and other supported mappings.
+- **Speaking As:** Optional embedded speaker selection and out-of-character controls.
+- **Multisystem customization:** Extend system-specific styles and image mappings, with custom CSS options.
+- **Developer integrations:** Access the public macro API, native socket queries and documented integration hooks.
+
+For detailed options and system-specific limitations, see [Features/Settings](https://github.com/p4535992/foundryvtt-chat-portrait/blob/master/README.md#featuressettings).
+
+## How to use it and Documentation
+
+For the complete and most up-to-date guide, see the [official README on GitHub](https://github.com/p4535992/foundryvtt-chat-portrait/blob/master/README.md).
+
+## API
+
+All information about the API can be found here: [API](https://github.com/p4535992/foundryvtt-chat-portrait/blob/master/wiki/api/api.md).
 
 ![Settings](https://github.com/p4535992/foundryvtt-chat-portrait/raw/bb6a2131b180435ebd4a422261113e5664090936/wiki/images/image01.png)
 
