@@ -155,3 +155,48 @@ test("the chat log helpers tolerate a missing chat application", (t) => {
   assert.equal(ChatPortrait.getLogElement({}), null);
   assert.doesNotThrow(() => ChatPortrait.scrollChatToBottom());
 });
+
+test("a message whose author is gone is reported once and never notifies the chat", (t) => {
+  const previous = { game: globalThis.game, ui: globalThis.ui, warn: console.warn };
+  const values = new Map([[`${MODULE_ID}.displaySetting`, "allCards"]]);
+  const notifications = [];
+  const warnings = [];
+  globalThis.game = {
+    settings: { get: (namespace, key) => values.get(`${namespace}.${key}`) },
+    users: new Map(),
+  };
+  globalThis.ui = { notifications: { error: (message) => notifications.push(message) } };
+  console.warn = (...args) => warnings.push(args);
+  t.after(() => {
+    for (const [key, value] of Object.entries(previous)) {
+      if (key === "warn") console.warn = value;
+      else if (value === undefined) delete globalThis[key];
+      else globalThis[key] = value;
+    }
+    ChatPortrait.warnedMissingAuthor = false;
+  });
+
+  // The author cannot be resolved, so the styling is skipped without a toast for every rendered message.
+  assert.equal(ChatPortrait.shouldOverrideMessageStyling({ author: { id: "deleted" } }), false);
+  assert.equal(ChatPortrait.warnedMissingAuthor, true);
+  assert.equal(warnings.length, 1);
+  assert.equal(ChatPortrait.shouldOverrideMessageStyling({ author: { id: "deleted" } }), false);
+  assert.equal(warnings.length, 1);
+  assert.deepEqual(notifications, []);
+});
+
+test("the author colour is read from the resolved User and tolerates a missing author", (t) => {
+  const previous = globalThis.game;
+  const author = { id: "player", color: "#123456" };
+  globalThis.game = { users: new Map([[author.id, author]]) };
+  t.after(() => {
+    if (previous === undefined) delete globalThis.game;
+    else globalThis.game = previous;
+  });
+
+  assert.equal(ChatPortrait.getUserColor({ author }), "#123456");
+  assert.equal(ChatPortrait.getUserColor({ author: { id: "player" } }), "#123456");
+  assert.equal(ChatPortrait.getUserColor({ author: { id: "unknown" } }), "");
+  assert.equal(ChatPortrait.getUserColor({}), "");
+  assert.equal(ChatPortrait.getUserColor(undefined), "");
+});

@@ -18,7 +18,11 @@ export class ChatLink {
    * @returns {void}
    */
   static updateSettings() {
-    ChatLink.showTooltip = game.settings.get(CONSTANTS.MODULE_ID, "hoverTooltip");
+    // The tooltip setting is optional: fall back to the enabled default when it is not registered.
+    const settingId = `${CONSTANTS.MODULE_ID}.hoverTooltip`;
+    ChatLink.showTooltip = game.settings.settings.has(settingId)
+      ? game.settings.get(CONSTANTS.MODULE_ID, "hoverTooltip")
+      : true;
   }
   /**
    * Bind hover and double-click handlers on the portraits of a rendered message.

@@ -151,6 +151,19 @@ function resortCharacter(activeActor, characterList, selectedCharacter) {
   let uniq = [...new Set(newCharacterList)];
   return uniq;
 }
+/**
+ * Escape a value before it is interpolated into the Speak As option markup.
+ * @param {string} value The raw actor, User or image value.
+ * @returns {string} The escaped value, safe in text and double-quoted attribute contexts.
+ */
+function escapeHtml(value) {
+  return String(value ?? "")
+    .replaceAll("&", "&amp;")
+    .replaceAll("<", "&lt;")
+    .replaceAll(">", "&gt;")
+    .replaceAll('"', "&quot;")
+    .replaceAll("'", "&#39;");
+}
 function updateSpeakerList() {
   let myUser = game.users?.find((user) => user.id === game.userId);
   let myactors = game.actors?.filter((actor) => actor.permission >= 2);
@@ -160,20 +173,24 @@ function updateSpeakerList() {
   let playerNames = users.map((u) => u.character?.name);
   myactors = resortCharacter(playerNames, myactors, selectedCharacter?.name);
   const options = [];
+  const userAvatar = escapeHtml(myUser.avatar);
+  const userName = escapeHtml(myUser.name);
   if (selectedCharacter) {
-    options.push(
-      `<option data-image="${selectedCharacter.img}" selected="selected" value="${selectedCharacter.id}">${selectedCharacter.name}</option>`,
-    );
-    options.push(
-      `<option data-image="${myUser.avatar}" name="${myUser.name}" value="userName">${myUser.name}</option>`,
-    );
+    const image = escapeHtml(selectedCharacter.img);
+    const value = escapeHtml(selectedCharacter.id);
+    const label = escapeHtml(selectedCharacter.name);
+    options.push(`<option data-image="${image}" selected="selected" value="${value}">${label}</option>`);
+    options.push(`<option data-image="${userAvatar}" name="${userName}" value="userName">${userName}</option>`);
   } else {
     options.push(
-      `<option data-image="${myUser.avatar}" selected="selected" name="${myUser.name}" value="userName">${myUser.name}</option>`,
+      `<option data-image="${userAvatar}" selected="selected" name="${userName}" value="userName">${userName}</option>`,
     );
   }
   myactors.forEach((a) => {
-    options.push(`<option data-image="${a.img}"  value="${a.id}">${a.name}</option>`);
+    const image = escapeHtml(a.img);
+    const value = escapeHtml(a.id);
+    const label = escapeHtml(a.name);
+    options.push(`<option data-image="${image}"  value="${value}">${label}</option>`);
   });
   let addText = `
 	<div style="flex: 0;" id="divnamelist">

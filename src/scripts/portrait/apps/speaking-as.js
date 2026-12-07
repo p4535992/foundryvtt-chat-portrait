@@ -16,6 +16,10 @@ let text;
 let locked;
 let lastHoveredToken;
 let currentSpeakerDisplay;
+// The context menu and the document listeners must survive a chat log re-render.
+let currentSpeakerMenu;
+let currentSpeakerMenuHost;
+let chatInputListenersBound = false;
 function getThisSceneTokenObj(speaker) {
   let token = getTokenObj(speaker.token);
   if (!token) {
@@ -48,7 +52,8 @@ function getTokenObj(id) {
  * @returns {void}
  */
 export const initSpeakingAs = function () {
-  Hooks.once("renderChatLog", renderCurrentSpeaker);
+  // The chat log can be rendered again, and the display must be restored every time.
+  Hooks.on("renderChatLog", renderCurrentSpeaker);
   // Create our div
   currentSpeakerDisplay = document.createElement("div");
   currentSpeakerDisplay.classList.add(CSS_CURRENT_SPEAKER);
@@ -298,33 +303,41 @@ function renderCurrentSpeaker() {
       // Apparently game.i18n.localize is not loaded when the button is added so it's here instead.
       $(`.${CSS_CURRENT_SPEAKER}--button`).attr("data-tooltip", i18n(`${CONSTANTS.MODULE_ID}.buttonHint`));
     }, 0);
-    const currentSpeakerToggleMenu = new foundry.applications.ux.ContextMenu(
-      chatControls.parentElement,
-      "." + CSS_CURRENT_SPEAKER,
-      [],
-    );
-    const originalRender = currentSpeakerToggleMenu.render.bind(currentSpeakerToggleMenu);
-    currentSpeakerToggleMenu.render = (...args) => {
-      const actors = game.actors?.contents.filter((a) => a.isOwner && hasTokenOnSheet(a));
-      const speakerOptions = [];
-      for (let actor of actors) {
-        speakerOptions.push({
-          name: actor.name,
-          icon: "",
-          callback: () => {
-            selectActorToken(actor);
-          },
-        });
+    // Re-rendering the chat log replaces the controls host, so the menu follows the new host.
+    const menuHost = chatControls.parentElement;
+    if (currentSpeakerMenuHost !== menuHost) {
+      // A menu that was never rendered has no element and cannot be animated closed.
+      if (currentSpeakerMenu?.element) {
+        currentSpeakerMenu.close({ animate: false });
       }
-      currentSpeakerToggleMenu.menuItems = speakerOptions;
-      originalRender(...args);
-    };
-    setTimeout(() => {
-      updateSpeaker();
+      currentSpeakerMenu = new foundry.applications.ux.ContextMenu(menuHost, "." + CSS_CURRENT_SPEAKER, [], {
+        jQuery: false,
+      });
+      const originalRender = currentSpeakerMenu.render.bind(currentSpeakerMenu);
+      currentSpeakerMenu.render = (...args) => {
+        const actors = game.actors?.contents.filter((a) => a.isOwner && hasTokenOnSheet(a));
+        const speakerOptions = [];
+        for (let actor of actors) {
+          speakerOptions.push({
+            name: actor.name,
+            icon: "",
+            callback: () => {
+              selectActorToken(actor);
+            },
+          });
+        }
+        currentSpeakerMenu.menuItems = speakerOptions;
+        originalRender(...args);
+      };
+      currentSpeakerMenuHost = menuHost;
+    }
+    if (!chatInputListenersBound) {
+      chatInputListenersBound = true;
       document.addEventListener("input", onChatContentChange);
       document.addEventListener("keyup", onChatContentChange);
       document.addEventListener("keydown", onChatKeydown);
-    }, 0);
+    }
+    setTimeout(() => updateSpeaker(), 0);
     // Remove Illandril's Chat Enhancements display
     if (game.modules.get("illandril-chat-enhancements")?.active) {
       document.getElementsByClassName("illandril-chat-enhancements--current-speaker")[0]?.remove();

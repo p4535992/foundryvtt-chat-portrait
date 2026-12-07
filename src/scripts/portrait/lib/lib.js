@@ -93,7 +93,12 @@ export function isGMConnected() {
  * @returns {boolean} True when the socket library can be used with a connected GM.
  */
 export function isGMConnectedAndSocketLibEnable() {
-  return isGMConnected() && !game.settings.get(CONSTANTS.MODULE_ID, "doNotUseSocketLibFeature");
+  if (!isGMConnected()) {
+    return false;
+  }
+  // The opt-out setting is optional: treat an unregistered setting as enabled.
+  const settingId = `${CONSTANTS.MODULE_ID}.doNotUseSocketLibFeature`;
+  return !(game.settings.settings.has(settingId) && game.settings.get(CONSTANTS.MODULE_ID, "doNotUseSocketLibFeature"));
 }
 /**
  * Wait for the given amount of milliseconds.

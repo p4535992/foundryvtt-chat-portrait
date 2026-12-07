@@ -15,6 +15,10 @@
 - Speaking As: guard the warning pattern, so an invalid regular expression no longer breaks the chat input, and re-evaluate the warning on `keyup` because ProseMirror does not dispatch `input` events.
 - Chat log: resolve the v14 `.chat-log` element before scrolling a new message into view.
 - Chat portrait: hover the speaker token placeable instead of the Token document.
+- Speaking As: restore the current speaker display when the chat log is rendered again, and bind its context menu and input listeners once per host.
+- Speak As: escape the actor and User values inserted into the speaker selector, so a crafted name cannot inject markup.
+- Chat portrait: report a message whose author cannot be resolved once in the console instead of notifying the chat on every render.
+- Settings: tolerate the optional `hoverTooltip` and `doNotUseSocketLibFeature` reads when those settings are not registered.
 
 ## Previous releases
 

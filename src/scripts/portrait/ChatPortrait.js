@@ -2408,6 +2408,11 @@ ChatPortrait.isGMFromUserID = function (userID) {
  */
 ChatPortrait.shouldOverrideMessageUnknown = () => false;
 /**
+ * Whether the missing-author warning was already reported.
+ * @type {boolean}
+ */
+ChatPortrait.warnedMissingAuthor = false;
+/**
  * Whether the current User must see the portrait styling for a message.
  * @param {object} message The message context providing the author.
  * @returns {boolean} True when the display setting matches the message author.
@@ -2435,9 +2440,10 @@ ChatPortrait.shouldOverrideMessageStyling = function (message) {
       ) {
         return true;
       }
-    } else {
-      logger.error("Impossible to get message user");
-      ui.notifications?.error(`${CONSTANTS.MODULE_ID} | Impossible to get message user`);
+    } else if (!ChatPortrait.warnedMissingAuthor) {
+      // A message whose author cannot be resolved must not raise a notification on every render.
+      ChatPortrait.warnedMissingAuthor = true;
+      logger.warn("Impossible to get the author of a chat message: the portrait styling is skipped for it.");
     }
   }
   return false;
@@ -2448,9 +2454,13 @@ ChatPortrait.shouldOverrideMessageStyling = function (message) {
  * @returns {string} The User color, or an empty string.
  */
 ChatPortrait.getUserColor = function (message) {
-  let user = game.users?.get(message.author);
+  const author = message?.author;
+  if (!author) {
+    return "";
+  }
+  let user = game.users?.get(author);
   if (!user) {
-    user = game.users?.get(message.author.id);
+    user = game.users?.get(author.id);
     if (user) {
       return user.color;
     }
