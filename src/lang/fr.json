@@ -220,6 +220,10 @@
       "disableChatPortrait": {
         "name": "Désactiver le portrait de la conversation",
         "hint": "Si vous n'avez pas besoin du portrait de la conversation généré par ce module parce que le système que vous utilisez le prend déjà en charge."
+      },
+      "hideSystemPortrait": {
+        "name": "Masquer le portrait dessiné par le système",
+        "hint": "Le système de jeu dessine parfois déjà son propre portrait dans l'en-tête du message. Lorsque cette option est activée, le module le masque afin que seul le portrait de Chat Portrait reste visible."
       }
     },
     "setting": {

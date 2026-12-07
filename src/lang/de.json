@@ -150,6 +150,10 @@
         "name": "Deaktiviere Chatportrait",
         "hint": "Falls du das durch dieses Modul erzeugte Chatportrait nicht benötigst, da das istallierte System ein eigenes erstellt."
       },
+      "hideSystemPortrait": {
+        "name": "Vom System gezeichnetes Porträt ausblenden",
+        "hint": "Das Spielsystem zeichnet möglicherweise bereits ein eigenes Porträt im Kopf der Chatnachricht. Wenn aktiviert, blendet das Modul es aus, sodass nur das Porträt von Chat Portrait sichtbar bleibt."
+      },
       "displayUnknownPlaceHolderItemIcon": {
         "name": "Platzhalter für das Label Unbekanntes Item Symbol",
         "hint": "Platzhalter für das Label Unbekanntes Item Symbol ist 'modules/chat-portrait/assets/inv-unidentified.png', abhängig von den 'Unbekannte Anzeige' Einstellungen"

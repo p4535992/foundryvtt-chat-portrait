@@ -40,6 +40,14 @@ export const registerSettings = function () {
     type: Boolean,
     default: false,
   });
+  game.settings.register(CONSTANTS.MODULE_ID, "hideSystemPortrait", {
+    name: `${CONSTANTS.MODULE_ID}.settings.hideSystemPortrait.name`,
+    hint: `${CONSTANTS.MODULE_ID}.settings.hideSystemPortrait.hint`,
+    scope: "client",
+    config: true,
+    type: Boolean,
+    default: true,
+  });
   // Form setitngs
   game.settings.register(CONSTANTS.MODULE_ID, "useTokenImage", {
     name: `${CONSTANTS.MODULE_ID}.settings.useTokenImage.name`,

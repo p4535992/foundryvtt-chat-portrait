@@ -500,6 +500,10 @@ export class ChatPortrait {
       const doNotImageReplacer = isMidiDisplaySave;
       if (doNotPrintPortrait) {
         imgElement.style.display = "none";
+      } else if (ChatPortrait.settings.hideSystemPortrait) {
+        // The game system may draw its own avatar in the header, even after this hook runs,
+        // so the stylesheet hides it through this class instead of a one-off DOM change.
+        html.classList.add("chat-portrait-hide-system-portrait");
       }
       ChatPortrait.setImageBorder(imgElement, authorColor);
       // Place the image to left of the header by injecting the HTML
@@ -1523,6 +1527,7 @@ export class ChatPortrait {
     return {
       //borderShapeList: Settings.getBorderShapeList(),
       disableChatPortrait: SettingsForm.getDisableChatPortrait(),
+      hideSystemPortrait: SettingsForm.getHideSystemPortrait(),
       useTokenImage: SettingsForm.getUseTokenImage(),
       doNotUseTokenImageWithSpecificType: SettingsForm.getDoNotUseTokenImageWithSpecificType(),
       useTokenName: SettingsForm.getUseTokenName(),
@@ -1574,6 +1579,7 @@ export class ChatPortrait {
       useTokenImage: false,
       doNotUseTokenImageWithSpecificType: "",
       useTokenName: false,
+      hideSystemPortrait: true,
       portraitSize: 36,
       portraitSizeItem: 36,
       borderShape: "square",
@@ -2559,8 +2565,14 @@ ChatPortrait.isWhisperToOther = function (speakerInfo) {
  * @returns {void}
  */
 ChatPortrait.replaceSenderWithTokenName = function (messageSenderElem, speakerInfo) {
-  const speaker = speakerInfo.message.speaker;
-  const alias = speaker.alias;
+  if (!messageSenderElem) {
+    return;
+  }
+  const speaker = speakerInfo?.message?.speaker ?? speakerInfo?.speaker ?? speakerInfo;
+  if (!speaker) {
+    return;
+  }
+  const alias = (speaker.alias ?? "").trim();
   const actorName = (ChatPortrait.getActorNameFromSpeaker(speaker) || "").trim();
   const prototypeTokenName = (ChatPortrait.getPrototypeTokenNameFromSpeaker(speaker) || "").trim();
   const tokenName = (ChatPortrait.getTokenNameFromSpeaker(speaker) || "").trim();
@@ -2568,36 +2580,83 @@ ChatPortrait.replaceSenderWithTokenName = function (messageSenderElem, speakerIn
   logger.debug(`replaceSenderWithTokenName | Actor Name '${actorName}'`);
   logger.debug(`replaceSenderWithTokenName | Prototype Token Name '${prototypeTokenName}'`);
   logger.debug(`replaceSenderWithTokenName | Token Name '${tokenName}'`);
-  if (tokenName && tokenName !== alias) {
-    logger.debug(`replaceSenderWithTokenName | Use token name replaced '${alias}' with '${tokenName}'`);
-    ChatPortrait.replaceMatchingTextNodes(messageSenderElem, tokenName, alias);
+  if (!tokenName) {
+    return;
   }
-  // else {
-  // 	if (actorName !== name) {
-  // 		ChatPortrait.replaceMatchingTextNodes(messageSenderElem[0], actorName, name);
-  // 	}
-  // }
+  // The sender shows the message alias, but some systems render the Actor name instead.
+  const displayedNames = [...new Set([alias, actorName])].filter((name) => name && name !== tokenName);
+  if (!displayedNames.length) {
+    return;
+  }
+  /**
+   * Replace every displayed name with the token name.
+   * @param {HTMLElement} senderElement The element holding the sender text.
+   * @returns {number} The number of replaced text nodes.
+   */
+  const applyTokenName = (senderElement) => {
+    if (!senderElement) {
+      return 0;
+    }
+    let replaced = 0;
+    for (const displayedName of displayedNames) {
+      replaced += ChatPortrait.replaceMatchingTextNodes(senderElement, displayedName, tokenName);
+    }
+    return replaced;
+  };
+  if (applyTokenName(messageSenderElem) > 0) {
+    logger.debug(`replaceSenderWithTokenName | The sender now shows the token name '${tokenName}'`);
+  }
+  // Some systems draw or redraw the sender after this hook, so keep watching the message.
+  const messageElement = messageSenderElem.closest?.(".message") ?? messageSenderElem;
+  ChatPortrait.watchSenderRedraw(messageElement, messageSenderElem, applyTokenName);
+};
+/**
+ * Keep the token name in the sender when the game system draws or redraws it after the render hook.
+ * @param {HTMLElement} messageElement The message element, which survives a system redraw.
+ * @param {HTMLElement} messageSenderElem The sender element decorated by this hook.
+ * @param {function(HTMLElement): number} applyTokenName Replaces the displayed names and returns the count.
+ * @returns {void}
+ */
+ChatPortrait.watchSenderRedraw = function (messageElement, messageSenderElem, applyTokenName) {
+  if (typeof MutationObserver !== "function") {
+    return;
+  }
+  // The chat log may detach the message while it redraws it, so only the timeout stops the watcher.
+  const observer = new MutationObserver(() => {
+    // The system may replace the sender element entirely, so resolve it again for every redraw.
+    applyTokenName(messageElement.querySelector?.(".message-sender") ?? messageSenderElem);
+  });
+  observer.observe(messageElement, { childList: true, subtree: true, characterData: true });
+  // Stop watching even when the system never redraws the sender.
+  const timer = setTimeout(() => observer.disconnect(), 5000);
+  // Do not keep a Node.js process alive when this timer is the last handle.
+  timer?.unref?.();
 };
 /**
  * Replace every text node exactly matching a value, walking the subtree recursively.
  * @param {Node} parent The subtree root to inspect.
  * @param {string} match The text to replace.
  * @param {string} replacement The replacement text.
- * @returns {void}
+ * @returns {number} The number of replaced text nodes.
  */
 ChatPortrait.replaceMatchingTextNodes = function (parent, match, replacement) {
-  if (!parent || !parent.hasChildNodes()) {
-    return;
+  const expected = typeof match === "string" ? match.trim() : "";
+  if (!parent || !parent.hasChildNodes() || !expected) {
+    return 0;
   }
-  for (const node of parent.childNodes) {
+  let replaced = 0;
+  // Snapshot the child list because replacing a node mutates the live NodeList.
+  for (const node of [...parent.childNodes]) {
     if (node.nodeType === Node.TEXT_NODE) {
-      if (node.wholeText.trim() === match) {
+      if (node.wholeText.trim() === expected) {
         node.parentNode.replaceChild(document.createTextNode(replacement), node);
+        replaced++;
       }
     } else {
-      ChatPortrait.replaceMatchingTextNodes(node, match, replacement);
+      replaced += ChatPortrait.replaceMatchingTextNodes(node, expected, replacement);
     }
   }
+  return replaced;
 };
 /**
  * Append the player name badge to the message header.

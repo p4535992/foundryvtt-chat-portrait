@@ -2,6 +2,10 @@
 
 ## [Unreleased]
 
+### Added
+
+- Settings: add **Hide the portrait drawn by the game system** (`hideSystemPortrait`, enabled by default), so the module portrait stays the only image next to the sender name on systems that draw their own avatar.
+
 ### Changed
 
 - Move Chat Portrait to the Foundry VTT 14 module template, including its build, native query service and release workflows.
@@ -25,6 +29,8 @@
 - Speak As: copy the selector typography from the v14 `#message-modes` buttons when the roll-type select is gone.
 - Speaking As: report an invalid warning pattern once instead of on every keystroke.
 - Documentation: state that no module is required, that libWrapper is optional with the bundled shim, and that socketlib is replaced by the native query service.
+- Use Token Name: replace the displayed sender with the token name instead of replacing the token name with the alias, and also replace the Actor name when the system renders that one.
+- Use Token Name: keep the token name when the game system draws or redraws the sender element after the render hook.
 
 ## Previous releases
 

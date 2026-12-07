@@ -15,6 +15,14 @@ export class SettingsForm {
   static setDisableChatPortrait(value) {
     game.settings.set(CONSTANTS.MODULE_ID, "disableChatPortrait", value);
   }
+  /** Read the `hideSystemPortrait` module setting. @returns {*} The current value. */
+  static getHideSystemPortrait() {
+    return game.settings.get(CONSTANTS.MODULE_ID, "hideSystemPortrait");
+  }
+  /** Write the `hideSystemPortrait` module setting. @param {*} value The new value. @returns {void} */
+  static setHideSystemPortrait(value) {
+    game.settings.set(CONSTANTS.MODULE_ID, "hideSystemPortrait", value);
+  }
   /** Read the `useTokenImage` module setting. @returns {*} The current value. */
   static getUseTokenImage() {
     return game.settings.get(CONSTANTS.MODULE_ID, "useTokenImage");

@@ -228,3 +228,122 @@ test("controlling a speaker token uses the v14 controlled accessor and control o
   ChatLink.controlToken({}, {}, token, false);
   assert.deepEqual(calls, [["control", { releaseOthers: true }]]);
 });
+
+/**
+ * Build a minimal element tree for the sender text helpers.
+ * @param {...(string|object)} children Text values or nested fake elements.
+ * @returns {object} A fake element exposing `childNodes`, `hasChildNodes` and `text`.
+ */
+function createFakeElement(...children) {
+  const nodes = children.map((child) => (typeof child === "string" ? { nodeType: 3, wholeText: child } : child));
+  // Replacement nodes inherit the parent, so a redrawn sender can be replaced again.
+  const parentNode = {
+    replaceChild: (replacement, current) => {
+      nodes[nodes.indexOf(current)] = replacement;
+      replacement.parentNode = parentNode;
+    },
+  };
+  const element = {
+    childNodes: nodes,
+    isConnected: true,
+    hasChildNodes: () => nodes.length > 0,
+    text: () => nodes.map((node) => (node.nodeType === 3 ? node.wholeText : node.text())).join(""),
+  };
+  for (const node of nodes) {
+    if (node.nodeType === 3) {
+      node.parentNode = parentNode;
+    }
+  }
+  return element;
+}
+
+test("the use token name setting replaces the displayed sender with the token name", (t) => {
+  const previousNode = globalThis.Node;
+  const previousDocument = globalThis.document;
+  const previousObserver = globalThis.MutationObserver;
+  const getTokenNameFromSpeaker = ChatPortrait.getTokenNameFromSpeaker;
+  const getActorNameFromSpeaker = ChatPortrait.getActorNameFromSpeaker;
+  const getPrototypeTokenNameFromSpeaker = ChatPortrait.getPrototypeTokenNameFromSpeaker;
+  let watched = null;
+  globalThis.Node = { TEXT_NODE: 3 };
+  globalThis.document = { createTextNode: (text) => ({ nodeType: 3, wholeText: text }) };
+  globalThis.MutationObserver = class {
+    constructor(callback) {
+      this.callback = callback;
+      this.disconnected = false;
+      watched = this;
+    }
+
+    observe() {}
+
+    disconnect() {
+      this.disconnected = true;
+    }
+  };
+  t.after(() => {
+    if (previousNode === undefined) delete globalThis.Node;
+    else globalThis.Node = previousNode;
+    if (previousDocument === undefined) delete globalThis.document;
+    else globalThis.document = previousDocument;
+    if (previousObserver === undefined) delete globalThis.MutationObserver;
+    else globalThis.MutationObserver = previousObserver;
+    ChatPortrait.getTokenNameFromSpeaker = getTokenNameFromSpeaker;
+    ChatPortrait.getActorNameFromSpeaker = getActorNameFromSpeaker;
+    ChatPortrait.getPrototypeTokenNameFromSpeaker = getPrototypeTokenNameFromSpeaker;
+  });
+
+  ChatPortrait.getTokenNameFromSpeaker = () => "Cultist Token";
+  ChatPortrait.getActorNameFromSpeaker = () => "Cultist (Linked NPC)";
+  ChatPortrait.getPrototypeTokenNameFromSpeaker = () => "Cultist";
+
+  // Foundry renders the message alias, so the alias is what must be replaced.
+  const aliased = createFakeElement("Alcolyte");
+  ChatPortrait.replaceSenderWithTokenName(aliased, { message: { speaker: { alias: "Alcolyte" } } });
+  assert.equal(aliased.text(), "Cultist Token");
+
+  // Some systems render the Actor name in the sender element instead.
+  const actorNamed = createFakeElement("Cultist (Linked NPC)");
+  ChatPortrait.replaceSenderWithTokenName(actorNamed, { message: { speaker: { alias: "Cultist (Linked NPC)" } } });
+  assert.equal(actorNamed.text(), "Cultist Token");
+
+  // Nested text nodes are walked recursively.
+  const nested = createFakeElement("prefix ", createFakeElement("Alcolyte"));
+  ChatPortrait.replaceSenderWithTokenName(nested, { message: { speaker: { alias: "Alcolyte" } } });
+  assert.equal(nested.text(), "prefix Cultist Token");
+
+  // A sender already showing the token name, or only a partial match, is left untouched.
+  const alreadyTokenName = createFakeElement("Cultist Token");
+  ChatPortrait.replaceSenderWithTokenName(alreadyTokenName, { message: { speaker: { alias: "Cultist Token" } } });
+  assert.equal(alreadyTokenName.text(), "Cultist Token");
+
+  const partial = createFakeElement("Cultist Token 2");
+  ChatPortrait.replaceSenderWithTokenName(partial, { message: { speaker: { alias: "Cultist" } } });
+  assert.equal(partial.text(), "Cultist Token 2");
+
+  // A system that redraws the sender after the render hook must not undo the replacement.
+  const redrawn = createFakeElement("Alcolyte");
+  ChatPortrait.replaceSenderWithTokenName(redrawn, { message: { speaker: { alias: "Alcolyte" } } });
+  assert.equal(redrawn.text(), "Cultist Token");
+  assert.ok(watched, "the redraw watcher must observe the sender");
+  redrawn.childNodes[0].wholeText = "Alcolyte";
+  watched.callback();
+  assert.equal(redrawn.text(), "Cultist Token");
+  assert.equal(watched.disconnected, false);
+  // A redraw without the displayed name leaves the sender alone and keeps watching.
+  watched.callback();
+  assert.equal(redrawn.text(), "Cultist Token");
+  assert.equal(watched.disconnected, false);
+
+  // A missing element, speaker or token name never throws.
+  ChatPortrait.replaceSenderWithTokenName(null, { message: { speaker: { alias: "Alcolyte" } } });
+  ChatPortrait.replaceSenderWithTokenName(createFakeElement("Alcolyte"), {});
+  ChatPortrait.getTokenNameFromSpeaker = () => "";
+  const withoutTokenName = createFakeElement("Alcolyte");
+  ChatPortrait.replaceSenderWithTokenName(withoutTokenName, { message: { speaker: { alias: "Alcolyte" } } });
+  assert.equal(withoutTokenName.text(), "Alcolyte");
+
+  // The helper reports how many text nodes it replaced and ignores an empty match.
+  assert.equal(ChatPortrait.replaceMatchingTextNodes(createFakeElement("A", "A"), "A", "B"), 2);
+  assert.equal(ChatPortrait.replaceMatchingTextNodes(createFakeElement("A"), "", "B"), 0);
+  assert.equal(ChatPortrait.replaceMatchingTextNodes(null, "A", "B"), 0);
+});

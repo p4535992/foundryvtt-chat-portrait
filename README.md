@@ -215,6 +215,8 @@ any other system need some fed back from the community
 
 - **Use Token Name**: Use the actor's Token name instead of the actor's standard name.
 
+- **Hide the portrait drawn by the game system**: Some systems (e.g. D&D 5e and Pathfinder 2e) draw their own avatar in the message header. When this setting is enabled (default) the module hides that avatar, so the Chat Portrait image is the only portrait next to the sender name. Disable it to keep both images.
+
 - **Use Avatar Player Image: Use the player's Avatar image instead of the token/actor standard image**. if true ignore the first option if a avatar image is not found is going back to the standard actor/token image of the 'mistery man', this option is ignored if you are the GM or else because everything you click will have the avatar image of the GM expect for the OOC chat message. NOTE: Every OOC message by default activate this mode because make sense no token must be associated with a OOC message even for player.
 
 ![avatar](https://github.com/p4535992/foundryvtt-chat-portrait/raw/bb6a2131b180435ebd4a422261113e5664090936/wiki/images/use_image_avatar_feature.png)

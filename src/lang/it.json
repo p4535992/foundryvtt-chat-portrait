@@ -230,6 +230,10 @@
         "name": "Disabilita il ritratto della chat",
         "hint": "Se non hai bisogno del ritratto della chat generato da questo modulo perché il sistema che utilizzi lo supporta già autonomamente."
       },
+      "hideSystemPortrait": {
+        "name": "Nascondi il ritratto disegnato dal sistema",
+        "hint": "Il sistema di gioco può già disegnare una propria immagine nell'intestazione del messaggio. Se abilitato il modulo la nasconde, così resta visibile solo il ritratto di Chat Portrait."
+      },
       "enableSpeakAs": {
         "name": "Abilita 'Parla come...' incorporato",
         "hint": "Un'integrazione incorporata del modulo 'Speak As...' incorporato"
