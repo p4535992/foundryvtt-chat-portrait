@@ -1,10 +1,14 @@
-import $ from "../lib/jquery.js";
 import Logger from "../lib/Logger.js";
 let color;
 let height;
 let bgcolor;
 const width = "80%";
 let checkedSetting = false;
+/**
+ * Wire the Speak As controls: track the speaker switch and rewrite the
+ * outgoing chat message speaker from the selected token or actor.
+ * @returns {void}
+ */
 export const readySpeakAs = function () {
   const btn = document.querySelector("#speakerSwitch");
   btn?.addEventListener("click", () => {
@@ -70,12 +74,10 @@ export const readySpeakAs = function () {
     }
   });
   Hooks.on("renderActorDirectory", () => {
-    $("#divnamelist").remove();
-    $("#chat-controls.flexrow").before(updateSpeakerList());
+    document.getElementById("divnamelist")?.remove();
+    document.querySelector("#chat-controls.flexrow")?.insertAdjacentHTML("beforebegin", updateSpeakerList());
     check();
-    $(".roll-type-select").css("color") ? (color = $(".roll-type-select").css("color")) : null;
-    $(".roll-type-select").css("height") ? (height = $(".roll-type-select").css("height")) : null;
-    $(".roll-type-select").css("background") ? (bgcolor = $(".roll-type-select").css("background")) : null;
+    applyRollTypeStyling();
     const x = document.querySelectorAll("#namelist");
     if (!x.length) {
       return;
@@ -98,20 +100,20 @@ export const readySpeakAs = function () {
     }
   });
 };
+/**
+ * Rebuild the Speak As selector inside the chat controls and copy the
+ * roll-type select styling onto it.
+ * @returns {void}
+ */
 export const renderSidebarTabSpeakAs = function () {
-  /**
-   * 自己的登入名字
-   * 自己擁有的角色
-   */
-  let HTML = $("div#chat-controls.flexrow")[0]; // $element.find(`div#chat-controls.flexrow`)[0];
-  if (!HTML) {
+  // The chat controls host element; the Speak As selector is inserted before it.
+  const chatControls = document.querySelector("div#chat-controls.flexrow");
+  if (!chatControls) {
     return;
   }
-  $("#divnamelist").remove();
-  $("#chat-controls.flexrow").before(updateSpeakerList());
-  $(".roll-type-select").css("color") ? (color = $(".roll-type-select").css("color")) : null;
-  $(".roll-type-select").css("height") ? (height = $(".roll-type-select").css("height")) : null;
-  $(".roll-type-select").css("background") ? (bgcolor = $(".roll-type-select").css("background")) : null;
+  document.getElementById("divnamelist")?.remove();
+  chatControls.insertAdjacentHTML("beforebegin", updateSpeakerList());
+  applyRollTypeStyling();
   check();
   const x = document.querySelectorAll("#namelist");
   if (width) {
@@ -130,9 +132,22 @@ export const renderSidebarTabSpeakAs = function () {
     //
     x[0].style.setProperty("background", bgcolor, "important");
   }
-  $("#namelist").attr("title", "Speak As……");
-  $("#speakerSwitch").attr("title", "Disable Speak As…… if unchecked");
+  document.getElementById("namelist")?.setAttribute("title", "Speak As……");
+  document.getElementById("speakerSwitch")?.setAttribute("title", "Disable Speak As…… if unchecked");
 };
+/**
+ * Copy the roll-type select typography onto the Speak As selector so both
+ * controls look consistent.
+ * @returns {void}
+ */
+function applyRollTypeStyling() {
+  const rollTypeSelect = document.querySelector(".roll-type-select");
+  if (!rollTypeSelect) return;
+  const computed = getComputedStyle(rollTypeSelect);
+  color = computed.color;
+  height = computed.height;
+  bgcolor = computed.background;
+}
 function resortCharacter(activeActor, characterList, selectedCharacter) {
   let newCharacterList = [];
   for (let index = 0; index < characterList.length; index++) {

@@ -86,7 +86,8 @@ test("all eight languages build with the stored Chat Portrait setting keys", asy
 test("the public ChatPortraitEnabled hook can veto a new message before rendering", (t) => {
   const previous = { game: globalThis.game, Hooks: globalThis.Hooks };
   const message = { speaker: { alias: "Rowan" } };
-  const html = { find: () => [] };
+  // The render hook now provides a DOM element, so the fixture only exposes the element API used before the veto.
+  const html = { querySelectorAll: () => [] };
   const context = { message, alias: "Rowan" };
   let called = false;
   globalThis.game = { system: { id: "dnd5e" } };

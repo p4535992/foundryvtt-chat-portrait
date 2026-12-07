@@ -14,7 +14,7 @@ export function setupHooks() {
       author: message.author,
       alias: context?.alias ?? message.alias ?? message.speaker?.alias,
     };
-    await ChatPortrait.onRenderChatMessage(message, $(element), speakerInfo);
+    await ChatPortrait.onRenderChatMessage(message, element, speakerInfo);
     setTimeout(function () {
       const log = document.querySelector("#chat-log");
       const shouldForceScroll = log ? ChatPortrait.shouldScrollToBottom(log) : false;
@@ -71,7 +71,7 @@ export async function readyHooks() {
           const img = $combatant.find(".token-image")[0];
           if (!img) return;
           const tokenID = c.token?.id;
-          let imgPath = CONSTANTS.DEF_TOKEN_IMG_PATH;
+          let imgPath;
           if (!mapCombatTrackerPortrait.get(tokenID)) {
             const actorID = c.actor?.id;
             const token = c.token;
@@ -80,8 +80,7 @@ export async function readyHooks() {
             let isOwnedFromPLayer = false;
             let useTokenImage = ChatPortrait.settings.useTokenImage;
             const actor = token.actor;
-            const doNotUseTokenImageWithSpecificType = ChatPortrait.settings
-              .doNotUseTokenImageWithSpecificType
+            const doNotUseTokenImageWithSpecificType = ChatPortrait.settings.doNotUseTokenImageWithSpecificType
               ? String(ChatPortrait.settings.doNotUseTokenImageWithSpecificType).split(",")
               : [];
             if (
@@ -98,18 +97,12 @@ export async function readyHooks() {
               for (const keyPermission in permissions) {
                 const valuePermission = permissions[keyPermission];
                 if (game.user?.isGM) {
-                  if (
-                    game.user?.id !== keyPermission &&
-                    valuePermission === CONST.DOCUMENT_OWNERSHIP_LEVELS.OWNER
-                  ) {
+                  if (game.user?.id !== keyPermission && valuePermission === CONST.DOCUMENT_OWNERSHIP_LEVELS.OWNER) {
                     userID = keyPermission;
                     break;
                   }
                 } else {
-                  if (
-                    game.user?.id === keyPermission &&
-                    valuePermission === CONST.DOCUMENT_OWNERSHIP_LEVELS.OWNER
-                  ) {
+                  if (game.user?.id === keyPermission && valuePermission === CONST.DOCUMENT_OWNERSHIP_LEVELS.OWNER) {
                     userID = game.user?.id;
                     isOwnedFromPLayer = true;
                     break;
@@ -118,13 +111,7 @@ export async function readyHooks() {
               }
             }
             const sceneID = c.sceneId ?? token.parent?.id;
-            imgPath = ChatPortrait.loadImagePathForCombatTracker(
-              tokenID,
-              actorID,
-              userID,
-              sceneID,
-              isOwnedFromPLayer,
-            );
+            imgPath = ChatPortrait.loadImagePathForCombatTracker(tokenID, actorID, userID, sceneID, isOwnedFromPLayer);
             if (imgPath?.includes(".webm")) {
               try {
                 const imgThumb = await foundry.helpers.media.ImageHelper.createThumbnail(imgPath);

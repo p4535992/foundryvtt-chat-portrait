@@ -10,6 +10,10 @@ import swade from "./systems/swade.js";
  * FOLLOW THE CONVENTION IN THE D&D 5E SYSTEM FILE
  */
 export const SYSTEMS = {
+  /**
+   * The system specific configuration of the active game system.
+   * @returns {object|undefined} The configuration of the active system, when supported.
+   */
   get DATA() {
     return {
       // ↓ ADD SYSTEMS HERE ↓

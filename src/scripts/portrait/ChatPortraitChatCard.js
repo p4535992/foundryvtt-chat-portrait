@@ -12,13 +12,20 @@ export class ChatPortraitChatCard extends globalThis.foundry.documents.ChatMessa
     super(message);
     this.updateBinding(message, html, speakerInfo, imageReplacer);
   }
+  /**
+   * The live ChatMessage document bound to this card instance.
+   * @returns {object|undefined} The ChatMessage document from the game collection.
+   */
   get message() {
     return game.messages?.get(this.id);
   }
   /**
    * Initializes data. Used in the constructor or by ChatPortraitChatCard.bind().
-   * @param {*} message
-   * @param {*} html
+   * @param {object} message The ChatMessage document being rendered.
+   * @param {HTMLElement} html The rendered chat message element.
+   * @param {object} speakerInfo Speaker, author and message context.
+   * @param {object} [imageReplacer] Optional image replacer configuration.
+   * @returns {void}
    * @private
    */
   updateBinding(message, html, speakerInfo, imageReplacer) {
@@ -28,11 +35,14 @@ export class ChatPortraitChatCard extends globalThis.foundry.documents.ChatMessa
   /**
    * Inflates an existing chat message, adding runtime elements
    * and events to it. Does nothing if the message is not the correct type.
-   * @param {object} message
-   * @param {object} html
+   * @param {object} message The ChatMessage document being rendered.
+   * @param {HTMLElement} html The rendered chat message element.
+   * @param {object} speakerInfo Speaker, author and message context.
+   * @param {object} [imageReplacer] Optional image replacer configuration.
+   * @returns {Promise<ChatPortraitChatCard|null>} The bound card, or null when the message is not a chat card.
    */
   static async bind(message, html, speakerInfo, imageReplacer) {
-    const chatCard = html.find(".message-sender");
+    const chatCard = html.querySelectorAll(".message-sender");
     if (chatCard.length === 0) {
       return null;
     }
@@ -47,7 +57,7 @@ export class ChatPortraitChatCard extends globalThis.foundry.documents.ChatMessa
       // otherwise the border color will be incorrectly transparent
       window.setTimeout(() => {
         //
-        globalThis.gsap?.from(html.get(), {
+        globalThis.gsap?.from(html, {
           "border-color": "red",
           "box-shadow": "0 0 6px inset #ff6400",
           duration: 2,

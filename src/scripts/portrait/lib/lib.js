@@ -1,10 +1,20 @@
 import CONSTANTS from "../constants.js";
 
+/**
+ * Resolve a Token document from its UUID.
+ * @param {string} documentUuid The UUID of the token or of its parent document.
+ * @returns {Promise<object|undefined>} The Token document, when available.
+ */
 export async function getToken(documentUuid) {
   const document = await foundry.utils.fromUuid(documentUuid);
   //
   return document?.token ?? document;
 }
+/**
+ * List the tokens owned by the current User, preferring the controlled ones for a GM.
+ * @param {boolean} priorityToControlledIfGM Whether controlled tokens take precedence.
+ * @returns {object[]|undefined} The list of token placeables.
+ */
 export function getOwnedTokens(priorityToControlledIfGM) {
   const gm = game.user?.isGM;
   if (gm) {
@@ -33,9 +43,19 @@ export function getOwnedTokens(priorityToControlledIfGM) {
   }
   return ownedTokens;
 }
+/**
+ * Whether a value looks like a document UUID.
+ * @param {*} inId The value to inspect.
+ * @returns {boolean|number} True when the value is a UUID-shaped string.
+ */
 export function is_UUID(inId) {
   return typeof inId === "string" && (inId.match(/\./g) || []).length && !inId.endsWith(".");
 }
+/**
+ * Read the UUID of a document or of the document owning the target.
+ * @param {*} target The document, or an object exposing a document.
+ * @returns {string|boolean} The UUID, or false when unavailable.
+ */
 export function getUuid(target) {
   // If it's an actor, get its TokenDocument
   // If it's a token, get its Document
@@ -44,34 +64,75 @@ export function getUuid(target) {
   const document = getDocument(target);
   return document?.uuid ?? false;
 }
+/**
+ * Read the document of a target, or the target itself when it is already a document.
+ * @param {*} target The document, or an object exposing a document.
+ * @returns {object|undefined} The document, when available.
+ */
 export function getDocument(target) {
   if (target instanceof foundry.abstract.Document) return target;
   return target?.document;
 }
+/**
+ * Whether a value is a finite number.
+ * @param {*} inNumber The value to inspect.
+ * @returns {boolean} True when the value is a finite number.
+ */
 export function is_real_number(inNumber) {
   return !isNaN(inNumber) && typeof inNumber === "number" && isFinite(inNumber);
 }
+/**
+ * Whether at least one GM is connected.
+ * @returns {boolean} True when an active GM exists.
+ */
 export function isGMConnected() {
   return !!Array.from(game.users).find((user) => user.isGM && user.active);
 }
+/**
+ * Whether a GM is connected and the socket library feature is enabled.
+ * @returns {boolean} True when the socket library can be used with a connected GM.
+ */
 export function isGMConnectedAndSocketLibEnable() {
   return isGMConnected() && !game.settings.get(CONSTANTS.MODULE_ID, "doNotUseSocketLibFeature");
 }
+/**
+ * Wait for the given amount of milliseconds.
+ * @param {number} ms The delay in milliseconds.
+ * @returns {Promise<void>} A promise resolved after the delay.
+ */
 export function wait(ms) {
   return new Promise((resolve) => setTimeout(resolve, ms));
 }
+/**
+ * Whether a User is an active GM.
+ * @param {object} user The User to inspect.
+ * @returns {boolean} True when the User is a GM and is connected.
+ */
 export function isActiveGM(user) {
   return user.active && user.isGM;
 }
+/**
+ * List the active GMs.
+ * @returns {object[]|undefined} The list of connected GM users.
+ */
 export function getActiveGMs() {
   return game.users?.filter(isActiveGM);
 }
+/**
+ * Whether the current User is the GM responsible for the socket library operations.
+ * @returns {boolean} True when the current User is the first active GM.
+ */
 export function isResponsibleGM() {
   if (!game.user?.isGM) return false;
   return !getActiveGMs()?.some((other) => other.id < game.user?.id);
 }
 
 // =========================================================================================
+/**
+ * Localize a string and reduce it to its lowercase alphanumeric characters.
+ * @param {string} stringToCleanUp The string to normalize.
+ * @returns {string} The normalized string.
+ */
 export function cleanUpString(stringToCleanUp) {
   // regex expression to match all non-alphanumeric characters in string
   const regex = /[^A-Za-z0-9]/g;
@@ -81,6 +142,13 @@ export function cleanUpString(stringToCleanUp) {
     return stringToCleanUp;
   }
 }
+/**
+ * Compare two strings after normalization, optionally allowing a prefix match.
+ * @param {string} stringToCheck1 The first string.
+ * @param {string} stringToCheck2 The second string.
+ * @param {boolean} [startsWith] Whether a prefix match is accepted.
+ * @returns {boolean} True when the strings match.
+ */
 export function isStringEquals(stringToCheck1, stringToCheck2, startsWith = false) {
   if (stringToCheck1 && stringToCheck2) {
     const s1 = cleanUpString(stringToCheck1) ?? "";
@@ -119,14 +187,14 @@ export function duplicateExtended(obj) {
 /**
  *
  * @param obj Little helper for loop enum element on typescript
- * @href https://www.petermorlion.com/iterating-a-typescript-enum/
+ * @see https://www.petermorlion.com/iterating-a-typescript-enum/
  * @returns
  */
 export function enumKeys(obj) {
   return Object.keys(obj).filter((k) => Number.isNaN(+k));
 }
 /**
- * @href https://stackoverflow.com/questions/7146217/merge-2-arrays-of-objects
+ * @see https://stackoverflow.com/questions/7146217/merge-2-arrays-of-objects
  * @param target
  * @param source
  * @param prop

@@ -5,6 +5,10 @@ import { SYSTEMS } from "./systems.js";
 // export const CONSTANTS.MODULE_ID = 'chat-portrait';
 // export const INV_UNIDENTIFIED_BOOK = `modules/${CONSTANTS.MODULE_ID}/assets/inv-unidentified-book.png`;
 // export const CHAT_PORTRAIT_DEF_TOKEN_IMG_NAME = 'mystery-man';
+/**
+ * Register every module setting and menu exposed by Chat Portrait.
+ * @returns {void}
+ */
 export const registerSettings = function () {
   game.settings.registerMenu(CONSTANTS.MODULE_ID, "resetAllSettings", {
     name: `${CONSTANTS.MODULE_ID}.setting.reset.name`,
@@ -476,7 +480,9 @@ async function confirmReset() {
     defaultYes: false,
   });
   if (!confirmed) return;
-  const records = game.settings.storage.get("world").filter((setting) => setting.key.startsWith(`${CONSTANTS.MODULE_ID}.`));
+  const records = game.settings.storage
+    .get("world")
+    .filter((setting) => setting.key.startsWith(`${CONSTANTS.MODULE_ID}.`));
   for (const setting of records) {
     Logger.log(`Reset setting '${setting.key}'`);
     await setting.delete();

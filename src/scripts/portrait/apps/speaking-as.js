@@ -42,6 +42,10 @@ function getTokenObj(id) {
   }
   return canvas.tokens?.get(id);
 }
+/**
+ * Initialize the speaking-as integration with the current speaker.
+ * @returns {void}
+ */
 export const initSpeakingAs = function () {
   Hooks.once("renderChatLog", renderCurrentSpeaker);
   // Create our div
@@ -132,6 +136,11 @@ function convertToOoc(messageData) {
     actor: newActorD,
   });
 }
+/**
+ * Override the speaker of a message with the current speaking-as selection.
+ * @param {object} messageData The message document being created.
+ * @returns {void}
+ */
 export function overrideMessage(messageData) {
   if (mode() === 0) return;
   switch (messageData?.flags?.cgmp?.subType) {
@@ -154,11 +163,16 @@ export function overrideMessage(messageData) {
 function mode() {
   return Number($(`.${CSS_CURRENT_SPEAKER}--buttonInset`).attr("mode"));
 }
+/**
+ * Update the stored speaker from the token controlled by the current User.
+ * @returns {void}
+ */
 export function updateSpeaker() {
   // Get the token speaker, if it doesn't exist it turns undefined.
   let tokenDocument = null;
   const speaker = CONFIG.ChatMessage.documentClass.getSpeaker();
-  if (speaker.scene && speaker.token) tokenDocument = foundry.utils.fromUuidSync(`Scene.${speaker.scene}.Token.${speaker.token}`);
+  if (speaker.scene && speaker.token)
+    tokenDocument = foundry.utils.fromUuidSync(`Scene.${speaker.scene}.Token.${speaker.token}`);
   let name = speaker.alias;
   let lockReason = false;
   if (mode() !== 0) {
@@ -275,7 +289,11 @@ function renderCurrentSpeaker() {
       // Apparently game.i18n.localize is not loaded when the button is added so it's here instead.
       $(`.${CSS_CURRENT_SPEAKER}--button`).attr("data-tooltip", Logger.i18n(`${CONSTANTS.MODULE_ID}.buttonHint`));
     }, 0);
-    const currentSpeakerToggleMenu = new foundry.applications.ux.ContextMenu(chatControls.parentElement, "." + CSS_CURRENT_SPEAKER, []);
+    const currentSpeakerToggleMenu = new foundry.applications.ux.ContextMenu(
+      chatControls.parentElement,
+      "." + CSS_CURRENT_SPEAKER,
+      [],
+    );
     const originalRender = currentSpeakerToggleMenu.render.bind(currentSpeakerToggleMenu);
     currentSpeakerToggleMenu.render = (...args) => {
       const actors = game.actors?.contents.filter((a) => a.isOwner && hasTokenOnSheet(a));
