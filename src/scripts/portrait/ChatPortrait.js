@@ -2631,15 +2631,29 @@ ChatPortrait.getMessageTypeVisible = function (speakerInfo) {
 };
 /**
  * Read the chat log element from the chat log application.
- * @param {object} chatLog The chat log application instance.
+ * @param {object} [chatLog] The chat log application instance; defaults to the sidebar chat.
  * @returns {HTMLElement|null} The chat log element, or null when unavailable.
  */
 ChatPortrait.getLogElement = function (chatLog) {
-  const el = chatLog?.element;
-  if (!el || !(el instanceof HTMLElement)) {
+  const el = chatLog?.element ?? globalThis.ui?.chat?.element;
+  if (!el) {
     return null;
   }
-  return el.matches("#chat-log") ? el : el.querySelector("#chat-log");
+  if (typeof el.matches === "function" && el.matches(".chat-log")) {
+    return el;
+  }
+  return el.querySelector?.(".chat-log") ?? null;
+};
+/**
+ * Scroll the chat log to the bottom when the reader is already near it.
+ * @returns {void}
+ */
+ChatPortrait.scrollChatToBottom = function () {
+  const log = ChatPortrait.getLogElement();
+  if (!log || !ChatPortrait.shouldScrollToBottom(log)) {
+    return;
+  }
+  log.scrollTo({ behavior: "smooth", top: log.scrollHeight });
 };
 /**
  * Whether the chat log is close enough to the bottom to be scrolled automatically.

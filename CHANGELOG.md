@@ -7,6 +7,15 @@
 - Move Chat Portrait to the Foundry VTT 14 module template, including its build, native query service and release workflows.
 - Preserve the module ID, portrait settings, image-replacer API, eight languages and system-specific styles.
 
+### Fixed
+
+- Speak As: insert the selector next to the v14 `#chat-controls` element and keep the speaker switch enabled on render.
+- Speaking As: convert an in-character message through the `style` field, so the out-of-character conversion works again.
+- Speaking As: update the current speaker icon, name and lock state, and read the `<prose-mirror>` chat input value.
+- Speaking As: guard the warning pattern, so an invalid regular expression no longer breaks the chat input, and re-evaluate the warning on `keyup` because ProseMirror does not dispatch `input` events.
+- Chat log: resolve the v14 `.chat-log` element before scrolling a new message into view.
+- Chat portrait: hover the speaker token placeable instead of the Token document.
+
 ## Previous releases
 
 ### 14.0.0 

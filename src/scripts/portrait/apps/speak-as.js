@@ -3,17 +3,23 @@ let color;
 let height;
 let bgcolor;
 const width = "80%";
-let checkedSetting = false;
+let checkedSetting = true;
+/**
+ * Find the chat controls host element where the Speak As selector is inserted.
+ * @returns {HTMLElement|null} The chat controls element, or null when the chat is not rendered.
+ */
+function findChatControls() {
+  return document.querySelector("#chat-controls, .chat-controls");
+}
 /**
  * Wire the Speak As controls: track the speaker switch and rewrite the
  * outgoing chat message speaker from the selected token or actor.
  * @returns {void}
  */
 export const readySpeakAs = function () {
-  const btn = document.querySelector("#speakerSwitch");
-  btn?.addEventListener("click", () => {
-    //
-    checkedSetting = document?.getElementById("speakerSwitch")?.checked;
+  document.addEventListener("change", (event) => {
+    if (event.target?.id !== "speakerSwitch") return;
+    checkedSetting = event.target.checked;
   });
   Hooks.on("chatMessage", (_dialog, _$element, targets) => {
     let namelist = document.getElementById("namelist");
@@ -74,30 +80,7 @@ export const readySpeakAs = function () {
     }
   });
   Hooks.on("renderActorDirectory", () => {
-    document.getElementById("divnamelist")?.remove();
-    document.querySelector("#chat-controls.flexrow")?.insertAdjacentHTML("beforebegin", updateSpeakerList());
-    check();
-    applyRollTypeStyling();
-    const x = document.querySelectorAll("#namelist");
-    if (!x.length) {
-      return;
-    }
-    if (width) {
-      //
-      x[0].style.setProperty("width", width, "important");
-    }
-    if (color) {
-      //
-      x[0].style.setProperty("color", color, "important");
-    }
-    if (height) {
-      //
-      x[0].style.setProperty("height", height, "important");
-    }
-    if (bgcolor) {
-      //
-      x[0].style.setProperty("background", bgcolor, "important");
-    }
+    renderSidebarTabSpeakAs();
   });
 };
 /**
@@ -107,7 +90,7 @@ export const readySpeakAs = function () {
  */
 export const renderSidebarTabSpeakAs = function () {
   // The chat controls host element; the Speak As selector is inserted before it.
-  const chatControls = document.querySelector("div#chat-controls.flexrow");
+  const chatControls = findChatControls();
   if (!chatControls) {
     return;
   }
@@ -115,24 +98,27 @@ export const renderSidebarTabSpeakAs = function () {
   chatControls.insertAdjacentHTML("beforebegin", updateSpeakerList());
   applyRollTypeStyling();
   check();
-  const x = document.querySelectorAll("#namelist");
+  const namelist = document.getElementById("namelist");
+  if (!namelist) {
+    return;
+  }
   if (width) {
     //
-    x[0].style.setProperty("width", width, "important");
+    namelist.style.setProperty("width", width, "important");
   }
   if (color) {
     //
-    x[0].style.setProperty("color", color, "important");
+    namelist.style.setProperty("color", color, "important");
   }
   if (height) {
     //
-    x[0].style.setProperty("height", height, "important");
+    namelist.style.setProperty("height", height, "important");
   }
   if (bgcolor) {
     //
-    x[0].style.setProperty("background", bgcolor, "important");
+    namelist.style.setProperty("background", bgcolor, "important");
   }
-  document.getElementById("namelist")?.setAttribute("title", "Speak As……");
+  namelist.setAttribute("title", "Speak As……");
   document.getElementById("speakerSwitch")?.setAttribute("title", "Disable Speak As…… if unchecked");
 };
 /**

@@ -15,13 +15,7 @@ export function setupHooks() {
       alias: context?.alias ?? message.alias ?? message.speaker?.alias,
     };
     await ChatPortrait.onRenderChatMessage(message, element, speakerInfo);
-    setTimeout(function () {
-      const log = document.querySelector("#chat-log");
-      const shouldForceScroll = log ? ChatPortrait.shouldScrollToBottom(log) : false;
-      if (log && shouldForceScroll) {
-        log.scrollTo({ behavior: "smooth", top: log.scrollHeight });
-      }
-    }, 50);
+    setTimeout(() => ChatPortrait.scrollChatToBottom(), 50);
   });
   Hooks.on("preCreateChatMessage", (message) => {
     if (message.speaker?.token) {

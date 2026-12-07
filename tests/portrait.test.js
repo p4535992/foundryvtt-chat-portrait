@@ -110,3 +110,48 @@ test("the public ChatPortraitEnabled hook can veto a new message before renderin
   assert.equal(ChatPortrait.onRenderChatMessage(message, html, context), html);
   assert.equal(called, true);
 });
+test("the chat log is resolved from the sidebar chat and scrolled only near the bottom", (t) => {
+  const previous = globalThis.ui;
+  const scrolled = [];
+  const log = {
+    scrollHeight: 1000,
+    clientHeight: 500,
+    scrollTop: 500,
+    scrollTo: (options) => scrolled.push(options),
+  };
+  const chatElement = { matches: () => false, querySelector: (selector) => (selector === ".chat-log" ? log : null) };
+  globalThis.ui = { chat: { element: chatElement } };
+  t.after(() => {
+    if (previous === undefined) delete globalThis.ui;
+    else globalThis.ui = previous;
+  });
+
+  // The v14 chat log is an <ol class="chat-log"> inside the chat application, not an #chat-log element.
+  assert.equal(ChatPortrait.getLogElement(), log);
+  assert.equal(ChatPortrait.getLogElement({ element: chatElement }), log);
+  const directLog = { ...chatElement, matches: () => true };
+  assert.equal(ChatPortrait.getLogElement({ element: directLog }), directLog);
+  assert.equal(ChatPortrait.getLogElement({ element: { matches: () => false, querySelector: () => null } }), null);
+
+  assert.equal(ChatPortrait.shouldScrollToBottom(log), true);
+  ChatPortrait.scrollChatToBottom();
+  assert.deepEqual(scrolled, [{ behavior: "smooth", top: 1000 }]);
+
+  // A reader who scrolled away from the bottom keeps the current position.
+  log.scrollTop = 0;
+  assert.equal(ChatPortrait.shouldScrollToBottom(log), false);
+  ChatPortrait.scrollChatToBottom();
+  assert.deepEqual(scrolled, [{ behavior: "smooth", top: 1000 }]);
+});
+
+test("the chat log helpers tolerate a missing chat application", (t) => {
+  const previous = globalThis.ui;
+  delete globalThis.ui;
+  t.after(() => {
+    if (previous !== undefined) globalThis.ui = previous;
+  });
+  assert.equal(ChatPortrait.getLogElement(), null);
+  assert.equal(ChatPortrait.getLogElement({ element: null }), null);
+  assert.equal(ChatPortrait.getLogElement({}), null);
+  assert.doesNotThrow(() => ChatPortrait.scrollChatToBottom());
+});

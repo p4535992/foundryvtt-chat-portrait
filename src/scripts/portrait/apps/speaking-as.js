@@ -120,21 +120,19 @@ function convertToOoc(messageData) {
   // For all types of messages, change the speaker to the GM.
   // Convert in-character message to out-of-character, and remove the actor and token.
   const isInCharacter = CONST.CHAT_MESSAGE_STYLES.IC === messageData.style;
-  const newType = isInCharacter ? CONST.CHAT_MESSAGE_STYLES.OOC : messageData.style;
-  const newActor = isInCharacter ? null : messageData.speaker.actor;
-  const newToken = isInCharacter ? null : messageData.speaker.token;
-  const newTokenD = isInCharacter ? null : messageData.token;
-  const newActorD = isInCharacter ? null : messageData.actor;
+  const newStyle = isInCharacter ? CONST.CHAT_MESSAGE_STYLES.OOC : messageData.style;
   const user = messageData.author ?? game.users?.get(messageData.user);
+  if (!user) {
+    logger.warn(`Cannot convert the message to out of character: the author is unknown.`);
+    return;
+  }
   updateMessageData(messageData, {
-    type: newType,
+    style: newStyle,
     speaker: {
-      actor: newActor,
+      actor: isInCharacter ? null : messageData.speaker?.actor,
       alias: user.name,
-      token: newToken,
+      token: isInCharacter ? null : messageData.speaker?.token,
     },
-    token: newTokenD,
-    actor: newActorD,
   });
 }
 /**
@@ -162,7 +160,8 @@ export function overrideMessage(messageData) {
   }
 }
 function mode() {
-  return Number($(`.${CSS_CURRENT_SPEAKER}--buttonInset`).attr("mode"));
+  const value = Number(document.querySelector(`.${CSS_CURRENT_SPEAKER}--buttonInset`)?.getAttribute("mode"));
+  return Number.isFinite(value) ? value : 0;
 }
 /**
  * Update the stored speaker from the token controlled by the current User.
@@ -267,18 +266,27 @@ export function updateSpeaker() {
     })
     // double click to pan to the token
     .dblclick(() => panToSpeaker(speakerObject));
-  $(image).on("load", () => {
-    if ($(`${CSS_CURRENT_SPEAKER}--icon`).html() !== image.html()) {
-      $(`.${CSS_CURRENT_SPEAKER}--icon`).replaceWith(image);
+  const applyDisplay = () => {
+    const icon = document.querySelector(`.${CSS_CURRENT_SPEAKER}--icon`);
+    if (icon && icon.getAttribute("src") !== image.attr("src")) {
+      icon.replaceWith(image[0]);
     }
-    if ($(`${CSS_CURRENT_SPEAKER}--text`).html() !== text.html()) {
-      $(`.${CSS_CURRENT_SPEAKER}--text`).replaceWith(text);
+    const label = document.querySelector(`.${CSS_CURRENT_SPEAKER}--text`);
+    if (label && label.textContent !== text.text()) {
+      label.replaceWith(text[0]);
     }
-    if ($(`${CSS_CURRENT_SPEAKER}--locked`).html() !== locked.html()) {
-      $(`.${CSS_CURRENT_SPEAKER}--locked`).replaceWith(locked);
+    const lock = document.querySelector(`.${CSS_CURRENT_SPEAKER}--locked`);
+    if (lock && lock.getAttribute("data-tooltip") !== locked.attr("data-tooltip")) {
+      lock.replaceWith(locked[0]);
     }
     setTimeout(checkWarn, 0);
-  });
+  };
+  const imageElement = image[0];
+  if (imageElement?.complete && imageElement.naturalWidth > 0) {
+    applyDisplay();
+  } else {
+    imageElement?.addEventListener("load", applyDisplay, { once: true });
+  }
 }
 function renderCurrentSpeaker() {
   if (game.settings.get(CONSTANTS.MODULE_ID, "enableSpeakingAs")) {
@@ -311,16 +319,11 @@ function renderCurrentSpeaker() {
       currentSpeakerToggleMenu.menuItems = speakerOptions;
       originalRender(...args);
     };
-    setTimeout(async () => {
+    setTimeout(() => {
       updateSpeaker();
-      $("#chat-message").on("input", () => {
-        checkWarn();
-      });
-      $("#chat-message").on("keydown", () => {
-        $("#chat-message").removeClass(CSS_PREFIX + "warning");
-        //
-        game.tooltip.deactivate();
-      });
+      document.addEventListener("input", onChatContentChange);
+      document.addEventListener("keyup", onChatContentChange);
+      document.addEventListener("keydown", onChatKeydown);
     }, 0);
     // Remove Illandril's Chat Enhancements display
     if (game.modules.get("illandril-chat-enhancements")?.active) {
@@ -328,33 +331,69 @@ function renderCurrentSpeaker() {
     }
   }
 }
+/**
+ * Clear the speaking-as warning highlight from the chat input.
+ * @param {HTMLElement|null} input The chat input element.
+ * @returns {void}
+ */
+function clearWarning(input) {
+  input?.classList.remove(`${CSS_PREFIX}warning`);
+  game.tooltip.deactivate();
+}
+/**
+ * Re-evaluate the speaking-as warning after the chat input content changes.
+ *
+ * The v14 chat input is a <prose-mirror> element driven by ProseMirror, which applies
+ * its changes without dispatching a native "input" event, so "keyup" is the event that
+ * reports a typed character. The "input" event is kept for programmatic value changes.
+ * @param {Event} event The originating input or key event.
+ * @returns {void}
+ */
+function onChatContentChange(event) {
+  if (!event.target?.closest?.("#chat-message")) return;
+  checkWarn();
+}
+/**
+ * Clear the speaking-as warning as soon as the User presses a key in the chat input.
+ * @param {Event} event The originating key event.
+ * @returns {void}
+ */
+function onChatKeydown(event) {
+  const input = event.target?.closest?.("#chat-message");
+  if (!input) return;
+  clearWarning(input);
+}
 function checkWarn() {
-  // Add a warning on key enter if the textarea contains quotes, as if you were talking in character.
-  if (
-    game.settings.get(CONSTANTS.MODULE_ID, "speakingAsWarningCharacters") === "" ||
-    $(".chat-portrait--currentSpeaker--text").text() !== game.user?.name || // Return if speaking out of character
-    ["/ic", "/ooc", "/emote"].some((str) => $("#chat-message").val()?.includes(str)) // Return if the message contains a command that would deliberately make you speak in or out of character
-  ) {
-    $("#chat-message").removeClass(CSS_PREFIX + "warning");
-    //
-    game.tooltip.deactivate();
+  // Add a warning on key enter if the chat input contains quotes, as if you were talking in character.
+  const input = document.getElementById("chat-message");
+  const pattern = game.settings.get(CONSTANTS.MODULE_ID, "speakingAsWarningCharacters");
+  const speakerName = document.querySelector(`.${CSS_CURRENT_SPEAKER}--text`)?.textContent ?? "";
+  const value = typeof input?.value === "string" ? input.value : "";
+  // Return if the setting is empty, if the User speaks out of character or if the message
+  // contains a command that would deliberately make the User speak in or out of character.
+  if (!pattern || speakerName !== game.user?.name || ["/ic", "/ooc", "/emote"].some((str) => value.includes(str))) {
+    clearWarning(input);
     return;
   }
-  const regex = new RegExp(game.settings.get(CONSTANTS.MODULE_ID, "speakingAsWarningCharacters"));
-  if (regex.test($("#chat-message").val())) {
-    $("#chat-message").addClass(CSS_PREFIX + "warning");
-    //
-    game.tooltip.activate($("#chat-message")[0], {
-      text: i18nFormat(`${CONSTANTS.MODULE_ID}.speakingAs.buttonHint.warning`, {
-        characters: game.settings.get(CONSTANTS.MODULE_ID, "speakingAsWarningCharacters"),
-      }),
-      direction: "LEFT",
-    });
-  } else {
-    $("#chat-message").removeClass(CSS_PREFIX + "warning");
-    //
-    game.tooltip.deactivate();
+  let regex;
+  try {
+    regex = new RegExp(pattern);
+  } catch (error) {
+    logger.warn(`Invalid speaking-as warning pattern: ${error.message}`);
+    clearWarning(input);
+    return;
   }
+  if (!regex.test(value)) {
+    clearWarning(input);
+    return;
+  }
+  input.classList.add(`${CSS_PREFIX}warning`);
+  game.tooltip.activate(input, {
+    text: i18nFormat(`${CONSTANTS.MODULE_ID}.speakingAs.buttonHint.warning`, {
+      characters: pattern,
+    }),
+    direction: "LEFT",
+  });
 }
 // Hooks.on("controlToken", updateSpeaker);
 // Hooks.on('preCreateChatMessage', overrideMessage);

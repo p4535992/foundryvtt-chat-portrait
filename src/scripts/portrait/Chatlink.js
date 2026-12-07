@@ -378,18 +378,13 @@ ChatLink.i18nFormat = (toTranslate, data) => game.i18n.format(toTranslate, data)
  */
 ChatLink.hoverIn = (event, speaker) => {
   const token = ChatPortrait.getTokenFromSpeaker(speaker);
-  if (token && token.visible) {
-    event.fromChat = true;
-    //
-    if (token._object) {
-      //
-      token._object._onHoverIn(event);
-      ChatLink.lastHoveredToken = token;
-    } else {
-      // Bug fix : https://github.com/p4535992/foundryvtt-chat-portrait/issues/35
-      //   logger.warn(`Can't hover in the chat portrait of the token '${token}'`);
-    }
+  const placeable = token?.object ?? null;
+  if (!placeable?.visible) {
+    return;
   }
+  event.fromChat = true;
+  placeable._onHoverIn(event);
+  ChatLink.lastHoveredToken = placeable;
 };
 /**
  * Forward a mouse leave event to the last hovered token.
@@ -398,10 +393,11 @@ ChatLink.hoverIn = (event, speaker) => {
  */
 ChatLink.hoverOut = (event) => {
   //
-  if (ChatLink.lastHoveredToken && ChatLink.lastHoveredToken._hover) {
+  const token = ChatLink.lastHoveredToken;
+  if (token?.hover) {
     event.fromChat = true;
     //
-    ChatLink.lastHoveredToken._onHoverOut(event);
+    token._onHoverOut(event);
     ChatLink.lastHoveredToken = null;
   }
 };
