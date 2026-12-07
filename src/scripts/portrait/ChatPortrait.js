@@ -1028,56 +1028,8 @@ export class ChatPortrait {
               }
             }
           } else {
-            if (elementItemImageList.length > 0) {
-              const elementItemImage = elementItemImageList[i];
-              if (!elementItemImage) {
-                continue;
-              }
-              const size = ChatPortrait.settings.portraitSizeItem;
-              if (size && size > 0) {
-                elementItemImage.width = size;
-                elementItemImage.height = size;
-              }
-              //   if (!elementItemImage.src || elementItemImage.src?.includes(CONSTANTS.DEF_TOKEN_IMG_NAME)) {
-              //     elementItemImage.src = ChatPortrait.settings.displayUnknownPlaceHolderItemIcon;
-              //   }
-              if (elementItemImage.classList.contains(`chat-portrait-message-portrait-${gameSystemId}`)) {
-                elementItemImage.classList.remove(`chat-portrait-message-portrait-${gameSystemId}`);
-              }
-              if (!doNotImageReplacer && !doNotPrependImage && !elementItemImage.src.endsWith("/game")) {
-                if (
-                  // PATCH FOR MONK JOURNAL https://github.com/p4535992/foundryvtt-chat-portrait/issues/16
-                  !elementItemImage.classList.contains(`chat-actor-icon`) &&
-                  // PATCH FOR PF2E DAMAGE https://github.com/p4535992/foundryvtt-chat-portrait/issues/15
-                  !(game.system.id === "pf2e" && messageContent.querySelectorAll(".damage-application")?.length > 0)
-                ) {
-                  elementItemImage.classList.add(`chat-portrait-image-size-name-${gameSystemId}`);
-                  elementItemText.prepend(elementItemImage);
-                }
-              }
-            } else {
-              if (ChatPortrait.useImageReplacer(html)) {
-                // REMOVED SEEM OVERKILL
-                /*
-        const elementItemImage:HTMLImageElement = <HTMLImageElement> document.createElement("img");
-        if(!elementItemImage){
-          continue;
-        }
-        const size: number = ChatPortrait.settings.portraitSizeItem;
-        if(size && size > 0){
-          elementItemImage.width = size;
-          elementItemImage.height = size;
-        }
-        if( !doNotImageReplacer && (!elementItemImage.src || elementItemImage.src?.includes(CHAT_PORTRAIT_DEF_TOKEN_IMG_NAME))){
-          elementItemImage.src = ChatPortrait.settings.displayUnknownPlaceHolderItemIcon;
-        }
-        if(!elementItemImage.classList.contains(`chat-portrait-message-portrait-${gameSystemId}`)){
-          elementItemImage.classList.add(`chat-portrait-message-portrait-${gameSystemId}`);
-        }
-        if(!isRollTable) elementItemText.prepend(elementItemImage);
-        */
-              }
-            }
+            // Issue #52: without a replacer image the content images must stay where the system
+            // put them, otherwise a message that draws its own cards loses its layout and size.
           }
           //   if (ChatPortrait.shouldOverrideMessageUnknown(messageData)) {
           //     elementItemText.innerText = ChatPortrait.settings.displayUnknownPlaceHolderItemName;

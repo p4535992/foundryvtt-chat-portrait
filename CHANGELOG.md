@@ -31,6 +31,7 @@
 - Documentation: state that no module is required, that libWrapper is optional with the bundled shim, and that socketlib is replaced by the native query service.
 - Use Token Name: replace the displayed sender with the token name instead of replacing the token name with the alias, and also replace the Actor name when the system renders that one.
 - Use Token Name: keep the token name when the game system draws or redraws the sender element after the render hook.
+- Chat message content: leave the images of the message content where the game system draws them, instead of moving the first one into the flavor text and resizing it to the item size (issue #52).
 
 ## Previous releases
 
