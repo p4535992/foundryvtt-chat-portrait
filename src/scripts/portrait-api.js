@@ -4,8 +4,20 @@
  */
 
 import { MODULE_ID } from "./constants.js";
-import Logger from "./portrait/lib/Logger.js";
+import { logger } from "./logger.js";
 import { SYSTEMS } from "./portrait/systems.js";
+
+/**
+ * Report an invalid macro argument on the console and to the user, then abort the call.
+ * @param {string} message The failure message.
+ * @returns {never} Always throws the reported failure.
+ */
+function rejectArgument(message) {
+  logger.error(message);
+  ui.notifications?.error(`${MODULE_ID} | ${message}`);
+  throw new Error(message);
+}
+
 /** Chat Portrait settings and system integrations exposed to macros. */
 export class PortraitApi {
   /** Read the saved damage types mapping or its system default.
@@ -24,7 +36,7 @@ export class PortraitApi {
    */
   async setImageReplacerDamageType(inAttribute) {
     if (typeof inAttribute !== "string") {
-      throw Logger.error("setImageReplacerDamageType | inAttribute must be of type string");
+      rejectArgument("setImageReplacerDamageType | inAttribute must be of type string");
     }
     await game.settings.set(MODULE_ID, "preconfiguredSystem", true);
     return game.settings.set(MODULE_ID, "imageReplacerDamageType", inAttribute);
@@ -45,7 +57,7 @@ export class PortraitApi {
    */
   async setImageReplacerWeaponProperties(inAttribute) {
     if (typeof inAttribute !== "string") {
-      throw Logger.error("setImageReplacerWeaponProperties | inAttribute must be of type string");
+      rejectArgument("setImageReplacerWeaponProperties | inAttribute must be of type string");
     }
     await game.settings.set(MODULE_ID, "preconfiguredSystem", true);
     return game.settings.set(MODULE_ID, "imageReplacerWeaponProperties", inAttribute);
@@ -66,7 +78,7 @@ export class PortraitApi {
    */
   async setImageReplacerIconizer(inAttribute) {
     if (typeof inAttribute !== "string") {
-      throw Logger.error("setImageReplacerIconizer | inAttribute must be of type string");
+      rejectArgument("setImageReplacerIconizer | inAttribute must be of type string");
     }
     await game.settings.set(MODULE_ID, "preconfiguredSystem", true);
     return game.settings.set(MODULE_ID, "imageReplacerIconizer", inAttribute);

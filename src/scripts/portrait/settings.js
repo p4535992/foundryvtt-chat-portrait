@@ -1,6 +1,7 @@
 // import { ChatPortraitForm } from './ChatPortraitForm';
 import CONSTANTS from "./constants.js";
-import Logger from "./lib/Logger.js";
+import { i18n } from "./lib/i18n.js";
+import { logger } from "../logger.js";
 import { SYSTEMS } from "./systems.js";
 // export const CONSTANTS.MODULE_ID = 'chat-portrait';
 // export const INV_UNIDENTIFIED_BOOK = `modules/${CONSTANTS.MODULE_ID}/assets/inv-unidentified-book.png`;
@@ -104,9 +105,9 @@ export const registerSettings = function () {
     type: String,
     default: "square",
     choices: {
-      square: Logger.i18n(`${CONSTANTS.MODULE_ID}.settings.borderShape.choice.square`),
-      circle: Logger.i18n(`${CONSTANTS.MODULE_ID}.settings.borderShape.choice.circle`),
-      none: Logger.i18n(`${CONSTANTS.MODULE_ID}.settings.borderShape.choice.none`),
+      square: i18n(`${CONSTANTS.MODULE_ID}.settings.borderShape.choice.square`),
+      circle: i18n(`${CONSTANTS.MODULE_ID}.settings.borderShape.choice.circle`),
+      none: i18n(`${CONSTANTS.MODULE_ID}.settings.borderShape.choice.none`),
     },
   });
   game.settings.register(CONSTANTS.MODULE_ID, "useUserColorAsBorderColor", {
@@ -262,12 +263,12 @@ export const registerSettings = function () {
     default: "allCards",
     type: String,
     choices: {
-      allCards: Logger.i18n(`${CONSTANTS.MODULE_ID}.settings.displaySetting.choice.allCards`),
-      selfAndGM: Logger.i18n(`${CONSTANTS.MODULE_ID}.settings.displaySetting.choice.selfAndGM`),
-      self: Logger.i18n(`${CONSTANTS.MODULE_ID}.settings.displaySetting.choice.self`),
-      gm: Logger.i18n(`${CONSTANTS.MODULE_ID}.settings.displaySetting.choice.gm`),
-      player: Logger.i18n(`${CONSTANTS.MODULE_ID}.settings.displaySetting.choice.player`),
-      none: Logger.i18n(`${CONSTANTS.MODULE_ID}.settings.displaySetting.choice.none`),
+      allCards: i18n(`${CONSTANTS.MODULE_ID}.settings.displaySetting.choice.allCards`),
+      selfAndGM: i18n(`${CONSTANTS.MODULE_ID}.settings.displaySetting.choice.selfAndGM`),
+      self: i18n(`${CONSTANTS.MODULE_ID}.settings.displaySetting.choice.self`),
+      gm: i18n(`${CONSTANTS.MODULE_ID}.settings.displaySetting.choice.gm`),
+      player: i18n(`${CONSTANTS.MODULE_ID}.settings.displaySetting.choice.player`),
+      none: i18n(`${CONSTANTS.MODULE_ID}.settings.displaySetting.choice.none`),
     },
   });
   game.settings.register(CONSTANTS.MODULE_ID, "displaySettingOTHER", {
@@ -334,13 +335,13 @@ export const registerSettings = function () {
   //     default: "none",
   //     type: String,
   //     choices: {
-  //       allCards: Logger.i18n(`${CONSTANTS.MODULE_ID}.settings.displayUnknown.choice.allCards`),
-  //       selfAndGM: Logger.i18n(`${CONSTANTS.MODULE_ID}.settings.displayUnknown.choice.selfAndGM`),
-  //       self: Logger.i18n(`${CONSTANTS.MODULE_ID}.settings.displayUnknown.choice.self`),
-  //       gm: Logger.i18n(`${CONSTANTS.MODULE_ID}.settings.displayUnknown.choice.gm`),
-  //       player: Logger.i18n(`${CONSTANTS.MODULE_ID}.settings.displayUnknown.choice.player`),
-  //       none: Logger.i18n(`${CONSTANTS.MODULE_ID}.settings.displayUnknown.choice.none`),
-  //       onlyNpc: Logger.i18n(`${CONSTANTS.MODULE_ID}.settings.displayUnknown.choice.onlyNpc`),
+  //       allCards: i18n(`${CONSTANTS.MODULE_ID}.settings.displayUnknown.choice.allCards`),
+  //       selfAndGM: i18n(`${CONSTANTS.MODULE_ID}.settings.displayUnknown.choice.selfAndGM`),
+  //       self: i18n(`${CONSTANTS.MODULE_ID}.settings.displayUnknown.choice.self`),
+  //       gm: i18n(`${CONSTANTS.MODULE_ID}.settings.displayUnknown.choice.gm`),
+  //       player: i18n(`${CONSTANTS.MODULE_ID}.settings.displayUnknown.choice.player`),
+  //       none: i18n(`${CONSTANTS.MODULE_ID}.settings.displayUnknown.choice.none`),
+  //       onlyNpc: i18n(`${CONSTANTS.MODULE_ID}.settings.displayUnknown.choice.onlyNpc`),
   //     },
   //   });
   //   game.settings.register(CONSTANTS.MODULE_ID, "displayUnknownPlaceHolderActorName", {
@@ -484,7 +485,7 @@ async function confirmReset() {
     .get("world")
     .filter((setting) => setting.key.startsWith(`${CONSTANTS.MODULE_ID}.`));
   for (const setting of records) {
-    Logger.log(`Reset setting '${setting.key}'`);
+    logger.info(`Reset setting '${setting.key}'`);
     await setting.delete();
   }
 }

@@ -3,7 +3,8 @@ import { SettingsForm } from "./settings-form.js";
 import { ImageReplacerData } from "./ChatPortraitModels.js";
 import CONSTANTS from "./constants.js";
 import { moduleApi as API } from "../api.js";
-import Logger from "./lib/Logger.js";
+import { i18n } from "./lib/i18n.js";
+import { logger } from "../logger.js";
 /**
  * Main class wrapper for all of our features.
  */
@@ -76,7 +77,7 @@ export class ChatPortrait {
     }
     // PATCH MODULE NARRATOR TOOLS
     // Do not styling narrator message because it's make no sense the module has is own css customizing
-    if (speakerInfo.alias === Logger.i18n("NT.Narrator")) {
+    if (speakerInfo.alias === i18n("NT.Narrator")) {
       //  && game.modules.get('narrator-tools')?.active
       return html;
     }
@@ -329,7 +330,7 @@ export class ChatPortrait {
     }
     const message = speaker ? (speaker.message ? speaker.message : speaker.document) : null;
     if (!message) {
-      Logger.warn(
+      logger.warn(
         'No message thi is usually a error from other modules like midi-qol, dnd5e helper, ecc you can try to use the "preCreateChatMessage" hook by enable the module setting',
       );
       return null;
@@ -1117,7 +1118,7 @@ export class ChatPortrait {
         if (imgAvatar && !imgAvatar.includes(CONSTANTS.DEF_TOKEN_IMG_NAME)) {
           return imgAvatar;
         } else {
-          Logger.warn(
+          logger.warn(
             `No specific avatar player image found it for player "'${ChatPortrait.getUserNameFromChatMessage(
               message,
             )}'"`,
@@ -1144,7 +1145,7 @@ export class ChatPortrait {
       if (imgAvatar && !imgAvatar.includes(CONSTANTS.DEF_TOKEN_IMG_NAME)) {
         return imgAvatar;
       } else {
-        Logger.warn(
+        logger.warn(
           'No specific avatar player image found it for player "' +
             ChatPortrait.getUserNameFromChatMessage(message) +
             '"',
@@ -1160,7 +1161,7 @@ export class ChatPortrait {
           if (imgAvatar && !imgAvatar.includes(CONSTANTS.DEF_TOKEN_IMG_NAME)) {
             return imgAvatar;
           } else {
-            Logger.warn(
+            logger.warn(
               'No specific avatar player image found it for player "' +
                 ChatPortrait.getUserNameFromChatMessage(message) +
                 '"',
@@ -1179,12 +1180,12 @@ export class ChatPortrait {
               //   speaker.token = currentToken;
               //   return currentToken.document.texture.src;
               // }else{
-              //Logger.warn("No specific avatar player image found it for player '"+ChatPortrait.getUserName(message)+"'");
+              //logger.warn("No specific avatar player image found it for player '"+ChatPortrait.getUserName(message)+"'");
               //return imgAvatar ? imgAvatar : imgFinal;
               // }
             }
           } else {
-            //Logger.warn("No message user is found");
+            //logger.warn("No message user is found");
             return imgFinal;
           }
         }
@@ -1204,7 +1205,7 @@ export class ChatPortrait {
         if (imgAvatar && !imgAvatar.includes(CONSTANTS.DEF_TOKEN_IMG_NAME)) {
           return imgAvatar;
         } else {
-          //Logger.warn("No specific avatar player image found it for player '"+ChatPortrait.getUserName(message)+"'");
+          //logger.warn("No specific avatar player image found it for player '"+ChatPortrait.getUserName(message)+"'");
         }
       }
       // let tokenDocument: TokenDocument;
@@ -1318,7 +1319,7 @@ export class ChatPortrait {
       if (imgAvatar && !imgAvatar.includes(CONSTANTS.DEF_TOKEN_IMG_NAME)) {
         return imgAvatar;
       } else {
-        //Logger.warn("No specific avatar player image found it for player '"+ChatPortrait.getUserName(message)+"'");
+        //logger.warn("No specific avatar player image found it for player '"+ChatPortrait.getUserName(message)+"'");
         return imgAvatar ? imgAvatar : CONSTANTS.INV_UNIDENTIFIED_BOOK;
       }
       // }
@@ -1330,7 +1331,7 @@ export class ChatPortrait {
       if (imgAvatar && !imgAvatar.includes(CONSTANTS.DEF_TOKEN_IMG_NAME)) {
         return imgAvatar;
       } else {
-        Logger.warn(
+        logger.warn(
           "No specific avatar player image found it for player '" +
             ChatPortrait.getUserNameFromChatMessage(message) +
             "'",
@@ -1708,12 +1709,12 @@ export class ChatPortrait {
     const textToCheck = elementItemContent?.innerText || "";
     const fullTextContent = textToCheck.toLowerCase().trim();
     // TODO special word for integration multisystem and help to identify the chat text
-    const check = Logger.i18n(`${CONSTANTS.MODULE_ID}.labels.check`);
-    const ability = Logger.i18n(`${CONSTANTS.MODULE_ID}.labels.ability`);
-    const skill = Logger.i18n(`${CONSTANTS.MODULE_ID}.labels.skill`);
-    const checkEN = Logger.i18n(`${CONSTANTS.MODULE_ID}.labels.checkEN`);
-    const abilityEN = Logger.i18n(`${CONSTANTS.MODULE_ID}.labels.abilityEN`);
-    const skillEN = Logger.i18n(`${CONSTANTS.MODULE_ID}.labels.skillEN`);
+    const check = i18n(`${CONSTANTS.MODULE_ID}.labels.check`);
+    const ability = i18n(`${CONSTANTS.MODULE_ID}.labels.ability`);
+    const skill = i18n(`${CONSTANTS.MODULE_ID}.labels.skill`);
+    const checkEN = i18n(`${CONSTANTS.MODULE_ID}.labels.checkEN`);
+    const abilityEN = i18n(`${CONSTANTS.MODULE_ID}.labels.abilityEN`);
+    const skillEN = i18n(`${CONSTANTS.MODULE_ID}.labels.skillEN`);
     const innerTextDamageTmp = fullTextContent; //Damage -Slashing
     if (innerTextTmp) {
       // Clean up the string for multisystem (D&D5, PF2, ecc.)
@@ -1749,7 +1750,7 @@ export class ChatPortrait {
             const obj = imageReplacer[objKey];
             if (obj) {
               const key = obj.name;
-              const mykeyvalue = Logger.i18n(key);
+              const mykeyvalue = i18n(key);
               if (mykeyvalue) {
                 //mykeyvalue = mykeyvalue.toLowerCase().trim();
                 //let arr2 = mykeyvalue.split(/\r?\n/);
@@ -1765,7 +1766,7 @@ export class ChatPortrait {
                   keyValue = keyValue.replace(abilityEN, "");
                   keyValue = keyValue.replace(/[0-9]/g, "");
                   keyValue = keyValue.toLowerCase().trim();
-                  if (text.trim().indexOf(Logger.i18n(keyValue).toLowerCase()) !== -1) {
+                  if (text.trim().indexOf(i18n(keyValue).toLowerCase()) !== -1) {
                     // if (text.trim().indexOf(keyValue) !== -1) {
                     //value.push(imageReplacer[key]);
                     value.iconMainReplacer = obj.icon; //imageReplacer[key];
@@ -1797,7 +1798,7 @@ export class ChatPortrait {
           for (const keydamageObjeKey in API.imageReplacerDamageType) {
             const keydamageObj = API.imageReplacerDamageType[keydamageObjeKey];
             const keydamage = keydamageObj.name;
-            const mykeydamagevalue = Logger.i18n(keydamage);
+            const mykeydamagevalue = i18n(keydamage);
             if (mykeydamagevalue) {
               //mykeydamagevalue = mykeydamagevalue.toLowerCase().trim();
               //let arr3 = mykeydamagevalue.split(/\r?\n/);
@@ -1814,7 +1815,7 @@ export class ChatPortrait {
                 damageValue = damageValue.replace(/[0-9]/g, "");
                 damageValue = damageValue.toLowerCase().trim();
                 damageValue = " " + damageValue;
-                if (textDamage.trim().indexOf(Logger.i18n(damageValue).toLowerCase()) !== -1) {
+                if (textDamage.trim().indexOf(i18n(damageValue).toLowerCase()) !== -1) {
                   // if (textDamage.toLowerCase().trim().indexOf(damageValue) !== -1) {
                   const srcdamageType = keydamageObj.icon; //imageReplacerDamageType[keydamage];
                   damageTypes.push(srcdamageType);
@@ -1876,24 +1877,24 @@ export class ChatPortrait {
     const isRoll = messageData.rolls !== undefined;
     // Inject tag to the left of the timestamp
     if (isBlind) {
-      // indicatorElement.text(Logger.i18n("CHAT.RollBlind"));
+      // indicatorElement.text(i18n("CHAT.RollBlind"));
       // timestampTag.before(indicatorElement);
-      indicatorElement.innerText = Logger.i18n("CHAT.RollBlind");
+      indicatorElement.innerText = i18n("CHAT.RollBlind");
       messageElement.appendChild(indicatorElement);
     } else if (isSelf && whisperTargets[0]) {
-      // indicatorElement.text(Logger.i18n("CHAT.RollSelf"));
+      // indicatorElement.text(i18n("CHAT.RollSelf"));
       // timestampTag.before(indicatorElement);
-      indicatorElement.innerText = Logger.i18n("CHAT.RollSelf");
+      indicatorElement.innerText = i18n("CHAT.RollSelf");
       messageElement.appendChild(indicatorElement);
     } else if (isRoll && isWhisper) {
-      // indicatorElement.text(Logger.i18n("CHAT.RollPrivate"));
+      // indicatorElement.text(i18n("CHAT.RollPrivate"));
       // timestampTag.before(indicatorElement);
-      indicatorElement.innerText = Logger.i18n("CHAT.RollPrivate");
+      indicatorElement.innerText = i18n("CHAT.RollPrivate");
       messageElement.appendChild(indicatorElement);
     } else if (isWhisper) {
-      // indicatorElement.text(Logger.i18n(`${CONSTANTS.MODULE_ID}.whisper`));
+      // indicatorElement.text(i18n(`${CONSTANTS.MODULE_ID}.whisper`));
       // timestampTag.before(indicatorElement);
-      indicatorElement.innerText = Logger.i18n(`${CONSTANTS.MODULE_ID}.whisper`);
+      indicatorElement.innerText = i18n(`${CONSTANTS.MODULE_ID}.whisper`);
       messageElement.appendChild(indicatorElement);
     }
   }
@@ -1924,9 +1925,9 @@ export class ChatPortrait {
     const whisperParticipants = document.createElement("span");
     whisperParticipants.classList.add(`chat-portrait-whisper-to-${gameSystemId}`);
     const whisperFrom = document.createElement("span");
-    whisperFrom.textContent = `${Logger.i18n(`${CONSTANTS.MODULE_ID}.from`)}: ${alias}`;
+    whisperFrom.textContent = `${i18n(`${CONSTANTS.MODULE_ID}.from`)}: ${alias}`;
     const whisperTo = document.createElement("span");
-    whisperTo.textContent = `${Logger.i18n("CHAT.To")}: ${whisperTargetString}`;
+    whisperTo.textContent = `${i18n("CHAT.To")}: ${whisperTargetString}`;
     whisperParticipants.append(whisperFrom);
     whisperParticipants.append(whisperTo);
     messageHeader?.append(whisperParticipants);
@@ -1988,7 +1989,7 @@ export class ChatPortrait {
         if (imgAvatar && !imgAvatar.includes(CONSTANTS.DEF_TOKEN_IMG_NAME)) {
           return imgAvatar;
         } else {
-          Logger.warn(
+          logger.warn(
             "No specific avatar player image found it for player '" + ChatPortrait.getUserNameFromUserID(userID) + "'",
           );
           return imgAvatar ? imgAvatar : imgFinal;
@@ -2005,12 +2006,12 @@ export class ChatPortrait {
             //   speaker.token = currentToken;
             //   return currentToken.texture.src;
             // }else{
-            //Logger.warn("No specific avatar player image found it for player '"+ChatPortrait.getUserName(message)+"'");
+            //logger.warn("No specific avatar player image found it for player '"+ChatPortrait.getUserName(message)+"'");
             //return imgAvatar ? imgAvatar : imgFinal;
             // }
           }
         } else {
-          //Logger.warn("No message user is found");
+          //logger.warn("No message user is found");
           return imgFinal;
         }
       }
@@ -2030,7 +2031,7 @@ export class ChatPortrait {
       if (imgAvatar && !imgAvatar.includes(CONSTANTS.DEF_TOKEN_IMG_NAME)) {
         return imgAvatar;
       } else {
-        //Logger.warn("No specific avatar player image found it for player '"+ChatPortrait.getUserName(message)+"'");
+        //logger.warn("No specific avatar player image found it for player '"+ChatPortrait.getUserName(message)+"'");
       }
     }
     let tokenDocument;
@@ -2124,7 +2125,7 @@ export class ChatPortrait {
     if (imgAvatar && !imgAvatar.includes(CONSTANTS.DEF_TOKEN_IMG_NAME)) {
       return imgAvatar;
     } else {
-      //Logger.warn("No specific avatar player image found it for player '"+ChatPortrait.getUserName(message)+"'");
+      //logger.warn("No specific avatar player image found it for player '"+ChatPortrait.getUserName(message)+"'");
       return imgAvatar ? imgAvatar : CONSTANTS.INV_UNIDENTIFIED_BOOK;
     }
     // }
@@ -2435,7 +2436,8 @@ ChatPortrait.shouldOverrideMessageStyling = function (message) {
         return true;
       }
     } else {
-      Logger.error("Impossible to get message user");
+      logger.error("Impossible to get message user");
+      ui.notifications?.error(`${CONSTANTS.MODULE_ID} | Impossible to get message user`);
     }
   }
   return false;
@@ -2552,12 +2554,12 @@ ChatPortrait.replaceSenderWithTokenName = function (messageSenderElem, speakerIn
   const actorName = (ChatPortrait.getActorNameFromSpeaker(speaker) || "").trim();
   const prototypeTokenName = (ChatPortrait.getPrototypeTokenNameFromSpeaker(speaker) || "").trim();
   const tokenName = (ChatPortrait.getTokenNameFromSpeaker(speaker) || "").trim();
-  Logger.debug(`replaceSenderWithTokenName | Alias '${alias}'`);
-  Logger.debug(`replaceSenderWithTokenName | Actor Name '${actorName}'`);
-  Logger.debug(`replaceSenderWithTokenName | Prototype Token Name '${prototypeTokenName}'`);
-  Logger.debug(`replaceSenderWithTokenName | Token Name '${tokenName}'`);
+  logger.debug(`replaceSenderWithTokenName | Alias '${alias}'`);
+  logger.debug(`replaceSenderWithTokenName | Actor Name '${actorName}'`);
+  logger.debug(`replaceSenderWithTokenName | Prototype Token Name '${prototypeTokenName}'`);
+  logger.debug(`replaceSenderWithTokenName | Token Name '${tokenName}'`);
   if (tokenName && tokenName !== alias) {
-    Logger.debug(`replaceSenderWithTokenName | Use token name replaced '${alias}' with '${tokenName}'`);
+    logger.debug(`replaceSenderWithTokenName | Use token name replaced '${alias}' with '${tokenName}'`);
     ChatPortrait.replaceMatchingTextNodes(messageSenderElem, tokenName, alias);
   }
   // else {

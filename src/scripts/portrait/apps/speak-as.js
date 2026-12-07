@@ -1,4 +1,4 @@
-import Logger from "../lib/Logger.js";
+import { logger } from "../../logger.js";
 let color;
 let height;
 let bgcolor;
@@ -20,11 +20,11 @@ export const readySpeakAs = function () {
     //
     let checkedSpeakAS = document.getElementById("speakerSwitch")?.checked;
     if (!checkedSpeakAS) {
-      Logger.debug(`checkedSpeakAS is not checked`);
+      logger.debug(`checkedSpeakAS is not checked`);
       return;
     }
     if (!namelist) {
-      Logger.warn(`namelist is not checked`);
+      logger.warn(`namelist is not checked`);
       return;
     }
     switch (namelist.value) {
@@ -47,7 +47,7 @@ export const readySpeakAs = function () {
             );
           });
           if (!tokenTarget) {
-            Logger.debug(`No target is been found`);
+            logger.debug(`No target is been found`);
             // targets.speaker.token = "Speak As zzzz";
             let myactors = game.actors.filter((actor) => actor.permission >= 2);
             let actorTarget = myactors?.find((actor) => {
@@ -67,7 +67,7 @@ export const readySpeakAs = function () {
             targets.speaker.alias = namelist.options[namelist.selectedIndex].text;
           }
         } else {
-          Logger.debug(`No scene is viewed at this moment`);
+          logger.debug(`No scene is viewed at this moment`);
         }
         break;
       }

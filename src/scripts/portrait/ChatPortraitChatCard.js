@@ -1,5 +1,5 @@
 import { ChatPortrait } from "./ChatPortrait.js";
-import Logger from "./lib/Logger.js";
+import { logger } from "../logger.js";
 /**
  * Class that encapsulates a better rolls card at runtime.
  * When a chat message enters the chat it should be binded
@@ -49,7 +49,7 @@ export class ChatPortraitChatCard extends globalThis.foundry.documents.ChatMessa
     // Check if the card already exists
     const existing = message.ChatPortraitCardBinding;
     if (existing) {
-      Logger.log("Retrieved existing card");
+      logger.info("Retrieved existing card");
       //existing.updateBinding(message, chatCard);
       existing.updateBinding(message, html, speakerInfo, imageReplacer);
       // Pulse the card to make it look more obvious

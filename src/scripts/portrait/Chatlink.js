@@ -1,6 +1,6 @@
 import { ChatPortrait } from "./ChatPortrait.js";
 import CONSTANTS from "./constants.js";
-import Logger from "./lib/Logger.js";
+import { logger } from "../logger.js";
 
 /**
  * Helper binding the portrait of a chat message to the token it represents.
@@ -340,7 +340,8 @@ export class ChatLink {
    * @returns {void}
    */
   static warning(message) {
-    Logger.warn(message, true);
+    logger.warn(message);
+    ui.notifications?.warn(`${CONSTANTS.MODULE_ID} | ${message}`);
   }
 }
 ChatLink.clickTimeout = 250;
@@ -386,7 +387,7 @@ ChatLink.hoverIn = (event, speaker) => {
       ChatLink.lastHoveredToken = token;
     } else {
       // Bug fix : https://github.com/p4535992/foundryvtt-chat-portrait/issues/35
-      //   Logger.warn(`Can't hover in the chat portrait of the token '${token}'`);
+      //   logger.warn(`Can't hover in the chat portrait of the token '${token}'`);
     }
   }
 };

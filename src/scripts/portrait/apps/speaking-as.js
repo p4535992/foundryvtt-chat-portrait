@@ -1,6 +1,7 @@
 import $ from "../lib/jquery.js";
 import CONSTANTS from "../constants.js";
-import Logger from "../lib/Logger.js";
+import { i18n, i18nFormat } from "../lib/i18n.js";
+import { logger } from "../../logger.js";
 const CSS_PREFIX = `${CONSTANTS.MODULE_ID}--`;
 const CSS_CURRENT_SPEAKER = CSS_PREFIX + "currentSpeaker";
 const CHAT_MESSAGE_SUB_TYPES = {
@@ -37,7 +38,7 @@ function getThisSceneTokenObjForActor(actorID) {
 }
 function getTokenObj(id) {
   if (!canvas.ready) {
-    Logger.info(`getTokenObj(${id}) bailed - canvas is not ready yet`);
+    logger.info(`getTokenObj(${id}) bailed - canvas is not ready yet`);
     return undefined;
   }
   return canvas.tokens?.get(id);
@@ -287,7 +288,7 @@ function renderCurrentSpeaker() {
     setTimeout(async () => {
       chatControls.parentNode?.insertBefore(currentSpeakerDisplay, chatControls);
       // Apparently game.i18n.localize is not loaded when the button is added so it's here instead.
-      $(`.${CSS_CURRENT_SPEAKER}--button`).attr("data-tooltip", Logger.i18n(`${CONSTANTS.MODULE_ID}.buttonHint`));
+      $(`.${CSS_CURRENT_SPEAKER}--button`).attr("data-tooltip", i18n(`${CONSTANTS.MODULE_ID}.buttonHint`));
     }, 0);
     const currentSpeakerToggleMenu = new foundry.applications.ux.ContextMenu(
       chatControls.parentElement,
@@ -344,7 +345,7 @@ function checkWarn() {
     $("#chat-message").addClass(CSS_PREFIX + "warning");
     //
     game.tooltip.activate($("#chat-message")[0], {
-      text: Logger.i18nFormat(`${CONSTANTS.MODULE_ID}.speakingAs.buttonHint.warning`, {
+      text: i18nFormat(`${CONSTANTS.MODULE_ID}.speakingAs.buttonHint.warning`, {
         characters: game.settings.get(CONSTANTS.MODULE_ID, "speakingAsWarningCharacters"),
       }),
       direction: "LEFT",
