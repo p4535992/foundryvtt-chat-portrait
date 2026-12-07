@@ -6,6 +6,8 @@
 
 - Move Chat Portrait to the Foundry VTT 14 module template, including its build, native query service and release workflows.
 - Preserve the module ID, portrait settings, image-replacer API, eight languages and system-specific styles.
+- Remove the unused chat-card renderer that still targeted the v13 chat log.
+- Remove the unused helper library left over from the socketlib integration.
 
 ### Fixed
 
@@ -19,6 +21,10 @@
 - Speak As: escape the actor and User values inserted into the speaker selector, so a crafted name cannot inject markup.
 - Chat portrait: report a message whose author cannot be resolved once in the console instead of notifying the chat on every render.
 - Settings: tolerate the optional `hoverTooltip` and `doNotUseSocketLibFeature` reads when those settings are not registered.
+- Chat link: control a speaker token through the v14 `controlled` accessor and control options.
+- Speak As: copy the selector typography from the v14 `#message-modes` buttons when the roll-type select is gone.
+- Speaking As: report an invalid warning pattern once instead of on every keystroke.
+- Documentation: state that no module is required, that libWrapper is optional with the bundled shim, and that socketlib is replaced by the native query service.
 
 ## Previous releases
 

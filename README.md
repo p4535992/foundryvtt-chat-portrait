@@ -68,6 +68,13 @@ To install this module manually:
 4.  Click 'Install' and wait for installation to complete
 5.  Don't forget to enable the module in game using the "Manage Module" button
 
+## Dependencies
+
+No module is required: Chat Portrait runs on Foundry VTT 14 alone.
+
+- **libWrapper** is optional. When it is installed the module registers through it; otherwise the bundled shim in `src/scripts/lib/libwrapper-shim.js` is used and the GM is warned once.
+- **socketlib** is not required. Remote actions use the native Foundry 14 query transport (`ModuleSocket`); `SocketlibProxy` only adapts socketlib-style positional calls onto that same service.
+
 ## How help to make the Integration multisystem for my system ?
 
 Since version 0.7.0, the module has been rewritten to allow for each system to have a css file to define the style and a description file of the mapping for the "ImageReplacer" feature.
@@ -356,6 +363,8 @@ See [CHANGELOG.md](CHANGELOG.md).
 - [Illandril's Chat Enhancements](https://github.com/illandril/FoundryVTT-chat-enhancements/)
 - [Speaking as](https://github.com/MrVauxs/speaking-as)  with [MIT](https://github.com/illandril/FoundryVTT-chat-enhancements/blob/main/LICENSE)
 - [Speak As……](https://github.com/hktrpg/foundryVTT-speak-as)  with [GNU General Public License v3.0](https://github.com/hktrpg/foundryVTT-speak-as/blob/main/LICENSE)
+
+- [libWrapper](https://github.com/ruipin/fvtt-lib-wrapper) shim bundled in `src/scripts/lib/libwrapper-shim.js` with [MIT](https://github.com/ruipin/fvtt-lib-wrapper/blob/master/shim/LICENSE), the optional module itself with [LGPL-3.0](https://github.com/ruipin/fvtt-lib-wrapper/blob/master/LICENSE)
 
 This package is under an [MIT license](LICENSE) and the [Foundry Virtual Tabletop Limited License Agreement for module development](https://foundryvtt.com/article/license/).
 

@@ -20,6 +20,8 @@ let currentSpeakerDisplay;
 let currentSpeakerMenu;
 let currentSpeakerMenuHost;
 let chatInputListenersBound = false;
+// An invalid warning pattern must be reported once, not on every keystroke.
+let warningPattern = { source: null, regex: null };
 function getThisSceneTokenObj(speaker) {
   let token = getTokenObj(speaker.token);
   if (!token) {
@@ -376,6 +378,22 @@ function onChatKeydown(event) {
   if (!input) return;
   clearWarning(input);
 }
+/**
+ * Compile the warning pattern once per configured value and report an invalid one a single time.
+ * @param {string} pattern The configured warning pattern.
+ * @returns {RegExp|null} The compiled expression, or null when the pattern is invalid.
+ */
+function compileWarningPattern(pattern) {
+  if (warningPattern.source === pattern) return warningPattern.regex;
+  let regex = null;
+  try {
+    regex = new RegExp(pattern);
+  } catch (error) {
+    logger.warn(`Invalid speaking-as warning pattern: ${error.message}`);
+  }
+  warningPattern = { source: pattern, regex };
+  return regex;
+}
 function checkWarn() {
   // Add a warning on key enter if the chat input contains quotes, as if you were talking in character.
   const input = document.getElementById("chat-message");
@@ -388,11 +406,8 @@ function checkWarn() {
     clearWarning(input);
     return;
   }
-  let regex;
-  try {
-    regex = new RegExp(pattern);
-  } catch (error) {
-    logger.warn(`Invalid speaking-as warning pattern: ${error.message}`);
+  const regex = compileWarningPattern(pattern);
+  if (!regex) {
     clearWarning(input);
     return;
   }

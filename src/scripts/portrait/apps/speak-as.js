@@ -127,9 +127,10 @@ export const renderSidebarTabSpeakAs = function () {
  * @returns {void}
  */
 function applyRollTypeStyling() {
-  const rollTypeSelect = document.querySelector(".roll-type-select");
-  if (!rollTypeSelect) return;
-  const computed = getComputedStyle(rollTypeSelect);
+  // v14 replaced the roll-type select with the #message-modes buttons inside #chat-controls.
+  const reference = document.querySelector(".roll-type-select") ?? document.getElementById("message-modes");
+  if (!reference) return;
+  const computed = getComputedStyle(reference);
   color = computed.color;
   height = computed.height;
   bgcolor = computed.background;

@@ -12,6 +12,7 @@ import { PROJECT_ROOT, readManifest } from "../build/config.js";
 import { moduleApi } from "../src/scripts/api.js";
 import { MODULE_ID } from "../src/scripts/constants.js";
 import { ChatPortrait } from "../src/scripts/portrait/ChatPortrait.js";
+import { ChatLink } from "../src/scripts/portrait/Chatlink.js";
 
 test("portrait macros use the saved mappings and resolve supported and unknown game systems", async (t) => {
   const values = new Map();
@@ -199,4 +200,31 @@ test("the author colour is read from the resolved User and tolerates a missing a
   assert.equal(ChatPortrait.getUserColor({ author: { id: "unknown" } }), "");
   assert.equal(ChatPortrait.getUserColor({}), "");
   assert.equal(ChatPortrait.getUserColor(undefined), "");
+});
+
+test("controlling a speaker token uses the v14 controlled accessor and control options", () => {
+  const calls = [];
+  const token = {
+    controlled: false,
+    control: (options) => calls.push(["control", options]),
+    release: () => calls.push(["release"]),
+  };
+
+  ChatLink.controlToken({}, {}, token, false);
+  assert.deepEqual(calls, [["control", { releaseOthers: true }]]);
+
+  calls.length = 0;
+  ChatLink.controlToken({}, {}, token, true);
+  assert.deepEqual(calls, [["control", { releaseOthers: false }]]);
+
+  // A control-click on an already controlled token releases it.
+  calls.length = 0;
+  token.controlled = true;
+  ChatLink.controlToken({}, {}, token, true);
+  assert.deepEqual(calls, [["release"]]);
+
+  // A plain click always controls the token and releases the others.
+  calls.length = 0;
+  ChatLink.controlToken({}, {}, token, false);
+  assert.deepEqual(calls, [["control", { releaseOthers: true }]]);
 });

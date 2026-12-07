@@ -300,15 +300,12 @@ export class ChatLink {
    * @returns {void}
    */
   static controlToken(_event, _user, token, ctrlKey) {
-    const releaseOthers = { releaseOthers: !ctrlKey };
-    if (ctrlKey) {
-      if (token._controlled) token.release();
-      else token.control(releaseOthers);
+    // v14 exposes the controlled state through the public "controlled" accessor and expects an options object.
+    if (ctrlKey && token.controlled) {
+      token.release();
       return;
     }
-    if (token._controlled || canvas.tokens?.controlled.length !== 1) token.control(releaseOthers);
-    else if (!token._controlled && canvas.tokens?.controlled.length === 1) token.control(releaseOthers);
-    else token.release();
+    token.control({ releaseOthers: !ctrlKey });
   }
   /**
    * Toggle the targeted state of a token.
