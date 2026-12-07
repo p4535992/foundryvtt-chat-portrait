@@ -11,6 +11,7 @@ import { readStaticResource } from "../build/build.js";
 import { PROJECT_ROOT, readManifest } from "../build/config.js";
 import { moduleApi } from "../src/scripts/api.js";
 import { MODULE_ID } from "../src/scripts/constants.js";
+import CONSTANTS from "../src/scripts/portrait/constants.js";
 import { ChatPortrait } from "../src/scripts/portrait/ChatPortrait.js";
 import { ChatLink } from "../src/scripts/portrait/Chatlink.js";
 
@@ -66,6 +67,28 @@ test("flagged portraits and out-of-character avatars keep their existing precede
   assert.equal(ChatPortrait.loadImagePathForChatMessage({ message }), "actors/portrait.webp");
   message.style = 1;
   assert.equal(ChatPortrait.loadImagePathForChatMessage({ message }), author.avatar);
+});
+
+test("a speaker without a token or an actor falls back to the author avatar (issue #48)", (t) => {
+  const previous = { CONST: globalThis.CONST, game: globalThis.game };
+  globalThis.CONST = { CHAT_MESSAGE_STYLES: { OTHER: 0, IC: 2, OOC: 1, EMOTE: 3 } };
+  const author = { id: "player", avatar: "user/avatar.webp" };
+  globalThis.game = {
+    users: new Map([[author.id, author]]),
+    settings: { get: () => undefined },
+  };
+  t.after(() => {
+    if (previous.CONST === undefined) delete globalThis.CONST;
+    else globalThis.CONST = previous.CONST;
+    if (previous.game === undefined) delete globalThis.game;
+    else globalThis.game = previous.game;
+  });
+  // A Gamemaster typing without a token: the speaker carries only an alias.
+  const message = { author, speaker: { alias: "Gamemaster" }, style: 2 };
+  assert.equal(ChatPortrait.loadImagePathForChatMessage({ message }), author.avatar);
+  // A User without a custom avatar keeps the default portrait.
+  author.avatar = CONSTANTS.DEF_TOKEN_IMG_PATH;
+  assert.equal(ChatPortrait.loadImagePathForChatMessage({ message }), CONSTANTS.DEF_TOKEN_IMG_PATH);
 });
 
 test("all eight languages build with the stored Chat Portrait setting keys", async () => {

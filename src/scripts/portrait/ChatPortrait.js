@@ -1189,7 +1189,11 @@ export class ChatPortrait {
               // }
             }
           } else {
-            //logger.warn("No message user is found");
+            // Issue #48: the author avatar is the fallback of a speaker without a token or an actor.
+            const imgAvatar = ChatPortrait.getUserAvatarImageFromChatMessage(message);
+            if (imgAvatar && !imgAvatar.includes(CONSTANTS.DEF_TOKEN_IMG_NAME)) {
+              return imgAvatar;
+            }
             return imgFinal;
           }
         }
