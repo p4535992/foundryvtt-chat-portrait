@@ -1,4 +1,4 @@
-import { ChatPortrait } from "./ChatPortrait.js";
+import { ChatPortrait } from "./chat-portrait.js";
 import CONSTANTS from "./constants.js";
 import { logger } from "../logger.js";
 

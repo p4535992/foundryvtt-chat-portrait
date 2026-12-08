@@ -18,6 +18,9 @@
 - Remove the unused parameters of the portrait, chat-link and speaking-as helpers, together with the unused `ChatPortrait` statics (`defaultSettings`, `shouldOverrideMessageUnknown`, `getFirstSelectedToken`, `getFirstPlayerToken`) and the unused chat-link tooltip and click counters.
 - Remove the unused world settings `debug`, `systemFound` and `systemNotFoundWarningShown`: the client diagnostic setting `clientDebug` is the only debug switch.
 - Remove the unused `chat-portrait-form.html` template and the two empty `MessageRenderData.js` and `ChatPortraitSettings.js` stubs.
+- Rename the three source files to kebab case (`chat-portrait.js`, `chat-link.js`, `chat-portrait-models.js`), so the file names follow one naming convention.
+- Move the rules shared by every system into `src/styles/chat-portrait-core.css` and leave only the system-specific overrides in `chat-portrait-style-dnd5e.css` and `chat-portrait-style-pf2e.css`.
+- Rewrite the image replacer as `src/scripts/portrait/image-replacer.js`: it matches whole words of the rendered label, ignores the trailing "check"/"ability"/"skill" noise words, keeps the most specific entry and caches the index per language.
 
 ### Fixed
 
@@ -42,6 +45,8 @@
 - Use Token Name: keep the token name when the game system draws or redraws the sender element after the render hook.
 - Chat message content: leave the images of the message content where the game system draws them, instead of moving the first one into the flavor text and resizing it to the item size (issue #52).
 - Message background: build the parchment texture of the author color with `foundry.utils.getRoute`, so the lighter background also works when the server uses a `routePrefix` (issue #54).
+- Image replacer: read the labels the installed systems really declare (`DND5E.DAMAGE.Type.*`, `DND5E.ITEM.Property.*`, `PF2E.Trait*`, `PF2E.Skill.*`, `PF2E.Saves*`, `PF2E.PerceptionLabel`), because the previous dnd5e and pf2e keys no longer exist and their icons never appeared.
+- Image replacer: append the damage-type icons as their own row and restore the image the game system drew when no entry matches, instead of hiding it.
 
 ## Previous releases
 

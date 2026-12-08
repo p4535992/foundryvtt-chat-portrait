@@ -83,8 +83,8 @@ Now the community can "come" to me a little, testing the css on their browser an
 
 So the steps to follow to create or update a system are:
 
-1) Creation or update of the style file in the [styles](https://github.com/p4535992/foundryvtt-chat-portrait/blob/master/src/styles) directory the file must respect the `chat-portrait-style-XXX.css` nomenclature where XXX is the system id e.g. "dnd5e".
-2) Creation or update of the JavaScript file for the mapping of the "ImageReplacer" feature if you do not want to use this feature create the file as empty and I'll take care of integrating the version with the empty arrays. **In the minimal case** you just need to copy the contents of the file [generic.js](https://github.com/p4535992/foundryvtt-chat-portrait/blob/master/src/scripts/portrait/systems/generic.js) and insert the id of your system in the property "SYSTEM_ID" remember that you have to rename the file with the system id.
+1) Creation or update of the style file in the [styles](https://github.com/p4535992/foundryvtt-chat-portrait/blob/master/src/styles) directory the file must respect the `chat-portrait-style-XXX.css` nomenclature where XXX is the system id e.g. "dnd5e". The rules shared by every system live in [chat-portrait-core.css](https://github.com/p4535992/foundryvtt-chat-portrait/blob/master/src/styles/chat-portrait-core.css) and match the `-XXX` class suffix, so a system sheet only overrides what is really system-specific.
+2) Creation or update of the JavaScript file for the mapping of the "ImageReplacer" feature if you do not want to use this feature create the file as empty and I'll take care of integrating the version with the empty arrays. **In the minimal case** you just need to copy the contents of the file [generic.js](https://github.com/p4535992/foundryvtt-chat-portrait/blob/master/src/scripts/portrait/systems/generic.js) and insert the id of your system in the property "SYSTEM_ID" remember that you have to rename the file with the system id. Every entry holds the i18n key the system itself uses for the label (e.g. `DND5E.DAMAGE.Type.acid`) and an icon resolved through the `asset()` helper, which points at a file in `src/assets` (e.g. `acid.svg`).
 3) Insert the system if absent in the configuration file [systems.js](https://github.com/p4535992/foundryvtt-chat-portrait/blob/master/src/scripts/portrait/systems.js)
 4) Open a pr on contact me in some way, by open a issue ecc.
 
@@ -119,7 +119,7 @@ const chatPortraitCustomData = {
 }
 
 /// WARNING: internal data - do not use if possible
-// data schema is defined in: src/scripts/ChatPortraitModels.ts (or scripts/ChatPortraitModels.js)
+// data schema is defined in: src/scripts/portrait/chat-portrait-models.js
 ```
 
 ### Example
@@ -316,7 +316,7 @@ NOTE: You can use other modules like [Custom CSS](https://github.com/cswendrowsk
   -  Dnd5e system
   -  PF2
 
-If you want to add your own system it's very simple!!! you can just give to me a map of strings key=value of label and image, for a live example check out what i have done for d&d5e with the english language here a example for the dnd5e system [ImageReplacer for dnd5e](https://github.com/p4535992/foundryvtt-chat-portrait/blob/master/src/module/systems/dnd5e.ts). It's ugly but it's simple to integrated.
+The lookup compares whole words of the rendered label against the localized system names, ignores the trailing "check"/"ability"/"skill" noise words and keeps the most specific match, so "Strength Saving Throw" is not replaced by the plain "Strength" entry. If you want to add your own system it's very simple!!! you can just give to me a map of strings key=value of label and image, for a live example check out what i have done for d&d5e with the english language here a example for the dnd5e system [ImageReplacer for dnd5e](https://github.com/p4535992/foundryvtt-chat-portrait/blob/master/src/scripts/portrait/systems/dnd5e.js). It's ugly but it's simple to integrated.
 
 ![replacer](https://github.com/p4535992/foundryvtt-chat-portrait/raw/bb6a2131b180435ebd4a422261113e5664090936/wiki/images/image_replacer_feature.png)
 
@@ -334,7 +334,7 @@ If you want to add your own system it's very simple!!! you can just give to me a
   -  Dnd5e system
   -  PF2
 
-If you want to add your own system it's very simple!!! you can just give to me a map of strings key=value of label and image, for a live example check out what i have done for d&d5e with the english language here a example for the dnd5e system [ImageReplacer for dnd5e](https://github.com/p4535992/foundryvtt-chat-portrait/blob/master/src/module/systems/dnd5e.ts). It's ugly but it's simple to integrated.
+The icons are appended in the order the damage types appear in the card, at most eight per message, and the dnd5e weapon properties stay without an icon until the module ships them. If you want to add your own system it's very simple!!! you can just give to me a map of strings key=value of label and image, for a live example check out what i have done for d&d5e with the english language here a example for the dnd5e system [ImageReplacer for dnd5e](https://github.com/p4535992/foundryvtt-chat-portrait/blob/master/src/scripts/portrait/systems/dnd5e.js). It's ugly but it's simple to integrated.
 
 ![replacer_damage_types](https://github.com/p4535992/foundryvtt-chat-portrait/raw/bb6a2131b180435ebd4a422261113e5664090936/wiki/images/damage_types_feature.png)
 

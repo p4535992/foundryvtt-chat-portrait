@@ -1,108 +1,17 @@
-.message img.chat-portrait-message-portrait-pf2e {
-    flex: 0 0 0px;
-    margin-right: 5px;
-    margin-bottom: 3px;
-    /* object-fit: cover; */
-}
+/*
+ * pf2e specific overrides. The shared portrait layout lives in chat-portrait-core.css.
+ */
 
-.chat-portrait-playerName-pf2e {
-    opacity: 0.5;
-}
-
-.chat-portrait-playerName-pf2e::before {
-    content: " [";
-}
-
-.chat-portrait-playerName-pf2e::after {
-    content: "]";
-}
-
-.chat-portrait-text-size-name-pf2e {
-    /* display: block; */
-    margin: auto;
-    /* display: contents; */
-}
-
-.chat-portrait-image-size-name-pf2e {
-    /* display: block;
-  margin: auto; */
-    margin-right: 5px;
-}
-
-.chat-portrait-indicator-pf2e {
-    display: inline-block;
-    margin: 0 3px 0 0;
-    padding: 0 3px;
-    line-height: 1rem;
-    border: 1px solid #999;
-    border-radius: 3px;
-    background: #999;
-}
-
-.chat-portrait-whisper-to-pf2e * {
-    display: inline-block;
-    margin: 1px 3px 1px 0;
-    padding: 0 3px;
-    line-height: 1rem;
-    border: 1px solid #999;
-    border-radius: 3px;
-    background: #999;
-}
-
+/* The pf2e header keeps the portrait and the sender name on a single line. */
 .message .chat-portrait-message-header-pf2e {
-    justify-content: space-between;
+    flex-wrap: nowrap;
 }
 
-.message .chat-portrait-message-header-pf2e .message-metadata {
-    /* flex: 0 0 auto; */
-    margin-left: 1rem;
-}
-
-.message .chat-portrait-message-header-pf2e .chat-portrait-whisper-to-pf2e {
-    line-height: 1rem;
-    margin-bottom: 0.5rem;
-}
-
-.message .chat-portrait-message-header-pf2e {
-    /* line-height: 0px !important; */
-    margin: 0;
-    padding: 0;
-    border: none;
-}
-
-.message .chat-portrait-text-header-name-pf2e {
-    margin-left: inherit;
-    padding: 0;
-    border: none;
-    white-space: break-spaces !important;
-    line-height: 20px;
-    /* color: var(--color-text-dark-secondary); */
-    align-items: center;
-}
-
-.message .chat-portrait-message-content-pf2e {
-    margin: 0;
-    padding: 0;
-    border: none;
-    line-height: 20px;
-    /* color: var(--color-text-dark-secondary); */
-    align-items: center;
-}
-
-/* .chat-portrait-text-size-name .chat-portrait-system-pf2e {
-  display: block;
-  margin: auto;
-}
-
-.chat-portrait-image-size-name .chat-portrait-system-pf2e {
-  display: block;
-  margin: auto;
-} */
-
-/* Disable Pf2e Chat Portrait */
+/* Disable the pf2e portrait in the chat sidebar and in the notifications. */
 #sidebar-content .portrait.token {
     display: none;
 }
+
 #chat-notifications .portrait.token {
     display: none;
 }

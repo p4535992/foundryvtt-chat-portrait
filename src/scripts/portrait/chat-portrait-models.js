@@ -5,6 +5,7 @@ export class ImageReplacerData {
   constructor() {
     this.iconMainReplacer = "";
     this.iconsDamageType = [];
+    this.iconsWeaponProperties = [];
   }
 }
 /**

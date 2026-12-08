@@ -1,0 +1,119 @@
+/*
+ * Shared chat portrait layout for every supported game system.
+ *
+ * The rules use attribute selectors because the classes added by the module carry the
+ * game system id as a suffix (for example chat-portrait-message-portrait-dnd5e). The
+ * per-system stylesheets only keep the rules that depend on the system markup.
+ */
+
+/* Portrait added to the message header. */
+.message img[class*="chat-portrait-message-portrait"] {
+    flex: 0 0 auto;
+    margin-right: 5px;
+    margin-bottom: 3px;
+    border-radius: 4px;
+    object-fit: cover;
+}
+
+/* Name of the player that owns the message. */
+.message [class*="chat-portrait-playerName"] {
+    opacity: 0.5;
+}
+
+.message [class*="chat-portrait-playerName"]::before {
+    content: " [";
+}
+
+.message [class*="chat-portrait-playerName"]::after {
+    content: "]";
+}
+
+/* Element that receives the icon resolved by the image replacer. */
+.message [class*="chat-portrait-text-size-name"] {
+    margin: auto;
+    min-width: 0;
+}
+
+.message [class*="chat-portrait-image-size-name"] {
+    flex: 0 0 auto;
+    margin-right: 5px;
+    vertical-align: middle;
+}
+
+/* Blind, self and private indicators. */
+.message [class*="chat-portrait-indicator"] {
+    display: inline-block;
+    margin: 0 3px 0 0;
+    padding: 0 3px;
+    line-height: 1rem;
+    border: 1px solid var(--color-border-light-primary, #999);
+    border-radius: 3px;
+    background: var(--color-border-light-primary, #999);
+}
+
+.message [class*="chat-portrait-whisper-to"] > * {
+    display: inline-block;
+    margin: 1px 3px 1px 0;
+    padding: 0 3px;
+    line-height: 1rem;
+    border: 1px solid var(--color-border-light-primary, #999);
+    border-radius: 3px;
+    background: var(--color-border-light-primary, #999);
+}
+
+/* Message header rebuilt around the portrait. */
+.message [class*="chat-portrait-message-header"] {
+    justify-content: space-between;
+    align-items: center;
+    margin: 0;
+    padding: 0;
+    border: none;
+}
+
+.message [class*="chat-portrait-message-header"] .message-metadata {
+    margin-left: 1rem;
+}
+
+.message [class*="chat-portrait-message-header"] [class*="chat-portrait-whisper-to"] {
+    line-height: 1rem;
+    margin-bottom: 0.5rem;
+}
+
+.message [class*="chat-portrait-text-header-name"] {
+    margin-left: inherit;
+    padding: 0;
+    border: none;
+    white-space: break-spaces !important;
+    line-height: 20px;
+    align-items: center;
+    min-width: 0;
+    overflow-wrap: anywhere;
+}
+
+.message [class*="chat-portrait-message-content"] {
+    margin: 0;
+    padding: 0;
+    border: none;
+    line-height: 20px;
+    align-items: center;
+}
+
+/*
+ * Damage type and weapon property icons resolved by the image replacer. The size of the
+ * icons follows the portraitSizeItem setting through the width and height attributes.
+ */
+.chat-portrait-icon-row {
+    display: inline-flex;
+    flex: 0 0 auto;
+    align-items: center;
+    gap: 2px;
+    margin-left: 4px;
+    vertical-align: middle;
+}
+
+.message img.chat-portrait-icon {
+    flex: 0 0 auto;
+    margin: 0;
+    border-radius: 2px;
+    object-fit: contain;
+}

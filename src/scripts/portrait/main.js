@@ -1,5 +1,5 @@
 import $ from "./lib/jquery.js";
-import { ChatPortrait } from "./ChatPortrait.js";
+import { ChatPortrait } from "./chat-portrait.js";
 import CONSTANTS from "./constants.js";
 import { initSpeakingAs, overrideMessage, updateSpeaker } from "./apps/speaking-as.js";
 import { readySpeakAs, renderSidebarTabSpeakAs } from "./apps/speak-as.js";
