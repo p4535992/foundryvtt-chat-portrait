@@ -37,18 +37,34 @@
 /* Blind, self and private indicators. */
 .message [class*="chat-portrait-indicator"] {
     display: inline-block;
+    /* The tag sits on the timestamp line, so it keeps its own size and stays on one line. */
+    flex: 0 0 auto;
+    white-space: nowrap;
     margin: 0 3px 0 0;
     padding: 0 3px;
+    font-size: var(--font-size-11, 0.75rem);
     line-height: 1rem;
+    /* The header text color matches the tag background, so the label needs its own color. */
+    color: var(--color-text-dark-primary, #191813);
     border: 1px solid var(--color-border-light-primary, #999);
     border-radius: 3px;
     background: var(--color-border-light-primary, #999);
+}
+
+/* Keep the sender readable: the tag and the timestamp wrap under it on a narrow header. */
+.message [class*="chat-portrait-message-header"] .message-sender {
+    min-width: min-content;
+}
+
+.message [class*="chat-portrait-message-header"] .message-metadata {
+    margin-left: auto;
 }
 
 .message [class*="chat-portrait-whisper-to"] > * {
     display: inline-block;
     margin: 1px 3px 1px 0;
     padding: 0 3px;
+    font-size: var(--font-size-11, 0.75rem);
     line-height: 1rem;
     border: 1px solid var(--color-border-light-primary, #999);
     border-radius: 3px;
@@ -91,4 +107,16 @@
     border: none;
     line-height: 20px;
     align-items: center;
+}
+
+/* Author color background: the blended parchment keeps the card light on every interface theme. */
+.message.chat-portrait-color-background,
+.message.chat-portrait-color-background .message-content {
+    color: var(--color-dark-1, #191813);
+}
+
+.message.chat-portrait-color-background .message-sender,
+.message.chat-portrait-color-background .message-metadata,
+.message.chat-portrait-color-background .flavor-text {
+    color: var(--color-dark-4, #4b4a44);
 }

@@ -197,7 +197,7 @@ export class ChatPortrait {
         ChatPortrait.appendPlayerName(messageHeaderElementBase, speakerInfo.author, gameSystemId);
       }
       if (ChatPortrait.settings.displayMessageTag) {
-        ChatPortrait.injectMessageTag(speakerInfo, messageHeaderElementBase, gameSystemId);
+        ChatPortrait.injectMessageTag(speakerInfo, html, gameSystemId);
         ChatPortrait.injectWhisperParticipants(html, speakerInfo, gameSystemId);
       }
       ChatLink.prepareEvent(html, speakerInfo, gameSystemId);
@@ -418,6 +418,13 @@ export class ChatPortrait {
           if (size && size > 0) {
             elementItemImage.width = size;
             elementItemImage.height = size;
+            // A game system may size its own images through a stylesheet rule, which wins over the
+            // width and height attributes, so the configured size must reach the inline style too.
+            // The height follows the width, so an image wider than the message keeps its shape.
+            elementItemImage.style.width = `${size}px`;
+            elementItemImage.style.height = "auto";
+            // A size wider than the message would push the card outside the chat log.
+            elementItemImage.style.maxWidth = "100%";
           }
           if (!elementItemImage.classList.contains(`chat-portrait-message-portrait-${gameSystemId}`)) {
             elementItemImage.classList.add(`chat-portrait-message-portrait-${gameSystemId}`);
@@ -452,7 +459,7 @@ export class ChatPortrait {
         ChatPortrait.appendPlayerName(headerTextElement3, speaker.author, gameSystemId);
       }
       if (ChatPortrait.settings.displayMessageTag) {
-        ChatPortrait.injectMessageTag(messageData, headerTextElement3, gameSystemId);
+        ChatPortrait.injectMessageTag(messageData, html, gameSystemId);
         ChatPortrait.injectWhisperParticipants(html, messageData, gameSystemId);
       }
       ChatLink.prepareEvent(html, speakerInfo, gameSystemId);
@@ -780,6 +787,9 @@ export class ChatPortrait {
       html.style.background = `url(${foundry.utils.getRoute("ui/parchment.jpg")}) repeat`;
       html.style.backgroundColor = authorColor;
       html.style.backgroundBlendMode = "screen";
+      // The blended parchment stays light on both interface themes, so the text of the colored
+      // message has to stay dark even when the dark theme would use a light one.
+      html.classList.add("chat-portrait-color-background");
     }
   }
   /**
@@ -871,13 +881,13 @@ export class ChatPortrait {
     return actor;
   }
   /**
-   * Inject the blind/self/private/whisper indicator tag into the message header.
+   * Inject the blind/self/private/whisper indicator tag into the message header, next to the timestamp.
    * @param {object} messageData Message context providing whisper, blind and roll flags.
-   * @param {HTMLElement} messageElement The element receiving the indicator.
+   * @param {HTMLElement} html The rendered chat message element.
    * @param {string} gameSystemId The active game system identifier.
    * @returns {void}
    */
-  static injectMessageTag(messageData, messageElement, gameSystemId) {
+  static injectMessageTag(messageData, html, gameSystemId) {
     const indicatorElement = document.createElement("span");
     if (!indicatorElement.classList.contains(`chat-portrait-indicator-${gameSystemId}`)) {
       indicatorElement.classList.add(`chat-portrait-indicator-${gameSystemId}`);
@@ -885,20 +895,35 @@ export class ChatPortrait {
     const whisperTargets = messageData.whisper;
     const isBlind = messageData.blind || false;
     const isWhisper = whisperTargets?.length > 0 || false;
-    const isSelf = isWhisper && whisperTargets.length === 1 && whisperTargets[0] === messageData.user;
+    // Foundry 14 stores the author identifier in `author`, while older data used `user`.
+    const authorId = messageData.user ?? messageData.author?.id ?? messageData.author;
+    const isSelf = isWhisper && whisperTargets.length === 1 && whisperTargets[0] === authorId;
     const isRoll = messageData.rolls !== undefined;
+    let tagText;
     if (isBlind) {
-      indicatorElement.innerText = i18n("CHAT.RollBlind");
-      messageElement.appendChild(indicatorElement);
+      tagText = i18n("CHAT.MODES.blind");
     } else if (isSelf && whisperTargets[0]) {
-      indicatorElement.innerText = i18n("CHAT.RollSelf");
-      messageElement.appendChild(indicatorElement);
+      tagText = i18n("CHAT.MODES.self");
     } else if (isRoll && isWhisper) {
-      indicatorElement.innerText = i18n("CHAT.RollPrivate");
-      messageElement.appendChild(indicatorElement);
+      const onlyGameMasters = whisperTargets.every((userId) => game.users.get(userId)?.isGM);
+      tagText = onlyGameMasters ? i18n("CHAT.MODES.gm") : i18n(`${CONSTANTS.MODULE_ID}.whisper`);
     } else if (isWhisper) {
-      indicatorElement.innerText = i18n(`${CONSTANTS.MODULE_ID}.whisper`);
-      messageElement.appendChild(indicatorElement);
+      tagText = i18n(`${CONSTANTS.MODULE_ID}.whisper`);
+    }
+    if (!tagText) {
+      return;
+    }
+    // The tag belongs on the header line, next to the timestamp, as in the previous releases.
+    const headerElement = html.querySelector(".message-header") ?? html.querySelector(".card-header");
+    if (!headerElement) {
+      return;
+    }
+    indicatorElement.innerText = tagText;
+    const metadataElement = headerElement.querySelector(".message-metadata");
+    if (metadataElement) {
+      metadataElement.prepend(indicatorElement);
+    } else {
+      headerElement.appendChild(indicatorElement);
     }
   }
   /**
@@ -914,7 +939,8 @@ export class ChatPortrait {
     const whisperTargetIds = messageData.whisper;
     const isWhisper = whisperTargetIds?.length > 0 || false;
     const isRoll = messageData.rolls !== undefined;
-    const authorId = messageData.user;
+    // Foundry 14 stores the author identifier in `author`, while older data used `user`.
+    const authorId = messageData.user ?? messageData.author?.id ?? messageData.author;
     const userId = game.user?.id;
     if (!isWhisper) return;
     if (userId !== authorId && !whisperTargetIds.includes(userId)) return;
@@ -923,7 +949,7 @@ export class ChatPortrait {
     // if this is a roll
     if (isRoll) return;
     // add new content
-    const messageHeader = html.querySelector(".card-header"); // message-header
+    const messageHeader = html.querySelector(".message-header, .card-header"); // message-header
     const whisperParticipants = document.createElement("span");
     whisperParticipants.classList.add(`chat-portrait-whisper-to-${gameSystemId}`);
     const whisperFrom = document.createElement("span");

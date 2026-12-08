@@ -45,6 +45,12 @@
 - Chat message content: leave the images of the message content where the game system draws them, instead of moving the first one into the flavor text and resizing it to the item size (issue #52).
 - Message background: build the parchment texture of the author color with `foundry.utils.getRoute`, so the lighter background also works when the server uses a `routePrefix` (issue #54).
 - Documentation: add the per-system pages under `wiki/systems/`, with the measured behaviour and the screenshots of dnd5e 6.1.2 and pf2e 8.7.2.
+- Message tags: label the blind, self and private rolls with the v14 `CHAT.MODES` entries, because the `CHAT.RollBlind`, `CHAT.RollSelf` and `CHAT.RollPrivate` keys no longer exist and the tag showed the raw translation key.
+- Message tags: read the author identifier from `author`, because Foundry 14 no longer fills `user` on the message, so the **Self Only** tag and the whisper recap were never applied.
+- Message background: keep the parchment blend of the author color on both interface themes and darken the text of the colored message, because the light parchment made the light text of the dark theme unreadable.
+- Message tags: draw the blind, self and private tags on the timestamp line of the message header, as the previous releases did, instead of under the portrait, and keep the sender readable when the tag is long.
+- Message tags: give the tags their own font size and text colour, because the header font made them oversized and the header colour matched the grey background, so the label was unreadable.
+- Message images: apply the **Portrait Size for other images** size through the inline style, because the game system sizes its own images with a stylesheet rule that overrides the `width` and `height` attributes, so the setting had no effect on the dnd5e cards.
 
 ### Removed
 

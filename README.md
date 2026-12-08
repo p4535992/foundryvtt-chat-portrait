@@ -38,6 +38,36 @@ This module builds on the original [Chat Portrait by ShoyuVanilla](https://githu
 
 For detailed options and system-specific limitations, see [Features/Settings](https://github.com/p4535992/foundryvtt-chat-portrait/blob/master/README.md#featuressettings).
 
+## Screenshots
+
+Every card keeps a single portrait next to the sender name: the avatar drawn by the game system is hidden by
+default and the portrait is framed with the colour of the player who owns the actor.
+
+**D&D 5e** - attack card, ability check, skill check and saving throw:
+
+![D&D 5e attack card](wiki/systems/dnd5e/images/attack-card.png)
+![D&D 5e ability check](wiki/systems/dnd5e/images/ability-check.png)
+![D&D 5e skill check](wiki/systems/dnd5e/images/skill-check.png)
+![D&D 5e saving throw](wiki/systems/dnd5e/images/saving-throw.png)
+
+**Pathfinder 2e** - melee strike, athletics check, reflex save and perception check:
+
+![Pathfinder 2e melee strike](wiki/systems/pf2e/images/melee-strike.png)
+![Pathfinder 2e athletics check](wiki/systems/pf2e/images/athletics-check.png)
+![Pathfinder 2e reflex save](wiki/systems/pf2e/images/reflex-save.png)
+![Pathfinder 2e perception check](wiki/systems/pf2e/images/perception-check.png)
+
+The complete chat logs are in the [dnd5e](wiki/systems/dnd5e/README.md) and [pf2e](wiki/systems/pf2e/README.md)
+pages.
+
+The module settings live in the **Chat Portrait** tab of the _Configure Settings_ window:
+
+![Chat Portrait module settings](wiki/images/image02.png)
+
+The portrait is the only image of the message, so the sender name and the card content stay readable:
+
+![Portrait on a D&D 5e ability check](wiki/images/image01.png)
+
 ## How to use it and Documentation
 
 For the complete and most up-to-date guide, see the [official README on GitHub](https://github.com/p4535992/foundryvtt-chat-portrait/blob/master/README.md).
@@ -66,11 +96,6 @@ All information about the API can be found here: [API](https://github.com/p45359
 ## Issues
 
 Report bugs and feature requests in the [Chat Portrait issue tracker](https://github.com/p4535992/foundryvtt-chat-portrait/issues). You can also use the [Bug Reporter Module](https://foundryvtt.com/packages/bug-reporter/). The module settings page has a **Report an issue** entry that opens the same tracker.
-
-![Settings](https://github.com/p4535992/foundryvtt-chat-portrait/raw/bb6a2131b180435ebd4a422261113e5664090936/wiki/images/image01.png)
-
-![Preview](https://github.com/p4535992/foundryvtt-chat-portrait/raw/bb6a2131b180435ebd4a422261113e5664090936/wiki/images/image02.png)
-
 
 ## Installation
 
@@ -197,7 +222,7 @@ Hooks.on('ChatPortraitReplaceData', (chatPortraitCustomData, chatMessage) => {
 });
 ```
 
-![hooks feature](https://github.com/p4535992/foundryvtt-chat-portrait/raw/bb6a2131b180435ebd4a422261113e5664090936/wiki/images/hooks_feature.png)
+![hooks feature](wiki/images/hooks_feature.png)
 
 ## Systems
 
@@ -220,7 +245,7 @@ any other system need some fed back from the community
 
 - **Use Avatar Player Image: Use the player's Avatar image instead of the token/actor standard image**. if true ignore the first option if a avatar image is not found is going back to the standard actor/token image of the 'mistery man', this option is ignored if you are the GM or else because everything you click will have the avatar image of the GM expect for the OOC chat message. NOTE: Every OOC message by default activate this mode because make sense no token must be associated with a OOC message even for player.
 
-![avatar](https://github.com/p4535992/foundryvtt-chat-portrait/raw/bb6a2131b180435ebd4a422261113e5664090936/wiki/images/use_image_avatar_feature.png)
+![avatar](wiki/images/use_image_avatar_feature.png)
 
 - **Apply chat portrait on combat tracker**: Apply the recovery of the image on the combat tracker.
 
@@ -248,13 +273,13 @@ any other system need some fed back from the community
 - **Change Color of Message Background**: Use the actor's player's color for the background of the entire chat message
 
 
-![background](https://github.com/p4535992/foundryvtt-chat-portrait/raw/bb6a2131b180435ebd4a422261113e5664090936/wiki/images/background_color_feature.png)
+![background](wiki/images/background_color_feature.png)
 
 - **Force Name Search**: If there is no Actor matching with chat message data, search for an actor of which name corresponds to the message speaker's alias. This option is needed for the compatibility with Theatre Insert module. This not work on the 'Combat Tracker feature'
 
 - **Portrait Size for other images (px)**: Configure portrait image size for any other image on the chat message (other than the portrait one). Default is 36 px
 
-![img1](https://github.com/p4535992/foundryvtt-chat-portrait/raw/bb6a2131b180435ebd4a422261113e5664090936/wiki/images/chat_image_px.png)![img2](https://github.com/p4535992/foundryvtt-chat-portrait/raw/bb6a2131b180435ebd4a422261113e5664090936/wiki/images/chat_image_px_2.png)
+![Portrait Size for other images set to 100 px](wiki/images/chat_image_px.png) ![Portrait Size for other images set to 300 px](wiki/images/chat_image_px_2.png)
 
 - **Double Click on the image portrait or the name of the token "pan to token" on the current scene**
 
@@ -268,7 +293,7 @@ any other system need some fed back from the community
 
 - **Adds a textual tag to chat messages to easily identify whether the message is a whisper, blind roll, or self roll**
 
-![tag](https://github.com/p4535992/foundryvtt-chat-portrait/raw/bb6a2131b180435ebd4a422261113e5664090936/wiki/images/cp_tag_example.png)
+![tag](wiki/images/cp_tag_example.png)
 
 - **Display chat message of type OTHER**: Configure custom styling for message of type OTHER
 
@@ -297,7 +322,7 @@ NOTE: You can use other modules like [Custom CSS](https://github.com/cswendrowsk
 }
 ```
 
-![chat_portrait_feature](https://github.com/p4535992/foundryvtt-chat-portrait/raw/bb6a2131b180435ebd4a422261113e5664090936/wiki/images/chat_portrait_feature.png)
+![chat_portrait_feature](wiki/images/chat_portrait_feature.png)
 
 - **Disable the chat portrait if the alias of the chat message is from a GM**: If enable every chat message done with a alias referenced to a GM will ot apply the chat portrait mechanism
 
