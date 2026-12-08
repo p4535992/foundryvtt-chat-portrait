@@ -26,6 +26,7 @@
 - Speak As: escape the actor and User values inserted into the speaker selector, so a crafted name cannot inject markup.
 - Chat portrait: report a message whose author cannot be resolved once in the console instead of notifying the chat on every render.
 - Chat portrait: read the prototype token art for **Use Token Image**, because Foundry 14 removed the deprecated `actor.token` accessor and the portrait fell back to the actor image (issue #60).
+- Chat portrait: decorate the dnd5e 6.x attack, spell and feature cards, which are filled after the render hook, so the portrait and the colours were missing (issue #64).
 - Settings: tolerate the optional `hoverTooltip` and `doNotUseSocketLibFeature` reads when those settings are not registered.
 - Chat link: control a speaker token through the v14 `controlled` accessor and control options.
 - Speak As: copy the selector typography from the v14 `#message-modes` buttons when the roll-type select is gone.

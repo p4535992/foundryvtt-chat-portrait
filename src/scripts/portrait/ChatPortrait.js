@@ -173,10 +173,13 @@ export class ChatPortrait {
     if (!elementItemTextList.length) {
       elementItemTextList = html.querySelectorAll(".card-header p");
     }
-    if (!elementItemContentList[0]?.innerText) {
-      return html;
-    }
-    if (!elementItemContentList[0]?.innerText.replace(/(\r\n|\r|\n)/g, "").trim()) {
+    // dnd5e 6.x renders attack, spell and feature cards as an empty shell and fills the card after
+    // this hook, so wait for the text instead of skipping the message (issue #64).
+    const contentElement = elementItemContentList[0];
+    if (!ChatPortrait.hasMessageContentText(contentElement?.innerText)) {
+      if (contentElement) {
+        ChatPortrait.decorateWhenContentArrives(chatMessage, html, speakerInfo, imageReplacer);
+      }
       return html;
     }
 
@@ -274,6 +277,58 @@ export class ChatPortrait {
       );
     }
   }
+  /**
+   * Whether a message content shows text beyond whitespace and line breaks.
+   * @param {string} [text] The text of the message content.
+   * @returns {boolean} True when the content shows something.
+   */
+  static hasMessageContentText(text) {
+    return !!text && !!text.replace(/(\r\n|\r|\n)/g, "").trim();
+  }
+
+  /**
+   * Decorate a message whose content is filled after the render hook.
+   *
+   * dnd5e 6.x renders attack, spell and feature cards as an empty shell and fills the card
+   * afterwards without a second render, so the portrait and the colours were never applied
+   * (issue #64). The decoration runs again as soon as the content shows text.
+   * @param {object} chatMessage The ChatMessage document being rendered.
+   * @param {HTMLElement} html The pending message element.
+   * @param {object} speakerInfo Speaker, author and message context.
+   * @param {object} [imageReplacer] Optional image replacer configuration.
+   * @returns {void}
+   */
+  static decorateWhenContentArrives(chatMessage, html, speakerInfo, imageReplacer) {
+    if (html.dataset.chatPortraitPending === "1") {
+      return;
+    }
+    html.dataset.chatPortraitPending = "1";
+    const hasContent = () =>
+      [...html.querySelectorAll(".message-content, .card-content")].some((element) =>
+        ChatPortrait.hasMessageContentText(element.innerText),
+      );
+    const stop = () => {
+      observer.disconnect();
+      clearTimeout(timeout);
+      delete html.dataset.chatPortraitPending;
+    };
+    const decorate = () => {
+      stop();
+      ChatPortrait.onRenderChatMessage(chatMessage, html, speakerInfo, imageReplacer);
+    };
+    const observer = new MutationObserver(() => {
+      if (hasContent()) {
+        decorate();
+      }
+    });
+    observer.observe(html, { childList: true, subtree: true, characterData: true });
+    // A message that never receives content must not keep an observer alive.
+    const timeout = setTimeout(stop, 10000);
+    if (hasContent()) {
+      decorate();
+    }
+  }
+
   /**
    * Apply the portrait decoration to a message, optionally skipping the styling phase.
    * @param {object} chatMessage The ChatMessage document being rendered.

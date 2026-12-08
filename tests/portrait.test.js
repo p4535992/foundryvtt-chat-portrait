@@ -91,6 +91,14 @@ test("a speaker without a token or an actor falls back to the author avatar (iss
   assert.equal(ChatPortrait.loadImagePathForChatMessage({ message }), CONSTANTS.DEF_TOKEN_IMG_PATH);
 });
 
+test("a message content of whitespace only is treated as empty (issue #64)", () => {
+  // dnd5e 6.x renders attack, spell and feature cards as an empty shell before filling them.
+  assert.equal(ChatPortrait.hasMessageContentText("\n        \n    "), false);
+  assert.equal(ChatPortrait.hasMessageContentText(""), false);
+  assert.equal(ChatPortrait.hasMessageContentText(undefined), false);
+  assert.equal(ChatPortrait.hasMessageContentText("Longsword\nAttack"), true);
+});
+
 test("a message without a token uses the prototype token art when Use Token Image is enabled (issue #60)", (t) => {
   const previous = { CONST: globalThis.CONST, game: globalThis.game };
   globalThis.CONST = { CHAT_MESSAGE_STYLES: { OTHER: 0, IC: 2, OOC: 1, EMOTE: 3 } };
