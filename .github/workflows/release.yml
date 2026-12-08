@@ -15,7 +15,7 @@ on:
           - stable
           - prerelease
       version:
-        description: "Full version without v (e.g. 14.1.1 or 14.1.1-rc.1); must have a CHANGELOG entry"
+        description: "Version from CHANGELOG.md, e.g. 14.1.2 for '## [14.1.2] - YYYY-MM-DD' (omit the v prefix)"
         required: true
         type: string
 
@@ -80,6 +80,44 @@ jobs:
             process.env.GITHUB_OUTPUT,
             Object.entries(outputs).map(([key, value]) => key + "=" + value).join("\n") + "\n",
           );
+          NODE
+
+      - name: Check release notes in CHANGELOG.md
+        env:
+          RELEASE_TAG: ${{ steps.request.outputs.tag }}
+        run: |
+          node --input-type=module <<'NODE'
+          import fs from "node:fs";
+          import { extractChangelogEntry } from "./build/verify-package.js";
+          const tag = process.env.RELEASE_TAG;
+          const summary = process.env.GITHUB_STEP_SUMMARY;
+          try {
+            const entry = extractChangelogEntry(fs.readFileSync("CHANGELOG.md", "utf8"), tag);
+            fs.appendFileSync(summary, `Release notes verified for **${entry.version}** (${entry.date}).\n`);
+          } catch (error) {
+            const date = new Date().toISOString().slice(0, 10);
+            const heading = `## [${tag}] - ${date}`;
+            const reason = error.message.replaceAll("%", "%25").replaceAll("\r", "%0D").replaceAll("\n", "%0A");
+            console.error(`::error file=CHANGELOG.md,title=Invalid release notes for ${tag}::${reason}`);
+            const next = process.env.GITHUB_REF_TYPE === "tag"
+              ? "Prepare a new version and matching tag on the corrected commit."
+              : "Commit the correction and start a new workflow run from the updated branch.";
+            fs.appendFileSync(summary, [
+              `### Check the release notes for ${tag}`,
+              "",
+              ...error.message.split(/\r?\n/).map((line) => "    " + line),
+              "",
+              "Use one heading for the requested version and its release date, as shown below.",
+              "",
+              "    " + heading,
+              "",
+              "Move the relevant notes from Unreleased under that heading, using a category such as `### Added` or `### Fixed` and at least one bullet.",
+              "",
+              next,
+              "",
+            ].join("\n"));
+            process.exitCode = 1;
+          }
           NODE
 
       - name: Install the locked dependencies

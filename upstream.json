@@ -26,7 +26,8 @@
     },
     {
       "path": ".github/workflows/release.yml",
-      "gitBlobSha": "9f7104550f4c7ab97cc24a6eaf886e4956a67527"
+      "gitBlobSha": "b57ddb625d8bff3fef19da594a25baeb0b0a1452",
+      "reviewedCommit": "c26e6e34b13c6ba98ada1de38226acfc75a4acf9"
     },
     {
       "path": ".gitignore",
