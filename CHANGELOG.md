@@ -47,6 +47,8 @@
 - Message background: build the parchment texture of the author color with `foundry.utils.getRoute`, so the lighter background also works when the server uses a `routePrefix` (issue #54).
 - Image replacer: read the labels the installed systems really declare (`DND5E.DAMAGE.Type.*`, `DND5E.ITEM.Property.*`, `PF2E.Trait*`, `PF2E.Skill.*`, `PF2E.Saves*`, `PF2E.PerceptionLabel`), because the previous dnd5e and pf2e keys no longer exist and their icons never appeared.
 - Image replacer: append the damage-type icons as their own row and restore the image the game system drew when no entry matches, instead of hiding it.
+- Image replacer: keep the icon resolved by the image replacer when **Hide the portrait drawn by the game system** is enabled, because the rule that hides the system avatar also hid the icon the module prepends to the message label.
+- Documentation: add the per-system pages under `wiki/systems/`, with the mapping counts, the measured behaviour and the screenshots of dnd5e 6.1.2 and pf2e 8.7.2.
 
 ## Previous releases
 

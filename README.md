@@ -43,6 +43,23 @@ For detailed options and system-specific limitations, see [Features/Settings](ht
 
 For the complete and most up-to-date guide, see the [official README on GitHub](https://github.com/p4535992/foundryvtt-chat-portrait/blob/master/README.md).
 
+The [wiki](wiki/README.md) documents the behaviour of each supported game system, with screenshots of the
+rendered chat messages:
+
+| System | Documentation |
+| --- | --- |
+| dnd5e | [wiki/systems/dnd5e](wiki/systems/dnd5e/README.md) |
+| pf2e | [wiki/systems/pf2e](wiki/systems/pf2e/README.md) |
+| a5e | [wiki/systems/a5e](wiki/systems/a5e/README.md) |
+| swade | [wiki/systems/swade](wiki/systems/swade/README.md) |
+| deltagreen | [wiki/systems/deltagreen](wiki/systems/deltagreen/README.md) |
+| fallout | [wiki/systems/fallout](wiki/systems/fallout/README.md) |
+| cyberpunk-red-core | [wiki/systems/cyberpunk-red-core](wiki/systems/cyberpunk-red-core/README.md) |
+| generic | [wiki/systems/generic](wiki/systems/generic/README.md) |
+
+The [game systems overview](wiki/systems/README.md) explains how the module resolves the configuration of the
+active system, how the image replacer matches a label and which systems are verified with screenshots.
+
 ## API
 
 All information about the API can be found here: [API](https://github.com/p4535992/foundryvtt-chat-portrait/blob/master/wiki/api/api.md).
