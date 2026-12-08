@@ -3,10 +3,6 @@ import CONSTANTS from "./constants.js";
  * Provides functionality for interaction with module settings
  */
 export class SettingsForm {
-  //#region getters and setters
-  // static getBorderShapeList() {
-  //     return game.settings.get(MODULE_ID, 'borderShapeList');
-  // }
   /** Read the `disableChatPortrait` module setting. @returns {*} The current value. */
   static getDisableChatPortrait() {
     return game.settings.get(CONSTANTS.MODULE_ID, "disableChatPortrait");
@@ -111,12 +107,6 @@ export class SettingsForm {
   static setUseUserColorAsChatBorderColor(value) {
     game.settings.set(CONSTANTS.MODULE_ID, "useUserColorAsChatBorderColor", value);
   }
-  // static getFlavorNextToPortrait() {
-  // 	return <boolean>game.settings.get(CONSTANTS.MODULE_ID, "flavorNextToPortrait");
-  // }
-  // static setFlavorNextToPortrait(value: boolean) {
-  // 	game.settings.set(CONSTANTS.MODULE_ID, "flavorNextToPortrait", value);
-  // }
   /** Read the `forceNameSearch` module setting. @returns {*} The current value. */
   static getForceNameSearch() {
     return game.settings.get(CONSTANTS.MODULE_ID, "forceNameSearch");
@@ -125,12 +115,6 @@ export class SettingsForm {
   static setForceNameSearch(value) {
     game.settings.set(CONSTANTS.MODULE_ID, "forceNameSearch", value);
   }
-  // static getHoverTooltip() {
-  //     return <boolean>game.settings.get(CONSTANTS.MODULE_ID, 'hoverTooltip');
-  // }
-  // static setHoverTooltip(value:boolean) {
-  //     game.settings.set(CONSTANTS.MODULE_ID,'hoverTooltip',value);
-  // }
   /** Read the `textSizeName` module setting. @returns {*} The current value. */
   static getTextSizeName() {
     return game.settings.get(CONSTANTS.MODULE_ID, "textSizeName");
@@ -163,30 +147,6 @@ export class SettingsForm {
   static setDisplayPlayerName(value) {
     game.settings.set(CONSTANTS.MODULE_ID, "displayPlayerName", value);
   }
-  //   static getDisplayUnknown() {
-  //     return game.settings.get(CONSTANTS.MODULE_ID, "displayUnknown");
-  //   }
-  //   static setDisplayUnknown(value) {
-  //     game.settings.set(CONSTANTS.MODULE_ID, "displayUnknown", value);
-  //   }
-  //   static getDisplayUnknownPlaceHolderActorName() {
-  //     return game.settings.get(CONSTANTS.MODULE_ID, "displayUnknownPlaceHolderActorName");
-  //   }
-  //   static setDisplayUnknownPlaceHolderActorName(value) {
-  //     game.settings.set(CONSTANTS.MODULE_ID, "displayUnknownPlaceHolderActorName", value);
-  //   }
-  //   static getDisplayUnknownPlaceHolderItemName() {
-  //     return game.settings.get(CONSTANTS.MODULE_ID, "displayUnknownPlaceHolderItemName");
-  //   }
-  //   static setDisplayUnknownPlaceHolderItemName(value) {
-  //     game.settings.set(CONSTANTS.MODULE_ID, "displayUnknownPlaceHolderItemName", value);
-  //   }
-  //   static getDisplayUnknownPlaceHolderItemIcon() {
-  //     return game.settings.get(CONSTANTS.MODULE_ID, "displayUnknownPlaceHolderItemIcon");
-  //   }
-  //   static setDisplayUnknownPlaceHolderItemIcon(value) {
-  //     game.settings.set(CONSTANTS.MODULE_ID, "displayUnknownPlaceHolderItemIcon", value);
-  //   }
   /** Read the `displaySettingOTHER` module setting. @returns {*} The current value. */
   static getDisplaySettingOTHER() {
     return game.settings.get(CONSTANTS.MODULE_ID, "displaySettingOTHER");
@@ -243,12 +203,6 @@ export class SettingsForm {
   static setDisplaySettingWhisperToOther(value) {
     game.settings.set(CONSTANTS.MODULE_ID, "displaySettingWhisperToOther", value);
   }
-  // static getCustomStylingMessageSystem() {
-  //   return <boolean>game.settings.get(CONSTANTS.MODULE_ID, 'customStylingMessageSystem');
-  // }
-  // static setCustomStylingMessageSystem(value: boolean) {
-  //   game.settings.set(CONSTANTS.MODULE_ID, 'customStylingMessageSystem', value);
-  // }
   /** Read the `customStylingMessageText` module setting. @returns {*} The current value. */
   static getCustomStylingMessageText() {
     return game.settings.get(CONSTANTS.MODULE_ID, "customStylingMessageText");
@@ -273,12 +227,6 @@ export class SettingsForm {
   static setDisplayMessageTag(value) {
     game.settings.set(CONSTANTS.MODULE_ID, "displayMessageTag", value);
   }
-  // static getDisplayMessageTagNextToName() {
-  // 	return <boolean>game.settings.get(CONSTANTS.MODULE_ID, "displayMessageTagNextToName");
-  // }
-  // static setDisplayMessageTagNextToName(value: boolean) {
-  // 	game.settings.set(CONSTANTS.MODULE_ID, "displayMessageTagNextToName", value);
-  // }
   /** Read the `useImageReplacer` module setting. @returns {*} The current value. */
   static getUseImageReplacer() {
     return game.settings.get(CONSTANTS.MODULE_ID, "useImageReplacer");
@@ -303,12 +251,6 @@ export class SettingsForm {
   static setApplyOnCombatTracker(value) {
     game.settings.set(CONSTANTS.MODULE_ID, "applyOnCombatTracker", value);
   }
-  // static getApplyPreCreateChatMessagePatch() {
-  // 	return <boolean>game.settings.get(CONSTANTS.MODULE_ID, "applyPreCreateChatMessagePatch");
-  // }
-  // static setApplyPreCreateChatMessagePatch(value: boolean) {
-  // 	game.settings.set(CONSTANTS.MODULE_ID, "applyPreCreateChatMessagePatch", value);
-  // }
   /** Read the `disablePortraitForAliasGmMessage` module setting. @returns {*} The current value. */
   static getDisablePortraitForAliasGmMessage() {
     return game.settings.get(CONSTANTS.MODULE_ID, "disablePortraitForAliasGmMessage");

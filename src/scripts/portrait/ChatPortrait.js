@@ -14,10 +14,9 @@ export class ChatPortrait {
    * @param {object} chatMessage The ChatMessage document being rendered.
    * @param {HTMLElement} html The pending message element provided by `renderChatMessageHTML`.
    * @param {object} speakerInfo Speaker, author and message context.
-   * @param {object} [imageReplacer] Optional image replacer configuration.
    * @returns {HTMLElement|undefined|null} The message element, or undefined when already decorated.
    */
-  static onRenderChatMessage(chatMessage, html, speakerInfo, imageReplacer) {
+  static onRenderChatMessage(chatMessage, html, speakerInfo) {
     let doNotStyling = false;
     let doNotPrintPortrait = false;
     let doOnlyPortrait = false;
@@ -25,9 +24,7 @@ export class ChatPortrait {
     // PATCH Compatibility with DF Chat Enhancements module
     // multiple portrait when chat merged by DF Chat Enhancements
     const elementMessageHeaderBySystem1 = html.querySelectorAll(`.chat-portrait-message-header-${gameSystemId}`);
-    // TODO TO REMOVE
     const elementMessageHeaderBySystem2 = html.querySelectorAll(`.chat-portrait-message-portrait-${gameSystemId}`);
-    // TODO TO REMOVE
     const elementMessageHeaderBySystem3 = html.querySelectorAll(".chat-portrait-message-portrait");
     if (
       elementMessageHeaderBySystem1?.length > 0 ||
@@ -78,13 +75,11 @@ export class ChatPortrait {
     // PATCH MODULE NARRATOR TOOLS
     // Do not styling narrator message because it's make no sense the module has is own css customizing
     if (speakerInfo.alias === i18n("NT.Narrator")) {
-      //  && game.modules.get('narrator-tools')?.active
       return html;
     }
     // PATCH MODULE koboldworks-turn-announcer
     const isTurnAnnouncer = html.querySelector(".message-content .turn-announcer .portrait");
     if (isTurnAnnouncer) {
-      //  && game.modules.get('koboldworks-turn-announcer')?.active
       const size = ChatPortrait.settings.portraitSize;
       if (size && size > 0) {
         isTurnAnnouncer.style.width = size + "px";
@@ -178,7 +173,7 @@ export class ChatPortrait {
     const contentElement = elementItemContentList[0];
     if (!ChatPortrait.hasMessageContentText(contentElement?.innerText)) {
       if (contentElement) {
-        ChatPortrait.decorateWhenContentArrives(chatMessage, html, speakerInfo, imageReplacer);
+        ChatPortrait.decorateWhenContentArrives(chatMessage, html, speakerInfo);
       }
       return html;
     }
@@ -188,78 +183,26 @@ export class ChatPortrait {
     }
 
     if (doNotStyling) {
-      /*
-      const headerImageElement2 = document.createElement("header");
-      headerImageElement2.classList.add("message-header");
-      headerImageElement2.classList.add("chat-portrait-flexrow");
-      if (!headerImageElement2.classList.contains(`chat-portrait-message-content-${gameSystemId}`)) {
-        headerImageElement2.classList.add(`chat-portrait-message-content-${gameSystemId}`);
-      }
-      const messageHeaderElement2 = <HTMLElement>(
-        messageHeaderElementBase.parentElement?.insertBefore(
-          headerImageElement2,
-          messageHeaderElementBase.parentElement?.firstChild
-        )
-      );
-      const headerTextElement2 = document.createElement("h4");
-      headerTextElement2.classList.add("message-sender");
-      headerTextElement2.classList.add(`chat-portrait-text-content-name-${gameSystemId}`);
-      messageHeaderElement2.appendChild(headerTextElement2);
-
-      const headerImageElement = document.createElement("header");
-      headerImageElement.classList.add("message-header");
-      headerImageElement.classList.add("chat-portrait-flexrow");
-      if (!headerImageElement.classList.contains(`chat-portrait-message-header-${gameSystemId}`)) {
-        headerImageElement.classList.add(`chat-portrait-message-header-${gameSystemId}`);
-      }
-      const messageHeaderElement = <HTMLElement>(
-        messageHeaderElementBase.parentElement?.insertBefore(
-          headerImageElement,
-          messageHeaderElementBase.parentElement?.firstChild
-        )
-      );
-      // Text is transfer to header
-      const headerTextElement = document.createElement("h4");
-      if (messageSenderElement.textContent) {
-        headerTextElement.innerHTML = <string>messageSenderElement.innerHTML;
-      } else {
-        const useTokenName: boolean = ChatPortrait.settings.useTokenName;
-        const speaker = speakerInfo.message.speaker;
-        const actorName = (ChatPortrait.getActorName(speaker) || "").trim();
-        const tokenName = (ChatPortrait.getTokenName(speaker) || "").trim();
-        if (useTokenName) {
-          headerTextElement.innerHTML = tokenName;
-        } else {
-          headerTextElement.innerHTML = actorName;
-        }
-      }
-      headerTextElement.classList.add("message-sender");
-      headerTextElement.classList.add(`chat-portrait-text-header-name-${gameSystemId}`);
-      messageHeaderElement.appendChild(headerTextElement);
-      messageSenderElement.textContent = "";
-      */
       let authorColor;
       if (speakerInfo.author) {
         authorColor = speakerInfo.author.color;
       } else {
-        //
         authorColor = speakerInfo?.user?.color;
       }
       const messageData = speakerInfo.message;
-      ChatPortrait.setCustomStylingText(html, messageData, authorColor, gameSystemId);
-      ChatPortrait.setChatMessageBackground(html, messageData, authorColor);
+      ChatPortrait.setCustomStylingText(html, gameSystemId);
+      ChatPortrait.setChatMessageBackground(html, authorColor);
       ChatPortrait.setChatMessageBorder(html, messageData, authorColor);
       if (ChatPortrait.settings.displayPlayerName) {
-        ChatPortrait.appendPlayerName(messageHeaderElementBase, messageSenderElement, speakerInfo.author, gameSystemId);
+        ChatPortrait.appendPlayerName(messageHeaderElementBase, speakerInfo.author, gameSystemId);
       }
       if (ChatPortrait.settings.displayMessageTag) {
-        ChatPortrait.injectMessageTag(html, speakerInfo, messageHeaderElementBase, gameSystemId);
+        ChatPortrait.injectMessageTag(speakerInfo, messageHeaderElementBase, gameSystemId);
         ChatPortrait.injectWhisperParticipants(html, speakerInfo, gameSystemId);
       }
-      ChatLink.prepareEvent(chatMessage, html, speakerInfo, gameSystemId);
+      ChatLink.prepareEvent(html, speakerInfo, gameSystemId);
       return html;
     } else {
-      //
       return ChatPortrait.onRenderChatMessageInternal(
         chatMessage,
         html,
@@ -270,7 +213,6 @@ export class ChatPortrait {
         elementItemNameList,
         elementItemContentList,
         elementItemTextList,
-        imageReplacer,
         gameSystemId,
         doNotPrintPortrait,
         doOnlyPortrait,
@@ -295,10 +237,9 @@ export class ChatPortrait {
    * @param {object} chatMessage The ChatMessage document being rendered.
    * @param {HTMLElement} html The pending message element.
    * @param {object} speakerInfo Speaker, author and message context.
-   * @param {object} [imageReplacer] Optional image replacer configuration.
    * @returns {void}
    */
-  static decorateWhenContentArrives(chatMessage, html, speakerInfo, imageReplacer) {
+  static decorateWhenContentArrives(chatMessage, html, speakerInfo) {
     if (html.dataset.chatPortraitPending === "1") {
       return;
     }
@@ -314,7 +255,7 @@ export class ChatPortrait {
     };
     const decorate = () => {
       stop();
-      ChatPortrait.onRenderChatMessage(chatMessage, html, speakerInfo, imageReplacer);
+      ChatPortrait.onRenderChatMessage(chatMessage, html, speakerInfo);
     };
     const observer = new MutationObserver(() => {
       if (hasContent()) {
@@ -340,7 +281,6 @@ export class ChatPortrait {
    * @param {NodeListOf<HTMLElement>} elementItemNameList The item names of the message.
    * @param {NodeListOf<HTMLElement>} elementItemContentList The content elements of the message.
    * @param {NodeListOf<HTMLElement>} elementItemTextList The flavor text elements of the message.
-   * @param {object} _imageReplacer The image replacer configuration, currently unused.
    * @param {string} gameSystemId The active game system identifier.
    * @param {boolean} doNotPrintPortrait Whether the portrait image must be hidden.
    * @param {boolean} doOnlyPortrait Whether only the portrait must be applied.
@@ -356,7 +296,6 @@ export class ChatPortrait {
     elementItemNameList,
     elementItemContentList,
     elementItemTextList,
-    _imageReplacer,
     gameSystemId,
     doNotPrintPortrait,
     doOnlyPortrait,
@@ -367,7 +306,6 @@ export class ChatPortrait {
     if (messageDataBase.author) {
       authorColor = messageDataBase.author.color;
     } else {
-      //
       authorColor = messageDataBase?.user?.color;
     }
     let speaker;
@@ -394,11 +332,7 @@ export class ChatPortrait {
     if (useTokenName) {
       ChatPortrait.replaceSenderWithTokenName(messageSender, speaker);
     }
-    if (ChatPortrait.shouldOverrideMessageUnknown(messageDataBase)) {
-      imgPath = CONSTANTS.DEF_TOKEN_IMG_PATH;
-    } else {
-      imgPath = ChatPortrait.loadImagePathForChatMessage(speaker);
-    }
+    imgPath = ChatPortrait.loadImagePathForChatMessage(speaker);
     const chatPortraitCustomData = {
       customIconPortraitImage: imgPath,
       customImageReplacer: {},
@@ -449,8 +383,6 @@ export class ChatPortrait {
           imgElement.classList.add(`chat-portrait-message-portrait-${gameSystemId}`);
         }
       }
-      // const headerTextElement = <HTMLElement>document.querySelector(".message-header");
-      // headerTextElement.prepend(imgElement);
       const headerTextElement = messageHeaderBase; //<HTMLElement>html.find('.message-header')[0];
       headerTextElement.prepend(imgElement);
       if (!headerTextElement.classList.contains(`chat-portrait-message-header-${gameSystemId}`)) {
@@ -465,65 +397,6 @@ export class ChatPortrait {
       }
       const messageContent = html.querySelector(".message-content");
       messageContent?.insertBefore(headerTextElement3, messageContent.firstChild);
-      /*
-      // I need this orribile piece of code for better manage the multisystem use case
-      const headerImageElement3 = document.createElement("header");
-      // headerImageElement3.classList.add("message-header");
-      headerImageElement3.classList.add("chat-portrait-flexrow");
-      if (!headerImageElement3.classList.contains(`chat-portrait-message-content-${gameSystemId}`)) {
-        headerImageElement3.classList.add(`chat-portrait-message-content-${gameSystemId}`);
-      }
-      const messageHeaderElement3 = <HTMLElement>(
-        messageHeaderBase.parentElement?.insertBefore(
-          headerImageElement3,
-          messageHeaderBase.parentElement?.firstChild
-        )
-      );
-      const headerTextElement3 = document.createElement("h4");
-      headerTextElement3.classList.add("message-sender");
-      headerTextElement3.classList.add(`chat-portrait-text-content-name-${gameSystemId}`);
-      messageHeaderElement3.appendChild(headerTextElement3);
-
-      const headerImageElement = document.createElement("header");
-      // headerImageElement.classList.add("message-header");
-      headerImageElement.classList.add("chat-portrait-flexrow");
-      if (!headerImageElement.classList.contains(`chat-portrait-message-header-${gameSystemId}`)) {
-        headerImageElement.classList.add(`chat-portrait-message-header-${gameSystemId}`);
-      }
-      headerImageElement.appendChild(imgElement);
-
-      const messageHeader = <HTMLElement>(
-        messageHeaderBase.parentElement?.insertBefore(
-          headerImageElement,
-          messageHeaderBase.parentElement?.firstChild
-        )
-      );
-      // Text is transfer to header
-      const headerTextElement = document.createElement("h4");
-      if (messageSender.textContent) {
-        headerTextElement.innerHTML = <string>messageSender.innerHTML;
-      } else {
-        const useTokenName: boolean = ChatPortrait.settings.useTokenName;
-        const speaker = speakerInfo.message.speaker;
-        const actorName = (ChatPortrait.getActorName(speaker) || "").trim();
-        const tokenName = (ChatPortrait.getTokenName(speaker) || "").trim();
-        if (useTokenName) {
-          headerTextElement.innerHTML = tokenName;
-        } else {
-          headerTextElement.innerHTML = actorName;
-        }
-      }
-      headerTextElement.classList.add("message-sender");
-      headerTextElement.classList.add(`chat-portrait-text-header-name-${gameSystemId}`);
-      messageHeader.appendChild(headerTextElement);
-
-      const messageMetadata: HTMLElement = <HTMLElement>html.find(".message-metadata")[0];
-      messageHeader.appendChild(messageMetadata);
-      // hide old header
-      if (<HTMLElement>messageSender.parentElement) {
-        (<HTMLElement>messageSender.parentElement).style.display = "none";
-      }
-      */
       if (doOnlyPortrait) {
         return html;
       }
@@ -561,23 +434,6 @@ export class ChatPortrait {
         html.classList.add("chat-portrait-hide-system-portrait");
       }
       ChatPortrait.setImageBorder(imgElement, authorColor);
-      // Place the image to left of the header by injecting the HTML
-      // const messageHeader: HTMLElement = <HTMLElement>html.find('.message-header')[0];
-      // TODO OLD SETTING ??
-      // messageHeader.prepend(imgElement);
-      /*
-      if (ChatPortrait.settings.flavorNextToPortrait) {
-        const flavorElement: JQuery = html.find(".flavor-text");
-        if (flavorElement && flavorElement.length > 0) {
-          const copiedElement: Node = <Node>flavorElement[0]?.cloneNode(true);
-          flavorElement.remove();
-          const brElement: HTMLElement = document.createElement("br");
-
-          messageSender.appendChild(brElement);
-          messageSender.appendChild(copiedElement);
-        }
-      }
-      */
       // Default style
       if (!messageSender.classList.contains(`chat-portrait-text-size-name-${gameSystemId}`)) {
         messageSender.classList.add(`chat-portrait-text-size-name-${gameSystemId}`);
@@ -588,24 +444,12 @@ export class ChatPortrait {
         const size = ChatPortrait.settings.textSizeName;
         messageSender.style.fontSize = size + "px";
       }
-      //   if (ChatPortrait.shouldOverrideMessageUnknown(messageData)) {
-      //     messageSender.innerText = ChatPortrait.settings.displayUnknownPlaceHolderActorName; //'Unknown Actor';
-      //   }
-      // TODO can't remember why i'm doing this
-      // if (!headerTextElement.classList.contains(`chat-portrait-text-size-name-${gameSystemId}`)) {
-      // 	headerTextElement.classList.add(`chat-portrait-text-size-name-${gameSystemId}`);
-      // 	headerTextElement.style.alignSelf = "center";
-      // }
-      // Update size text name by settings
       if (ChatPortrait.settings.textSizeName > 0) {
         const size = ChatPortrait.settings.textSizeName;
         headerTextElement.style.fontSize = size + "px";
       }
-      //   if (ChatPortrait.shouldOverrideMessageUnknown(messageData)) {
-      //     headerTextElement.innerText = ChatPortrait.settings.displayUnknownPlaceHolderActorName; //'Unknown Actor';
-      //   }
       // Add click listener to image and text
-      ChatLink.prepareEventImage(chatMessage, html, speaker, gameSystemId);
+      ChatLink.prepareEventImage(html, speaker, gameSystemId);
       // Update size item image by settings
       if (
         elementItemImageList.length > 0 &&
@@ -627,33 +471,6 @@ export class ChatPortrait {
           }
         }
       }
-      // Update hide info about the weapon
-      //   if (ChatPortrait.shouldOverrideMessageUnknown(messageData)) {
-      //     for (let i = 0; i < elementItemImageList.length; i++) {
-      //       const elementItemImage = elementItemImageList[i];
-      //       if (!elementItemImage) {
-      //         continue;
-      //       }
-      //       elementItemImage.src = ChatPortrait.settings.displayUnknownPlaceHolderItemIcon; //`modules/${MODULE_ID}/assets/inv-unidentified.png`;
-      //       const size = ChatPortrait.settings.portraitSizeItem;
-      //       if (size && size > 0) {
-      //         elementItemImage.width = size;
-      //         elementItemImage.height = size;
-      //       }
-      //       if (!elementItemImage.classList.contains(`chat-portrait-message-portrait-${gameSystemId}`)) {
-      //         elementItemImage.classList.add(`chat-portrait-message-portrait-${gameSystemId}`);
-      //       }
-      //     }
-      //
-      //     for (let i = 0; i < elementItemNameList.length; i++) {
-      //       const elementItemName = elementItemNameList[i];
-      //       elementItemName.innerText = ChatPortrait.settings.displayUnknownPlaceHolderItemName; //'Unknown Weapon';
-      //     }
-      //     for (let i = 0; i < elementItemContentList.length; i++) {
-      //       const elementItemContent = elementItemContentList[i];
-      //       elementItemContent.innerText = ChatPortrait.settings.displayUnknownPlaceHolderItemName; //'Unknown Weapon';
-      //     }
-      //   }
       // Check for Ability/Skills/Tools/Saving Throw for avoid the double portrait
       if (elementItemNameList.length > 0) {
         for (let i = 0; i < elementItemNameList.length; i++) {
@@ -664,7 +481,7 @@ export class ChatPortrait {
             }
             let value = "";
             let images = { iconMainReplacer: "", iconsDamageType: [] };
-            if (ChatPortrait.useImageReplacer(html)) {
+            if (ChatPortrait.useImageReplacer()) {
               images = ChatPortrait.getImagesReplacerAsset(
                 imageReplacerToUse,
                 elementItemName.innerText,
@@ -685,12 +502,9 @@ export class ChatPortrait {
                   elementItemImage.width = size;
                   elementItemImage.height = size;
                 }
-                // Just ignore if a image is provided
-                //if(!elementItemImage.src || elementItemImage.src?.includes(CHAT_PORTRAIT_DEF_TOKEN_IMG_NAME)){
                 if (value.length > 0 && !doNotImageReplacer) {
                   elementItemImage.src = value;
                 }
-                //}
                 if (elementItemImage.classList.contains(`chat-portrait-message-portrait-${gameSystemId}`)) {
                   elementItemImage.classList.remove(`chat-portrait-message-portrait-${gameSystemId}`);
                 }
@@ -733,19 +547,16 @@ export class ChatPortrait {
                   );
                 }
               } else {
-                if (ChatPortrait.useImageReplacer(html)) {
+                if (ChatPortrait.useImageReplacer()) {
                   const elementItemImage = document.createElement("img");
                   const size = ChatPortrait.settings.portraitSizeItem;
                   if (size && size > 0) {
                     elementItemImage.width = size;
                     elementItemImage.height = size;
                   }
-                  // Just ignore if a image is provided
-                  //if(!elementItemImage.src || elementItemImage.src?.includes(CHAT_PORTRAIT_DEF_TOKEN_IMG_NAME)){
                   if (value.length > 0 && !doNotImageReplacer) {
                     elementItemImage.src = value;
                   }
-                  //}
                   if (elementItemImage.classList.contains(`chat-portrait-message-portrait-${gameSystemId}`)) {
                     elementItemImage.classList.remove(`chat-portrait-message-portrait-${gameSystemId}`);
                   }
@@ -869,7 +680,7 @@ export class ChatPortrait {
                   );
                 }
               } else {
-                if (ChatPortrait.useImageReplacer(html)) {
+                if (ChatPortrait.useImageReplacer()) {
                   const elementItemImage = document.createElement("img");
                   const size = ChatPortrait.settings.portraitSizeItem;
                   if (size && size > 0) {
@@ -960,7 +771,7 @@ export class ChatPortrait {
           }
           let value = "";
           let images = { iconMainReplacer: "", iconsDamageType: [] };
-          if (ChatPortrait.useImageReplacer(html)) {
+          if (ChatPortrait.useImageReplacer()) {
             images = ChatPortrait.getImagesReplacerAsset(
               imageReplacerToUse,
               elementItemText.innerText,
@@ -981,12 +792,9 @@ export class ChatPortrait {
                 elementItemImage.width = size;
                 elementItemImage.height = size;
               }
-              // Just ignore if a image is provided
-              //if(!elementItemImage.src || elementItemImage.src?.includes(CHAT_PORTRAIT_DEF_TOKEN_IMG_NAME)){
               if (value.length > 0 && !doNotImageReplacer) {
                 elementItemImage.src = value;
               }
-              //}
               if (elementItemImage.classList.contains(`chat-portrait-message-portrait-${gameSystemId}`)) {
                 elementItemImage.classList.remove(`chat-portrait-message-portrait-${gameSystemId}`);
               }
@@ -1026,19 +834,16 @@ export class ChatPortrait {
                 elementItemText.parentNode?.insertBefore(elementItemContainerDamageTypes, elementItemText.nextSibling);
               }
             } else {
-              if (ChatPortrait.useImageReplacer(html)) {
+              if (ChatPortrait.useImageReplacer()) {
                 const elementItemImage = document.createElement("img");
                 const size = ChatPortrait.settings.portraitSizeItem;
                 if (size && size > 0) {
                   elementItemImage.width = size;
                   elementItemImage.height = size;
                 }
-                // Just ignore if a image is provided
-                //if(!elementItemImage.src || elementItemImage.src?.includes(CHAT_PORTRAIT_DEF_TOKEN_IMG_NAME)){
                 if (value.length > 0 && !doNotImageReplacer) {
                   elementItemImage.src = value;
                 }
-                //}
                 if (elementItemImage.classList.contains(`chat-portrait-message-portrait-${gameSystemId}`)) {
                   elementItemImage.classList.remove(`chat-portrait-message-portrait-${gameSystemId}`);
                 }
@@ -1086,25 +891,20 @@ export class ChatPortrait {
             // Issue #52: without a replacer image the content images must stay where the system
             // put them, otherwise a message that draws its own cards loses its layout and size.
           }
-          //   if (ChatPortrait.shouldOverrideMessageUnknown(messageData)) {
-          //     elementItemText.innerText = ChatPortrait.settings.displayUnknownPlaceHolderItemName;
-          //   }
         }
       }
-      ChatPortrait.setCustomStylingText(html, messageData, authorColor, gameSystemId);
-      ChatPortrait.setChatMessageBackground(html, messageData, authorColor);
+      ChatPortrait.setCustomStylingText(html, gameSystemId);
+      ChatPortrait.setChatMessageBackground(html, authorColor);
       ChatPortrait.setChatMessageBorder(html, messageData, authorColor);
       // Final settings
       if (ChatPortrait.settings.displayPlayerName) {
-        ChatPortrait.appendPlayerName(headerTextElement3, messageSender, speaker.author, gameSystemId);
-        // ChatPortrait.appendPlayerName(headerTextElement, messageSender, speaker.author, gameSystemId);
+        ChatPortrait.appendPlayerName(headerTextElement3, speaker.author, gameSystemId);
       }
       if (ChatPortrait.settings.displayMessageTag) {
-        ChatPortrait.injectMessageTag(html, messageData, headerTextElement3, gameSystemId);
-        // ChatPortrait.injectMessageTag(html, messageData, headerTextElement, gameSystemId);
+        ChatPortrait.injectMessageTag(messageData, headerTextElement3, gameSystemId);
         ChatPortrait.injectWhisperParticipants(html, messageData, gameSystemId);
       }
-      ChatLink.prepareEvent(chatMessage, html, speakerInfo, gameSystemId);
+      ChatLink.prepareEvent(html, speakerInfo, gameSystemId);
       return html;
     });
   }
@@ -1184,16 +984,6 @@ export class ChatPortrait {
             const imgAvatar = ChatPortrait.getUserAvatarImageFromChatMessage(message);
             if (imgAvatar && !imgAvatar.includes(CONSTANTS.DEF_TOKEN_IMG_NAME)) {
               return imgAvatar;
-            } else {
-              // This is just a partial solution....
-              // const currentToken:Token = ChatPortrait.getFirstPlayerToken();
-              // if(currentToken){
-              //   speaker.token = currentToken;
-              //   return currentToken.document.texture.src;
-              // }else{
-              //logger.warn("No specific avatar player image found it for player '"+ChatPortrait.getUserName(message)+"'");
-              //return imgAvatar ? imgAvatar : imgFinal;
-              // }
             }
           } else {
             // Issue #48: the author avatar is the fallback of a speaker without a token or an actor.
@@ -1219,19 +1009,14 @@ export class ChatPortrait {
         const imgAvatar = ChatPortrait.getUserAvatarImageFromChatMessage(message);
         if (imgAvatar && !imgAvatar.includes(CONSTANTS.DEF_TOKEN_IMG_NAME)) {
           return imgAvatar;
-        } else {
-          //logger.warn("No specific avatar player image found it for player '"+ChatPortrait.getUserName(message)+"'");
         }
       }
-      // let tokenDocument: TokenDocument;
       let tokenDocumentData;
       if (speaker.token) {
         let tokenDocument = ChatPortrait.getTokenFromSpeaker(speaker);
-        // THIS PIECE OF CODE IS PROBABLY NOT NECESSARY ANYMORE ??
         if (!tokenDocument) {
           try {
             tokenDocument = canvas?.tokens?.getDocuments().find((token) => token.id === speaker.token);
-            //token = canvas?.tokens?.getDocuments().find(speaker.token);
           } catch {
             // Do nothing
           }
@@ -1246,59 +1031,34 @@ export class ChatPortrait {
         let imgToken = "";
         if (tokenDocumentData) {
           if (useTokenImage) {
-            //
             if (tokenDocumentData?.randomImg) {
-              //
               if (tokenDocumentData?.texture?.src) {
-                //
                 imgToken = tokenDocumentData.texture.src;
               } else {
                 // particolar case...
                 imgToken = CONSTANTS.DEF_TOKEN_IMG_PATH;
               }
             }
-            //
             if (tokenDocumentData?.texture?.src) {
-              //
               imgToken = tokenDocumentData.texture.src;
             }
-            //
             if ((!imgToken || ChatPortrait.isWildcardImage(imgToken)) && tokenDocumentData?.img) {
-              //
               imgToken = tokenDocumentData?.texture.src;
             }
           } else {
-            //
             if (tokenDocumentData?.delta?.img) {
-              //
               imgToken = tokenDocumentData.delta.img;
             }
-            if (
-              (!imgToken || ChatPortrait.isWildcardImage(imgToken)) &&
-              //
-              tokenDocumentData?.delta?.img
-            ) {
-              //
+            if ((!imgToken || ChatPortrait.isWildcardImage(imgToken)) && tokenDocumentData?.delta?.img) {
               imgToken = tokenDocumentData?.delta.img;
             }
-            //
             if (tokenDocumentData?.actor?.img) {
-              //
               imgToken = tokenDocumentData.actor.img;
             }
-            if (
-              (!imgToken || ChatPortrait.isWildcardImage(imgToken)) &&
-              //
-              tokenDocumentData?.actor?.img
-            ) {
-              //
+            if ((!imgToken || ChatPortrait.isWildcardImage(imgToken)) && tokenDocumentData?.actor?.img) {
               imgToken = tokenDocumentData?.actor.img;
             }
           }
-          // if((!imgToken || ChatPortrait.isWildcardImage(imgToken)) || imgToken.includes(CHAT_PORTRAIT_DEF_TOKEN_IMG_NAME)){
-          //return useTokenImage ? <string>actor?.token.texture.src : <string>actor?.token?.texture.src; // actor?.img; // Deprecated on 0.8.6
-          //return useTokenImage ? actor?.token?.texture.src; : actor.img; // actor?.img; // Deprecated on 0.8.6
-          //}
           if (imgToken && !ChatPortrait.isWildcardImage(imgToken) && !imgToken.includes(CONSTANTS.DEF_TOKEN_IMG_NAME)) {
             return imgToken;
           }
@@ -1314,7 +1074,6 @@ export class ChatPortrait {
           }
         }
         if ((!imgActor || imgActor.includes(CONSTANTS.DEF_TOKEN_IMG_NAME)) && useTokenImage) {
-          //
           imgActor = actor?.prototypeToken?.texture?.src;
           if (imgActor && ChatPortrait.isWildcardImage(imgActor)) {
             imgActor = "";
@@ -1328,18 +1087,11 @@ export class ChatPortrait {
         }
       }
       const imgAvatar = ChatPortrait.getUserAvatarImageFromChatMessage(message);
-      // if (isMonkTokenBarXP(html)) {
-      //   return imgAvatar;
-      // } else {
       if (imgAvatar && !imgAvatar.includes(CONSTANTS.DEF_TOKEN_IMG_NAME)) {
         return imgAvatar;
       } else {
-        //logger.warn("No specific avatar player image found it for player '"+ChatPortrait.getUserName(message)+"'");
         return imgAvatar ? imgAvatar : CONSTANTS.INV_UNIDENTIFIED_BOOK;
       }
-      // }
-      //return  useTokenImage ? <string>actor?.token.texture.src : <string>actor?.img;
-      //return useTokenImage ? actor?.token?.texture.src : actor.img;
     } else if (message && message.author) {
       // CASE 2
       const imgAvatar = ChatPortrait.getUserAvatarImageFromChatMessage(message);
@@ -1371,10 +1123,6 @@ export class ChatPortrait {
     img.src = "";
     const size = ChatPortrait.settings.portraitSize;
     // Support for video or webm file
-    //let thumb = diff.img;
-    //if (VideoHelper.hasVideoExtension(diff.img))
-    //    thumb = await foundry.helpers.media.ImageHelper.createThumbnail(diff.img, { width: 48, height: 48 });
-    //let thumb = CONSTANTS.DEF_TOKEN_IMG_PATH;
     if (imgPath.includes(".webm") || ChatPortrait.isVideo(imgPath)) {
       try {
         const video = ChatPortrait.createVideoElement(imgPath);
@@ -1439,28 +1187,22 @@ export class ChatPortrait {
     const borderColor = ChatPortrait.settings.useUserColorAsBorderColor
       ? authorColor
       : ChatPortrait.settings.borderColor;
-    switch (borderShape) {
-      case "square":
-        img.style.border = `${borderWidth}px solid ${borderColor}`;
-        break;
-      case "circle":
-        img.style.border = `${borderWidth}px solid ${borderColor}`;
-        img.style.borderRadius = "50%";
-        break;
-      case "none":
-        img.style.border = "none";
-        break;
+    if (borderShape === "square") {
+      img.style.border = `${borderWidth}px solid ${borderColor}`;
+    } else if (borderShape === "circle") {
+      img.style.border = `${borderWidth}px solid ${borderColor}`;
+      img.style.borderRadius = "50%";
+    } else if (borderShape === "none") {
+      img.style.border = "none";
     }
   }
   /**
    * Apply the configured custom CSS text and image styling to the decorated elements of a message.
    * @param {HTMLElement} html The rendered chat message element.
-   * @param {object} _messageData Unused message context, kept for signature compatibility.
-   * @param {string} _authorColor Unused author color, kept for signature compatibility.
    * @param {string} gameSystemId The active game system identifier.
    * @returns {void}
    */
-  static setCustomStylingText(html, _messageData, _authorColor, gameSystemId) {
+  static setCustomStylingText(html, gameSystemId) {
     const elementItemTextList = html.querySelectorAll(`.chat-portrait-text-size-name-${gameSystemId}`);
     for (let i = 0; i < elementItemTextList.length; i++) {
       const elementItemText = elementItemTextList[i];
@@ -1468,13 +1210,6 @@ export class ChatPortrait {
         if (ChatPortrait.settings.customStylingMessageText) {
           elementItemText.style.cssText = ChatPortrait.settings.customStylingMessageText;
         }
-        // else if (game.settings.get(CONSTANTS.MODULE_ID, 'customStylingMessageSystem')) {
-        //   if (!elementItemText.classList.contains(`chat-portrait-system-${gameSystemId}`)) {
-        //     elementItemText.classList.add(`chat-portrait-system-${gameSystemId}`);
-        //   }
-        // }
-        // You need this anyway
-        //elementItemText.style.display = 'flex';
       }
     }
     const elementItemImageList = html.querySelectorAll(`.chat-portrait-image-size-name-${gameSystemId}`);
@@ -1484,11 +1219,6 @@ export class ChatPortrait {
         if (ChatPortrait.settings.customStylingMessageImage) {
           elementItemImage.style.cssText = ChatPortrait.settings.customStylingMessageImage;
         }
-        // else if (game.settings.get(CONSTANTS.MODULE_ID, 'customStylingMessageSystem')) {
-        //   if (!elementItemImage.classList.contains(`chat-portrait-system-${gameSystemId}`)) {
-        //     elementItemImage.classList.add(`chat-portrait-system-${gameSystemId}`);
-        //   }
-        // }
       }
     }
   }
@@ -1496,20 +1226,17 @@ export class ChatPortrait {
    * Set the background color of the entire message to be the color for the author.
    * Only do so if the `useUserColorAsChatBackgroundColor` setting is enabled.
    * @param {HTMLElement} html The rendered chat message element.
-   * @param {object} _messageData Unused message context, kept for signature compatibility.
    * @param {string} authorColor The CSS color of the message author.
    * @returns {void}
    */
-  static setChatMessageBackground(html, _messageData, authorColor) {
+  static setChatMessageBackground(html, authorColor) {
     const useUserBackgroundColor = ChatPortrait.settings.useUserColorAsChatBackgroundColor;
     if (useUserBackgroundColor) {
-      //html.setAttribute('style','background-color:' + authorColor + ';background-blend-mode:screen;');
       // The parchment texture is what turns the author color into its lighter version, and a
       // relative URL in an inline style is resolved against the document URL, so it loses the
       // route prefix of the server and the image is not found (issue #54).
       html.style.background = `url(${foundry.utils.getRoute("ui/parchment.jpg")}) repeat`;
       html.style.backgroundColor = authorColor;
-      //
       html.style.backgroundBlendMode = "screen";
     }
   }
@@ -1536,10 +1263,7 @@ export class ChatPortrait {
    * @returns {object} The settings values read from the settings store.
    */
   static get settings() {
-    //return mergeObject(this.defaultSettings, <ChatPortraitSettings>game.settings.get(MODULE_ID, 'settings'));
-    //return mergeObject(this.defaultSettings,{
     return {
-      //borderShapeList: Settings.getBorderShapeList(),
       disableChatPortrait: SettingsForm.getDisableChatPortrait(),
       hideSystemPortrait: SettingsForm.getHideSystemPortrait(),
       useTokenImage: SettingsForm.getUseTokenImage(),
@@ -1553,17 +1277,11 @@ export class ChatPortrait {
       borderWidth: SettingsForm.getBorderWidth(),
       useUserColorAsChatBackgroundColor: SettingsForm.getUseUserColorAsChatBackgroundColor(),
       useUserColorAsChatBorderColor: SettingsForm.getUseUserColorAsChatBorderColor(),
-      // flavorNextToPortrait: SettingsForm.getFlavorNextToPortrait(),
       forceNameSearch: SettingsForm.getForceNameSearch(),
-      // hoverTooltip: SettingsForm.getHoverTooltip(),
       textSizeName: SettingsForm.getTextSizeName(),
       displaySetting: SettingsForm.getDisplaySetting(),
       useAvatarImage: SettingsForm.getUseAvatarImage(),
       displayPlayerName: SettingsForm.getDisplayPlayerName(),
-      // displayUnknown: SettingsForm.getDisplayUnknown(),
-      // displayUnknownPlaceHolderActorName: SettingsForm.getDisplayUnknownPlaceHolderActorName(),
-      // displayUnknownPlaceHolderItemName: SettingsForm.getDisplayUnknownPlaceHolderItemName(),
-      // displayUnknownPlaceHolderItemIcon: SettingsForm.getDisplayUnknownPlaceHolderItemIcon(),
       displaySettingOTHER: SettingsForm.getDisplaySettingOTHER(),
       displaySettingOOC: SettingsForm.getDisplaySettingOOC(),
       displaySettingIC: SettingsForm.getDisplaySettingIC(),
@@ -1571,111 +1289,16 @@ export class ChatPortrait {
       displaySettingWHISPER: SettingsForm.getDisplaySettingWHISPER(),
       displaySettingROLL: SettingsForm.getDisplaySettingROLL(),
       displaySettingWhisperToOther: SettingsForm.getDisplaySettingWhisperToOther(),
-      // customStylingMessageSystem: SettingsForm.getCustomStylingMessageSystem(),
       customStylingMessageText: SettingsForm.getCustomStylingMessageText(),
       customStylingMessageImage: SettingsForm.getCustomStylingMessageImage(),
       displayMessageTag: SettingsForm.getDisplayMessageTag(),
-      // displayMessageTagNextToName: SettingsForm.getDisplayMessageTagNextToName(),
       useImageReplacer: SettingsForm.getUseImageReplacer(),
       useImageReplacerDamageType: SettingsForm.getUseImageReplacerDamageType(),
       applyOnCombatTracker: SettingsForm.getApplyOnCombatTracker(),
-      // applyPreCreateChatMessagePatch: SettingsForm.getApplyPreCreateChatMessagePatch(),
       disablePortraitForAliasGmMessage: SettingsForm.getDisablePortraitForAliasGmMessage(),
       setUpPortraitForAliasGmMessage: SettingsForm.getSetUpPortraitForAliasGmMessage(),
     };
   }
-  /**
-   * Get default settings object.
-   * @returns {Record<string, unknown>}
-   */
-  static get defaultSettings() {
-    return {
-      useTokenImage: false,
-      doNotUseTokenImageWithSpecificType: "",
-      useTokenName: false,
-      hideSystemPortrait: true,
-      portraitSize: 36,
-      portraitSizeItem: 36,
-      borderShape: "square",
-      useUserColorAsBorderColor: true,
-      borderColor: "#000000",
-      borderWidth: 2,
-      useUserColorAsChatBackgroundColor: false,
-      useUserColorAsChatBorderColor: false,
-      // flavorNextToPortrait: false,
-      forceNameSearch: false,
-      // hoverTooltip: false,
-      textSizeName: 0,
-      displaySetting: "allCards",
-      useAvatarImage: false,
-      displayPlayerName: false,
-      //   displayUnknown: "none",
-      //   displayUnknownPlaceHolderActorName: "Unknown Actor",
-      //   displayUnknownPlaceHolderItemName: "Unknown Item",
-      //   displayUnknownPlaceHolderItemIcon: `modules/${CONSTANTS.MODULE_ID}/assets/inv-unidentified.png`,
-      displaySettingOTHER: true,
-      displaySettingOOC: true,
-      displaySettingIC: true,
-      displaySettingEMOTE: true,
-      displaySettingWHISPER: true,
-      displaySettingROLL: true,
-      displaySettingWhisperToOther: false,
-      // customStylingMessageSystem: false,
-      customStylingMessageText: "",
-      customStylingMessageImage: "",
-      displayMessageTag: false,
-      // displayMessageTagNextToName: false,
-      useImageReplacer: true,
-      useImageReplacerDamageType: true,
-      applyOnCombatTracker: false,
-      // applyPreCreateChatMessagePatch: false,
-      disablePortraitForAliasGmMessage: false,
-      setUpPortraitForAliasGmMessage: "",
-    };
-  }
-  // static getSpeakerImage = function (message, useTokenImage):string {
-  //   const speaker = message.speaker;
-  //   if (speaker) {
-  //       if (speaker.token && useTokenImage) {
-  //           const token = canvas?.tokens?.getDocuments().get(speaker.token);
-  //           if (token) {
-  //               return token.texture.src;
-  //           }
-  //       }
-  //       if (speaker.actor && !useTokenImage) {
-  //           const actor = Actors.instance.get(speaker.actor);
-  //           if (actor) {
-  //             return actor.img;
-  //           }
-  //       }
-  //   }
-  //   return "icons/svg/mystery-man.svg";
-  // }
-  // static showSpeakerImage = function (message, useTokenImage):boolean {
-  //   const speaker = message.speaker;
-  //   if (!speaker) {
-  //       return false;
-  //   } else {
-  //     let bHasImage = false;
-  //     if (speaker.token && useTokenImage) {
-  //         const token = canvas?.tokens?.getDocuments().get(speaker.token);
-  //         if (token) {
-  //             bHasImage = bHasImage || token.texture.src != null;
-  //         }
-  //     }
-  //     if (speaker.actor) {
-  //         const actor = Actors.instance.get(speaker.actor);
-  //         if (actor) {
-  //             bHasImage = bHasImage || actor.img != null;
-  //         }
-  //     }
-  //     if (!bHasImage) {
-  //         return false;
-  //     }else{
-  //       return true;
-  //     }
-  //   }
-  // }
   /**
    * Resolve the Actor referenced by a chat message speaker.
    * @param {object} speaker The speaker data of the message.
@@ -1706,10 +1329,6 @@ export class ChatPortrait {
       actor = canvas.tokens?.get(tokenID)?.actor;
     }
 
-    // const forceNameSearch = ChatPortrait.settings.forceNameSearch;
-    // if (!actor && forceNameSearch) {
-    //     actor = game.actors?.find((a: Actor) => a.token.name === speaker.alias);
-    // }
     return actor;
   }
   /**
@@ -1720,12 +1339,8 @@ export class ChatPortrait {
    * @returns {ImageReplacerData} The resolved icons.
    */
   static getImagesReplacerAsset(imageReplacer, innerText, elementItemContent) {
-    //let value:string[] = new Array();
     const value = new ImageReplacerData();
     let innerTextTmp = innerText;
-    //let betterRollLabelAttack = ($(elementItemContent).find(".br5e-roll-label")[0])?.innerText;
-    //let betterRollLabelDamage = ($(elementItemContent).find(".br5e-roll-label")[1])?.innerText;
-    // const fullTextContent = $(elementItemContent)[0]?.innerText;
     const textToCheck = elementItemContent?.innerText || "";
     const fullTextContent = textToCheck.toLowerCase().trim();
     // TODO special word for integration multisystem and help to identify the chat text
@@ -1738,7 +1353,6 @@ export class ChatPortrait {
     const innerTextDamageTmp = fullTextContent; //Damage -Slashing
     if (innerTextTmp) {
       // Clean up the string for multisystem (D&D5, PF2, ecc.)
-      //let text:string = "";
       innerTextTmp = innerTextTmp.toLowerCase().trim();
       const arr1 = innerTextTmp.split(/\r?\n/);
       for (let i = 0; i < arr1.length; i++) {
@@ -1772,9 +1386,6 @@ export class ChatPortrait {
               const key = obj.name;
               const mykeyvalue = i18n(key);
               if (mykeyvalue) {
-                //mykeyvalue = mykeyvalue.toLowerCase().trim();
-                //let arr2 = mykeyvalue.split(/\r?\n/);
-                //for (let j = 0; j < arr2.length; j++) {
                 let keyValue = mykeyvalue; //arr2[j];
                 if (keyValue) {
                   keyValue = keyValue.replace(/\W/g, " ");
@@ -1787,13 +1398,10 @@ export class ChatPortrait {
                   keyValue = keyValue.replace(/[0-9]/g, "");
                   keyValue = keyValue.toLowerCase().trim();
                   if (text.trim().indexOf(i18n(keyValue).toLowerCase()) !== -1) {
-                    // if (text.trim().indexOf(keyValue) !== -1) {
-                    //value.push(imageReplacer[key]);
                     value.iconMainReplacer = obj.icon; //imageReplacer[key];
                     break;
                   }
                 }
-                //}
               }
             }
           }
@@ -1820,9 +1428,6 @@ export class ChatPortrait {
             const keydamage = keydamageObj.name;
             const mykeydamagevalue = i18n(keydamage);
             if (mykeydamagevalue) {
-              //mykeydamagevalue = mykeydamagevalue.toLowerCase().trim();
-              //let arr3 = mykeydamagevalue.split(/\r?\n/);
-              //for (let x = 0; x < arr3.length; x++) {
               let damageValue = mykeydamagevalue; //arr3[x];
               if (damageValue) {
                 damageValue = damageValue.replace(/\W/g, " ");
@@ -1836,13 +1441,11 @@ export class ChatPortrait {
                 damageValue = damageValue.toLowerCase().trim();
                 damageValue = " " + damageValue;
                 if (textDamage.trim().indexOf(i18n(damageValue).toLowerCase()) !== -1) {
-                  // if (textDamage.toLowerCase().trim().indexOf(damageValue) !== -1) {
                   const srcdamageType = keydamageObj.icon; //imageReplacerDamageType[keydamage];
                   damageTypes.push(srcdamageType);
                   // Add all damage types
                 }
               }
-              //}
             }
           }
         }
@@ -1853,38 +1456,19 @@ export class ChatPortrait {
   }
   /**
    * Whether the image replacer feature is enabled for the current message.
-   * @param {HTMLElement} _html The rendered chat message element, currently unused.
    * @returns {boolean} True when the image replacer must be applied.
    */
-  static useImageReplacer(_html) {
-    if (ChatPortrait.settings.useImageReplacer) {
-      // if (isMonkTokenBarXP(html)) {
-      //   return false;
-      // }
-      return true;
-    }
-    return false;
+  static useImageReplacer() {
+    return !!ChatPortrait.settings.useImageReplacer;
   }
   /**
    * Inject the blind/self/private/whisper indicator tag into the message header.
-   * @param {HTMLElement} _html The rendered chat message element, currently unused.
    * @param {object} messageData Message context providing whisper, blind and roll flags.
    * @param {HTMLElement} messageElement The element receiving the indicator.
    * @param {string} gameSystemId The active game system identifier.
    * @returns {void}
    */
-  static injectMessageTag(_html, messageData, messageElement, gameSystemId) {
-    /*
-    let timestampTag = html.find(".message-timestamp");
-    if (ChatPortrait.settings.displayMessageTagNextToName) {
-      // timestampTag = html.find(`h4.chat-portrait-text-size-name-${gameSystemId}`);
-      timestampTag = html.find(`h4.chat-portrait-text-content-name-${gameSystemId}`);
-    }
-    */
-    //const timestampTag = html.find(`h4.chat-portrait-text-content-name-${gameSystemId}`);
-    // const timestampTag = $(messageElement);
-    // const indicatorElement = $("<span>");
-    // indicatorElement.addClass(`chat-portrait-indicator-${gameSystemId}`);
+  static injectMessageTag(messageData, messageElement, gameSystemId) {
     const indicatorElement = document.createElement("span");
     if (!indicatorElement.classList.contains(`chat-portrait-indicator-${gameSystemId}`)) {
       indicatorElement.classList.add(`chat-portrait-indicator-${gameSystemId}`);
@@ -1893,27 +1477,17 @@ export class ChatPortrait {
     const isBlind = messageData.blind || false;
     const isWhisper = whisperTargets?.length > 0 || false;
     const isSelf = isWhisper && whisperTargets.length === 1 && whisperTargets[0] === messageData.user;
-    //
     const isRoll = messageData.rolls !== undefined;
-    // Inject tag to the left of the timestamp
     if (isBlind) {
-      // indicatorElement.text(i18n("CHAT.RollBlind"));
-      // timestampTag.before(indicatorElement);
       indicatorElement.innerText = i18n("CHAT.RollBlind");
       messageElement.appendChild(indicatorElement);
     } else if (isSelf && whisperTargets[0]) {
-      // indicatorElement.text(i18n("CHAT.RollSelf"));
-      // timestampTag.before(indicatorElement);
       indicatorElement.innerText = i18n("CHAT.RollSelf");
       messageElement.appendChild(indicatorElement);
     } else if (isRoll && isWhisper) {
-      // indicatorElement.text(i18n("CHAT.RollPrivate"));
-      // timestampTag.before(indicatorElement);
       indicatorElement.innerText = i18n("CHAT.RollPrivate");
       messageElement.appendChild(indicatorElement);
     } else if (isWhisper) {
-      // indicatorElement.text(i18n(`${CONSTANTS.MODULE_ID}.whisper`));
-      // timestampTag.before(indicatorElement);
       indicatorElement.innerText = i18n(`${CONSTANTS.MODULE_ID}.whisper`);
       messageElement.appendChild(indicatorElement);
     }
@@ -1930,7 +1504,6 @@ export class ChatPortrait {
     const whisperTargetString = messageData.whisperTo;
     const whisperTargetIds = messageData.whisper;
     const isWhisper = whisperTargetIds?.length > 0 || false;
-    //
     const isRoll = messageData.rolls !== undefined;
     const authorId = messageData.user;
     const userId = game.user?.id;
@@ -2001,7 +1574,6 @@ export class ChatPortrait {
    */
   static loadImagePathForCombatTracker(tokenID, actorID, userID, sceneID, isOwnedFromPLayer) {
     const imgFinal = CONSTANTS.DEF_TOKEN_IMG_PATH;
-    //
     // CASE 1
     if ((!tokenID && !actorID) || ChatPortrait.settings.useAvatarImage) {
       if (userID && ChatPortrait.settings.useAvatarImage && !ChatPortrait.isGMFromUserID(userID)) {
@@ -2019,19 +1591,8 @@ export class ChatPortrait {
           const imgAvatar = ChatPortrait.getUserAvatarImageFromUserID(userID);
           if (imgAvatar && !imgAvatar.includes(CONSTANTS.DEF_TOKEN_IMG_NAME)) {
             return imgAvatar;
-          } else {
-            // This is just a partial solution....
-            // const currentToken:Token = ChatPortrait.getFirstPlayerToken();
-            // if(currentToken){
-            //   speaker.token = currentToken;
-            //   return currentToken.texture.src;
-            // }else{
-            //logger.warn("No specific avatar player image found it for player '"+ChatPortrait.getUserName(message)+"'");
-            //return imgAvatar ? imgAvatar : imgFinal;
-            // }
           }
         } else {
-          //logger.warn("No message user is found");
           return imgFinal;
         }
       }
@@ -2050,20 +1611,15 @@ export class ChatPortrait {
       const imgAvatar = ChatPortrait.getUserAvatarImageFromUserID(userID);
       if (imgAvatar && !imgAvatar.includes(CONSTANTS.DEF_TOKEN_IMG_NAME)) {
         return imgAvatar;
-      } else {
-        //logger.warn("No specific avatar player image found it for player '"+ChatPortrait.getUserName(message)+"'");
       }
     }
     let tokenDocument;
-    //
     let tokenDocumentData;
     if (tokenID) {
       tokenDocument = ChatPortrait.getTokenFromIds(sceneID, tokenID, actorID);
-      // THIS PIECE OF CODE IS PROBABLY NOT NECESSARY ANYMORE ??
       if (!tokenDocument) {
         try {
           tokenDocument = canvas?.tokens?.getDocuments().find((token) => token.id === tokenID);
-          //token = canvas?.tokens?.getDocuments().find(speaker.token);
         } catch {
           // Do nothing
         }
@@ -2092,10 +1648,6 @@ export class ChatPortrait {
             imgToken = tokenDocumentData.delta.img;
           }
         }
-        // if((!imgToken || ChatPortrait.isWildcardImage(imgToken)) || imgToken.includes(CONSTANTS.DEF_TOKEN_IMG_NAME)){
-        //return useTokenImage ? <string>actor?.token.texture.src  : <string>actor?.token.texture.src ; // actor?.img; // Deprecated on 0.8.6
-        //return useTokenImage ? actor?.token.texture.src : actor.img; // actor?.img; // Deprecated on 0.8.6
-        //}
         if (imgToken && !ChatPortrait.isWildcardImage(imgToken) && !imgToken.includes(CONSTANTS.DEF_TOKEN_IMG_NAME)) {
           return imgToken;
         }
@@ -2125,7 +1677,6 @@ export class ChatPortrait {
         }
       }
       if ((!imgActor || imgActor.includes(CONSTANTS.DEF_TOKEN_IMG_NAME)) && useTokenImage) {
-        //
         imgActor = actor?.prototypeToken?.texture?.src;
         if (imgActor && ChatPortrait.isWildcardImage(imgActor)) {
           imgActor = "";
@@ -2139,18 +1690,11 @@ export class ChatPortrait {
       }
     }
     const imgAvatar = ChatPortrait.getUserAvatarImageFromUserID(userID);
-    // if (isMonkTokenBarXP(html)) {
-    //   return imgAvatar;
-    // }else {
     if (imgAvatar && !imgAvatar.includes(CONSTANTS.DEF_TOKEN_IMG_NAME)) {
       return imgAvatar;
     } else {
-      //logger.warn("No specific avatar player image found it for player '"+ChatPortrait.getUserName(message)+"'");
       return imgAvatar ? imgAvatar : CONSTANTS.INV_UNIDENTIFIED_BOOK;
     }
-    // }
-    //return  useTokenImage ? <string>actor?.token.texture.src : <string>actor?.img;
-    //return useTokenImage ? actor?.token.texture.src : actor.img;
   }
 }
 /**
@@ -2173,9 +1717,7 @@ ChatPortrait.getActorNameFromSpeaker = function (speaker) {
 ChatPortrait.getPrototypeTokenNameFromSpeaker = function (speaker) {
   const actor = ChatPortrait.getActorFromSpeaker(speaker); //game.actors.get(speaker.actor);
   if (actor) {
-    //
     if (actor?.prototypeToken) {
-      //
       return actor?.prototypeToken.name;
     } else if (actor.token) {
       return actor.token.name;
@@ -2199,12 +1741,7 @@ ChatPortrait.getTokenNameFromSpeaker = function (speaker) {
   if (speaker.actor) {
     const actor = game.actors?.get(speaker.actor);
     if (actor) {
-      // if(game.modules.get('anonymous')?.active && actor) {
-      //     return game.modules.get('anonymous').api.getName(actor);
-      // }
-      //
       if (actor?.prototypeToken) {
-        //
         return actor?.prototypeToken.name;
       } else if (actor.token) {
         return actor.token.name;
@@ -2217,7 +1754,6 @@ ChatPortrait.getTokenNameFromSpeaker = function (speaker) {
   if (game.user?.isGM) {
     return speaker.alias;
   }
-  // return ChatPortrait.settings.displayUnknownPlaceHolderActorName; //'???';
   return "";
 };
 /**
@@ -2242,9 +1778,7 @@ ChatPortrait.getTokenFromSpeaker = function (speaker) {
   if (!token) {
     const actor = game.actors?.get(speaker.actor);
     if (actor) {
-      //
       if (actor?.prototypeToken) {
-        //
         token = actor?.prototypeToken;
       } else if (actor.token) {
         token = actor.token;
@@ -2309,10 +1843,6 @@ ChatPortrait._getTokenFromId = function (tokenId) {
 ChatPortrait._getTokenFromScene = function (sceneID, tokenID) {
   const specifiedScene = game.scenes?.get(sceneID);
   if (specifiedScene) {
-    //return ChatPortrait.getTokenForScene(specifiedScene, tokenID);
-    if (!specifiedScene) {
-      return null;
-    }
     const tokenDoc = specifiedScene.tokens.find((tokenTmp) => {
       return tokenTmp.id === tokenID;
     });
@@ -2320,7 +1850,6 @@ ChatPortrait._getTokenFromScene = function (sceneID, tokenID) {
   }
   let foundToken = null;
   game.scenes?.find((sceneTmp) => {
-    //foundToken = ChatPortrait.getTokenForScene(scene, tokenID);
     if (!sceneTmp) {
       foundToken = null;
     }
@@ -2330,61 +1859,6 @@ ChatPortrait._getTokenFromScene = function (sceneID, tokenID) {
     return !!foundToken;
   });
   return foundToken;
-};
-// static getTokenForScene = function(scene, tokenID) {
-//   if (!scene) {
-//     return null;
-//   }
-//   return scene.tokens.find((token) => {
-//     return token.id === tokenID;
-//   });
-// }
-/**
- * Returns a list of selected (or owned, if no token is selected)
- * note: ex getSelectedOrOwnedToken
- */
-ChatPortrait.getFirstSelectedToken = function () {
-  try {
-    canvas;
-  } catch {
-    // Canvas not ready
-    return null;
-  }
-  // Get controlled token
-  let token = null;
-  const controlled = canvas.tokens?.controlled;
-  // Do nothing if multiple tokens are selected
-  if (controlled.length && controlled.length > 1) {
-    token = controlled[0];
-  }
-  // If exactly one token is selected, take that
-  return token;
-};
-/**
- * Returns a list of selected (or owned, if no token is selected)
- * note: ex getSelectedOrOwnedToken
- */
-ChatPortrait.getFirstPlayerToken = function () {
-  try {
-    canvas;
-  } catch {
-    // Canvas not ready
-    return null;
-  }
-  // Get controlled token
-  let token = ChatPortrait.getFirstSelectedToken();
-  if (!token) {
-    //if(!controlled.length || controlled.length == 0 ){
-    // If no token is selected use the token of the users character
-    //
-    token = canvas.tokens.placeables.find((token) => token.id === game.user?.character.id);
-    //}
-    // If no token is selected use the first owned token of the users character you found and is not GM
-    if (!token && !game.user?.isGM) {
-      token = canvas.tokens?.ownedTokens[0];
-    }
-  }
-  return token;
 };
 /**
  * Whether the author of a message is a GM.
@@ -2421,12 +1895,6 @@ ChatPortrait.isGMFromUserID = function (userID) {
   }
   return false;
 };
-// The anonymous module handles unidentified speakers.
-/**
- * Whether unknown speakers must be replaced by the placeholder portrait.
- * @returns {boolean} Always false: unidentified speakers are handled elsewhere.
- */
-ChatPortrait.shouldOverrideMessageUnknown = () => false;
 /**
  * Whether the missing-author warning was already reported.
  * @type {boolean}
@@ -2440,7 +1908,6 @@ ChatPortrait.warnedMissingAuthor = false;
 ChatPortrait.shouldOverrideMessageStyling = function (message) {
   const setting = game.settings.get(CONSTANTS.MODULE_ID, "displaySetting");
   if (setting !== "none") {
-    //const user = game.users.get(message.author);
     let user = game.users?.get(message.author);
     if (!user) {
       user = game.users?.get(message.author?.id);
@@ -2494,7 +1961,6 @@ ChatPortrait.getUserColor = function (message) {
  */
 ChatPortrait.getUserAvatarImageFromChatMessage = function (message) {
   let userId = "";
-  // TODO CHECK THESE FOR FVTT10
   if (message.document?.user?.id) {
     userId = message.document.user.id;
   }
@@ -2508,7 +1974,6 @@ ChatPortrait.getUserAvatarImageFromChatMessage = function (message) {
     const user = game.users?.get(userId);
     if (user) {
       if (user && user.avatar) {
-        // image path
         return user.avatar;
       }
     }
@@ -2524,7 +1989,6 @@ ChatPortrait.getUserAvatarImageFromUserID = function (userId) {
   const user = game.users?.get(userId);
   if (user) {
     if (user && user.avatar) {
-      // image path
       return user.avatar;
     }
   }
@@ -2542,7 +2006,6 @@ ChatPortrait.getUserNameFromChatMessage = function (message) {
   }
   if (user) {
     if (user && user.avatar) {
-      // image path
       return user.name;
     }
   }
@@ -2557,7 +2020,6 @@ ChatPortrait.getUserNameFromUserID = function (userID) {
   const user = game.users?.get(userID);
   if (user) {
     if (user && user.avatar) {
-      // image path
       return user.name;
     }
   }
@@ -2675,19 +2137,17 @@ ChatPortrait.replaceMatchingTextNodes = function (parent, match, replacement) {
 /**
  * Append the player name badge to the message header.
  * @param {HTMLElement} headerTextElement The header element receiving the badge.
- * @param {HTMLElement} _messageSenderElem The sender element, currently unused.
  * @param {object} author The User who authored the message.
  * @param {string} gameSystemId The active game system identifier.
  * @returns {void}
  */
-ChatPortrait.appendPlayerName = function (headerTextElement, _messageSenderElem, author, gameSystemId) {
+ChatPortrait.appendPlayerName = function (headerTextElement, author, gameSystemId) {
   const playerName = author.name;
   const playerNameElem = document.createElement("span");
   playerNameElem.appendChild(document.createTextNode(playerName));
   if (!playerNameElem.classList.contains(`chat-portrait-playerName-${gameSystemId}`)) {
     playerNameElem.classList.add(`chat-portrait-playerName-${gameSystemId}`);
   }
-  // messageSenderElem.append(playerNameElem);
   headerTextElement.appendChild(playerNameElem);
 };
 /**
@@ -2696,21 +2156,18 @@ ChatPortrait.appendPlayerName = function (headerTextElement, _messageSenderElem,
  * @returns {number|undefined} The chat message style constant, or undefined when unknown.
  */
 ChatPortrait.getMessageTypeVisible = function (speakerInfo) {
-  let messageType = speakerInfo.message?.style;
-  switch (messageType) {
-    case CONST.CHAT_MESSAGE_STYLES.OTHER:
-      return CONST.CHAT_MESSAGE_STYLES.OTHER;
-    case CONST.CHAT_MESSAGE_STYLES.OOC:
-      return CONST.CHAT_MESSAGE_STYLES.OOC;
-    case CONST.CHAT_MESSAGE_STYLES.IC:
-      return CONST.CHAT_MESSAGE_STYLES.IC;
-    case CONST.CHAT_MESSAGE_STYLES.EMOTE:
-      return CONST.CHAT_MESSAGE_STYLES.EMOTE;
-    default:
-      // "Unknown tab
-      return;
+  const messageType = speakerInfo.message?.style;
+  const visibleStyles = [
+    CONST.CHAT_MESSAGE_STYLES.OTHER,
+    CONST.CHAT_MESSAGE_STYLES.OOC,
+    CONST.CHAT_MESSAGE_STYLES.IC,
+    CONST.CHAT_MESSAGE_STYLES.EMOTE,
+  ];
+  // A future message style stays visible rather than being hidden by default.
+  if (!visibleStyles.includes(messageType)) {
+    return;
   }
-  //return; // if there is some future new message type, its probably better to default to be visible than to hide it.
+  return messageType;
 };
 /**
  * Read the chat log element from the chat log application.

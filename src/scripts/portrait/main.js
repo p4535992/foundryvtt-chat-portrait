@@ -48,9 +48,6 @@ export async function readyHooks() {
       renderSidebarTabSpeakAs();
     }
   });
-  // debug("Ready Hooks processing");
-  // When the combat tracker is rendered, we need to completely replace
-  // its HTML with a custom version.
   Hooks.on("renderCombatTracker", async (_app, html) => {
     if (game.settings.get(CONSTANTS.MODULE_ID, "applyOnCombatTracker")) {
       // If there's as combat, we can proceed.
@@ -58,10 +55,7 @@ export async function readyHooks() {
         // Retrieve a list of the combatants
         const combatants = game.combat?.combatants;
         combatants.forEach(async (c) => {
-          // Add class to trigger drag events.
           const $combatant = $(html).find(`.combatant[data-combatant-id="${c.id}"]`);
-          //$combatant.addClass('actor-elem');
-          //
           const img = $combatant.find(".token-image")[0];
           if (!img) return;
           const tokenID = c.token?.id;
@@ -85,8 +79,6 @@ export async function readyHooks() {
             }
             if (ChatPortrait.settings.useAvatarImage && !useTokenImage) {
               // if user not admin is owner of the token
-              //userID = (!game.user?.isGM && token.actor?.hasPerm(<User>game.user, "OWNER")) ? <string>game.user?.id : "";
-              //userID = (!game.user?.isGM && (token.document.permission === CONST.DOCUMENT_OWNERSHIP_LEVELS.OWNER)) ? <string>game.user?.id : "";
               const permissions = token.actor?.ownership;
               for (const keyPermission in permissions) {
                 const valuePermission = permissions[keyPermission];
@@ -115,7 +107,7 @@ export async function readyHooks() {
                   imgPath = imgThumb.src;
                 }
               } catch {
-                //img.src = imgPath;
+                // A thumbnail is optional: the original video path stays in place.
               }
             }
             mapCombatTrackerPortrait.set(tokenID, imgPath);
@@ -142,7 +134,7 @@ export async function readyHooks() {
       .val(colourBorderColor)
       .insertAfter($(`input[name="${nameBorderColor}"]`, html).addClass("color"));
     const nameCustomStylingMessageText = `${CONSTANTS.MODULE_ID}.customStylingMessageText`;
-    $(`input[name="${nameCustomStylingMessageText}"]`)
+    $(`input[name="${nameCustomStylingMessageText}"]`, html)
       .attr(
         "placeholder",
         `.chat-portrait-text-size-name-dnd5e .chat-portrait-system-dnd5e {
@@ -170,7 +162,7 @@ export async function readyHooks() {
         $(this).replaceWith(textbox);
       });
     const nameCustomStylingMessageImage = `${CONSTANTS.MODULE_ID}.customStylingMessageImage`;
-    $(`input[name="${nameCustomStylingMessageImage}"]`)
+    $(`input[name="${nameCustomStylingMessageImage}"]`, html)
       .attr(
         "placeholder",
         `.chat-portrait-image-size-name-dnd5e .chat-portrait-system-dnd5e {

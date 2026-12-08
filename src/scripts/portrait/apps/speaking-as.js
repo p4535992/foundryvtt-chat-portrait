@@ -87,16 +87,13 @@ const hoverIn = (event, speaker) => {
   let token = getThisSceneTokenObj(speaker);
   if (token && token.isVisible) {
     event.fromChat = true;
-    //
     token._onHoverIn(event);
-    //
     lastHoveredToken = token;
   }
 };
 const hoverOut = (event) => {
   if (lastHoveredToken) {
     event.fromChat = true;
-    //
     lastHoveredToken._onHoverOut(event);
     lastHoveredToken = null;
   }
@@ -106,7 +103,6 @@ const panToSpeaker = (speaker) => {
 };
 const panToToken = (token) => {
   if (token && token.isVisible) {
-    //
     const scale = Math.max(1, canvas.stage?.scale.x);
     canvas.animatePan({ ...token.center, scale, duration: 1000 });
   }
@@ -149,16 +145,10 @@ function convertToOoc(messageData) {
  */
 export function overrideMessage(messageData) {
   if (mode() === 0) return;
-  switch (messageData?.flags?.cgmp?.subType) {
-    case CHAT_MESSAGE_SUB_TYPES.AS:
-    case CHAT_MESSAGE_SUB_TYPES.DESC: {
-      break;
-    }
-    default: {
-      //
-      convertToOoc(messageData, true);
-      break;
-    }
+  const subType = messageData?.flags?.cgmp?.subType;
+  // A description or an explicit "speak as" message keeps the speaker chosen by the user.
+  if (subType !== CHAT_MESSAGE_SUB_TYPES.AS && subType !== CHAT_MESSAGE_SUB_TYPES.DESC) {
+    convertToOoc(messageData);
   }
   if (mode() === 1) {
     $(`.${CSS_CURRENT_SPEAKER}--buttonInset`).attr("mode", 0);
@@ -227,7 +217,6 @@ export function updateSpeaker() {
       (game.user?.isGM && game.settings.get("CautiousGamemastersPack", "gmSpeakerMode") === 2) ||
       (!game.user?.isGM && game.settings.get("CautiousGamemastersPack", "playerSpeakerMode") === 2)
     ) {
-      //
       tokenDocument = game.user?.character?.prototypeToken;
       name = game.user?.character?.name;
       lockReason = `${game.i18n.format(`${CONSTANTS.MODULE_ID}.locked`, { module: "Cautious Gamemaster's Pack" })}`;
@@ -235,7 +224,6 @@ export function updateSpeaker() {
   }
   // If a token is available and the user can speak as the character.
   if (tokenDocument && name !== game.user?.name) {
-    //
     image = `<img src="${tokenDocument.texture?.src}" class="${CSS_CURRENT_SPEAKER}--icon" style="transform: scale(${tokenDocument.texture.scaleX})">`;
   } else {
     image = `<img src="${game.user?.avatar}" class="${CSS_CURRENT_SPEAKER}--icon">`;
@@ -263,7 +251,6 @@ export function updateSpeaker() {
         hoverIn(event, speakerObject);
       },
       (event) => {
-        //
         hoverOut(event, speakerObject);
       },
     )
@@ -423,5 +410,3 @@ function checkWarn() {
     direction: "LEFT",
   });
 }
-// Hooks.on("controlToken", updateSpeaker);
-// Hooks.on('preCreateChatMessage', overrideMessage);

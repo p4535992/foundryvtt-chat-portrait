@@ -49,7 +49,7 @@ All information about the API can be found here: [API](https://github.com/p45359
 
 ## Issues
 
-Report bugs and feature requests in the [Chat Portrait issue tracker](https://github.com/p4535992/foundryvtt-chat-portrait/issues). You can also use the [Bug Reporter Module](https://foundryvtt.com/packages/bug-reporter/).
+Report bugs and feature requests in the [Chat Portrait issue tracker](https://github.com/p4535992/foundryvtt-chat-portrait/issues). You can also use the [Bug Reporter Module](https://foundryvtt.com/packages/bug-reporter/). The module settings page has a **Report an issue** entry that opens the same tracker.
 
 ![Settings](https://github.com/p4535992/foundryvtt-chat-portrait/raw/bb6a2131b180435ebd4a422261113e5664090936/wiki/images/image01.png)
 
@@ -249,8 +249,6 @@ any other system need some fed back from the community
 
 ![background](https://github.com/p4535992/foundryvtt-chat-portrait/raw/bb6a2131b180435ebd4a422261113e5664090936/wiki/images/background_color_feature.png)
 
-- **Display Chat Flavor Text next to Portrait**
-
 - **Force Name Search**: If there is no Actor matching with chat message data, search for an actor of which name corresponds to the message speaker's alias. This option is needed for the compatibility with Theatre Insert module. This not work on the 'Combat Tracker feature'
 
 - **Portrait Size for other images (px)**: Configure portrait image size for any other image on the chat message (other than the portrait one). Default is 36 px
@@ -346,7 +344,7 @@ Chat Portrait targets Foundry VTT 14. The source version is 14.0.0. This migrati
 
 Use Node 24 (see `.nvmrc`) and run `npm ci`. Run `npm run check` for lint, formatting, generated declarations, documentation, tests, production build and distribution verification. The installable output is `dist/chat-portrait/`. For a local world, copy `foundryconfig.example.json` to `foundryconfig.json`, configure your Foundry Data path, run `npm run dev`, then `npm run link`. Use `npm run watch` while editing.
 
-Chat Portrait's settings and image-replacer methods retain their original names. The template's client diagnostic setting uses the separate key `clientDebug`. Macros can access the module through `game.modules.get("chat-portrait").api`, await `api.whenReady` and use the native query service through `api.socket`.
+Chat Portrait's settings and image-replacer methods retain their original names. The client diagnostic setting uses the key `clientDebug`, and the module settings page offers a **Report an issue** entry that opens the issue tracker declared by `module.json`. Macros can access the module through `game.modules.get("chat-portrait").api`, await `api.whenReady` and use the native query service through `api.socket`.
 
 The Check workflow runs on a branch push or manual dispatch. The release workflow validates and packages a numeric version tag as a draft. Manual dispatch selects a version and a stable or prerelease channel. Add a dated section for that version to [CHANGELOG.md](CHANGELOG.md) before preparing a release. The published assets are `module.json` and `module.zip`.
 

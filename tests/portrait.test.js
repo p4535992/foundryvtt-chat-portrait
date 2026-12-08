@@ -271,22 +271,22 @@ test("controlling a speaker token uses the v14 controlled accessor and control o
     release: () => calls.push(["release"]),
   };
 
-  ChatLink.controlToken({}, {}, token, false);
+  ChatLink.controlToken(token, false);
   assert.deepEqual(calls, [["control", { releaseOthers: true }]]);
 
   calls.length = 0;
-  ChatLink.controlToken({}, {}, token, true);
+  ChatLink.controlToken(token, true);
   assert.deepEqual(calls, [["control", { releaseOthers: false }]]);
 
   // A control-click on an already controlled token releases it.
   calls.length = 0;
   token.controlled = true;
-  ChatLink.controlToken({}, {}, token, true);
+  ChatLink.controlToken(token, true);
   assert.deepEqual(calls, [["release"]]);
 
   // A plain click always controls the token and releases the others.
   calls.length = 0;
-  ChatLink.controlToken({}, {}, token, false);
+  ChatLink.controlToken(token, false);
   assert.deepEqual(calls, [["control", { releaseOthers: true }]]);
 });
 

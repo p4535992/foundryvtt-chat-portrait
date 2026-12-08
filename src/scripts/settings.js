@@ -4,11 +4,12 @@
  */
 
 import { MODULE_ID, translationKey } from "./constants.js";
-import { configureLogging } from "./logger.js";
+import { configureLogging, logger } from "./logger.js";
 
 /** Module-scoped settings keys for diagnostics. */
 export const SETTING_KEYS = Object.freeze({
   debug: "clientDebug",
+  reportIssue: "reportIssue",
 });
 
 /**
@@ -21,16 +22,33 @@ export function getIssueTrackerUrl() {
 }
 
 /**
+ * Open the issue tracker declared by the module manifest in a new browser tab.
+ * @returns {boolean} True when a tab was opened.
+ */
+export function openIssueTracker() {
+  const href = getIssueTrackerUrl();
+  if (!href) {
+    logger.warn("The module manifest does not declare an issue tracker URL.");
+    return false;
+  }
+  globalThis.open?.(href, "_blank", "noopener,noreferrer");
+  return true;
+}
+
+/**
  * Add a read-only link beside this module's registered settings.
  * @param {unknown} _app
  * @param {HTMLElement} element
  * @returns {void}
  */
 function addIssueTrackerLink(_app, element) {
+  // Foundry 14 renders one settings section per package, and the report menu is already a row of it.
   const settings =
+    element.querySelector(`section[data-category="${MODULE_ID}"]`) ??
     element.querySelector(`[name="${MODULE_ID}.${SETTING_KEYS.debug}"]`)?.closest(".form-group")?.parentElement ??
     element.querySelector(`.tab[data-tab="${MODULE_ID}"]`);
   if (!settings || settings.querySelector(`[id="${MODULE_ID}-issue-tracker"]`)) return;
+  if (settings.querySelector(`[data-key="${MODULE_ID}.${SETTING_KEYS.reportIssue}"]`)) return;
 
   const href = getIssueTrackerUrl();
   if (!href) return;
@@ -49,7 +67,7 @@ function addIssueTrackerLink(_app, element) {
 }
 
 /**
- * Register the client debug setting and the issue tracker link.
+ * Register the client debug setting, the issue tracker menu and the issue tracker link.
  * @returns {void}
  */
 export function registerSettings() {
@@ -66,6 +84,24 @@ export function registerSettings() {
      * @returns {void}
      */
     onChange: (debug) => configureLogging({ debug }),
+  });
+  game.settings.registerMenu(MODULE_ID, SETTING_KEYS.reportIssue, {
+    name: translationKey("Settings.ReportIssue"),
+    label: translationKey("Settings.ReportIssue"),
+    hint: translationKey("Settings.ReportIssueHint"),
+    icon: "fa-brands fa-github",
+    // The menu only opens the issue tracker, so no window is ever rendered.
+    type: class extends foundry.applications.api.ApplicationV2 {
+      /**
+       * Open the issue tracker instead of rendering a window.
+       * @returns {this} This application.
+       */
+      render() {
+        openIssueTracker();
+        return this;
+      }
+    },
+    restricted: false,
   });
   Hooks.on("renderSettingsConfig", addIssueTrackerLink);
 }

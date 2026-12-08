@@ -31,6 +31,7 @@ test("lifecycle exposes the public API and active socket after services are read
   const previousHooks = globalThis.Hooks;
   let phase = "init";
   const registered = [];
+  const menus = [];
   const reads = [];
   const loadedTemplates = [];
   const emitted = [];
@@ -44,7 +45,9 @@ test("lifecycle exposes the public API and active socket after services are read
     i18n: { localize: (key) => key },
     users: new Map([[user.id, user]]),
     settings: {
-      registerMenu() {},
+      registerMenu(namespace, key, configuration) {
+        menus.push({ namespace, key, configuration });
+      },
       register(namespace, key, configuration) {
         assert.equal(phase, "init");
         registered.push({ namespace, key, scope: configuration.scope });
@@ -87,8 +90,16 @@ test("lifecycle exposes the public API and active socket after services are read
   const scopes = new Map(registered.map(({ key, scope }) => [key, scope]));
   assert.equal(scopes.size, registered.length);
   assert.equal(scopes.get("portraitSize"), "client");
-  assert.equal(scopes.get("debug"), "world");
+  // The unused world-scope diagnostics are gone: only the client debug setting remains.
+  assert.equal(scopes.has("debug"), false);
+  assert.equal(scopes.has("systemFound"), false);
+  assert.equal(scopes.has("systemNotFoundWarningShown"), false);
   assert.equal(scopes.get("clientDebug"), "client");
+  // The settings page offers a menu entry that opens the issue tracker declared by the manifest.
+  const reportIssueMenu = menus.find(({ key }) => key === "reportIssue");
+  assert.equal(reportIssueMenu.namespace, MODULE_ID);
+  assert.equal(reportIssueMenu.configuration.label, translationKey("Settings.ReportIssue"));
+  assert.equal(reportIssueMenu.configuration.restricted, false);
   assert.equal(installedModule.api.retrieveSystemId(), "dnd5e");
   assert.equal(typeof renderHooks.get("renderSettingsConfig"), "function");
   assert.deepEqual(reads, []);
@@ -99,7 +110,10 @@ test("lifecycle exposes the public API and active socket after services are read
 
   phase = "setup";
   onSetup();
-  assert.deepEqual(reads.map(({ key }) => key), ["clientDebug", "enableSpeakingAs"]);
+  assert.deepEqual(
+    reads.map(({ key }) => key),
+    ["clientDebug", "enableSpeakingAs"],
+  );
   assert.equal(typeof renderHooks.get("renderChatMessageHTML"), "function");
   assert.equal(typeof renderHooks.get("preCreateChatMessage"), "function");
 
@@ -111,7 +125,7 @@ test("lifecycle exposes the public API and active socket after services are read
   assert.equal(installedModule.socket.compat, moduleApi.socket.compat);
   assert.equal(installedModule.socket.compat.active, true);
   assert.equal(installedModule.toObject(true).socket, true);
-  assert.deepEqual(loadedTemplates, [`${MODULE_PATH}/templates/module-settings.hbs`, `${MODULE_PATH}/templates/chat-portrait-form.html`]);
+  assert.deepEqual(loadedTemplates, [`${MODULE_PATH}/templates/module-settings.hbs`]);
   assert.deepEqual(emitted, [[`${MODULE_ID}.ready`, moduleApi]]);
   const status = await globalThis.CONFIG.queries[`${MODULE_ID}.getStatus`]({}, { user });
   assert.deepEqual(status, {

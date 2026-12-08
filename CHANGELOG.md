@@ -4,6 +4,7 @@
 
 ### Added
 
+- Settings: add a **Report an issue** entry to the module settings page, which opens the issue tracker declared by `module.json` in a new browser tab.
 - Settings: add **Hide the portrait drawn by the game system** (`hideSystemPortrait`, enabled by default), so the module portrait stays the only image next to the sender name on systems that draw their own avatar.
 - Systems: add the **Delta Green** (`deltagreen`), **Fallout** (`fallout`) and **Cyberpunk RED** (`cyberpunk-red-core`) stylesheets, copied from the generic one for now, so each system has its own file to customise.
 
@@ -13,6 +14,10 @@
 - Preserve the module ID, portrait settings, image-replacer API, eight languages and system-specific styles.
 - Remove the unused chat-card renderer that still targeted the v13 chat log.
 - Remove the unused helper library left over from the socketlib integration.
+- Remove the commented-out code left in the portrait, chat-link, settings and system files, and replace the four `switch` statements with `if`/`else if`/`else` chains.
+- Remove the unused parameters of the portrait, chat-link and speaking-as helpers, together with the unused `ChatPortrait` statics (`defaultSettings`, `shouldOverrideMessageUnknown`, `getFirstSelectedToken`, `getFirstPlayerToken`) and the unused chat-link tooltip and click counters.
+- Remove the unused world settings `debug`, `systemFound` and `systemNotFoundWarningShown`: the client diagnostic setting `clientDebug` is the only debug switch.
+- Remove the unused `chat-portrait-form.html` template and the two empty `MessageRenderData.js` and `ChatPortraitSettings.js` stubs.
 
 ### Fixed
 
@@ -28,6 +33,7 @@
 - Chat portrait: read the prototype token art for **Use Token Image**, because Foundry 14 removed the deprecated `actor.token` accessor and the portrait fell back to the actor image (issue #60).
 - Chat portrait: decorate the dnd5e 6.x attack, spell and feature cards, which are filled after the render hook, so the portrait and the colours were missing (issue #64).
 - Settings: tolerate the optional `hoverTooltip` and `doNotUseSocketLibFeature` reads when those settings are not registered.
+- Settings: give the **Reset all settings** menu its button label, which Foundry 14 no longer takes from the menu name.
 - Chat link: control a speaker token through the v14 `controlled` accessor and control options.
 - Speak As: copy the selector typography from the v14 `#message-modes` buttons when the roll-type select is gone.
 - Speaking As: report an invalid warning pattern once instead of on every keystroke.

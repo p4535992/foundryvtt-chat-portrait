@@ -2,6 +2,7 @@
   "__MODULE_ID__": {
     "Settings": {
       "ReportIssue": "Report an issue",
+      "ReportIssueHint": "Open the GitHub issue tracker of this module in a new browser tab.",
       "Debug": {
         "Name": "Enable debug logging",
         "Hint": "Write additional module messages to this browser's console. Foundry's global hook debugging is unchanged."

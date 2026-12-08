@@ -7,36 +7,13 @@ import { logger } from "../logger.js";
  */
 export class ChatLink {
   /**
-   * Initialize the chat link helper from the current module settings.
-   * @returns {void}
-   */
-  static init() {
-    ChatLink.updateSettings();
-  }
-  /**
-   * Refresh the cached tooltip setting.
-   * @returns {void}
-   */
-  static updateSettings() {
-    // The tooltip setting is optional: fall back to the enabled default when it is not registered.
-    const settingId = `${CONSTANTS.MODULE_ID}.hoverTooltip`;
-    ChatLink.showTooltip = game.settings.settings.has(settingId)
-      ? game.settings.get(CONSTANTS.MODULE_ID, "hoverTooltip")
-      : true;
-  }
-  /**
    * Bind hover and double-click handlers on the portraits of a rendered message.
-   * @param {object} _message The ChatMessage document, currently unused.
    * @param {HTMLElement} html The rendered chat message element.
    * @param {object} speakerInfo Speaker, author and message context.
    * @param {string} gameSystemId The active game system identifier.
    * @returns {void}
    */
-  static prepareEvent(_message, html, speakerInfo, gameSystemId) {
-    // let clickable = html.querySelector('.chat-card'); // message-sender
-    // if(!clickable){
-    //     clickable = html.querySelector('.message-sender');
-    // }
+  static prepareEvent(html, speakerInfo, gameSystemId) {
     const clickable = html.querySelectorAll(`.chat-portrait-message-portrait-${gameSystemId}`);
     if (!clickable.length) {
       // Ignored some system as strange behavior
@@ -47,7 +24,6 @@ export class ChatLink {
       return;
     }
     // Removed 4535992 just a bug i can avoid to manage
-    //ChatLink.formatLink(clickable);
     const speakerName =
       clickable[0]?.textContent ?? speaker.alias ?? ChatLink.i18n(CONSTANTS.MODULE_ID + ".genericName");
     const speakerData = {
@@ -72,41 +48,21 @@ export class ChatLink {
       });
       element.addEventListener("dblclick", () => ChatLink.panToToken(speakerData));
     });
-    // function clicks(e, speakerData) {
-    //     ChatLink.clickCount++;
-    //     if (ChatLink.clickCount == 1) {
-    //         ChatLink.clickTimer = setTimeout(() => {
-    //             ChatLink.clickCount = 0;
-    //             ChatLink.selectToken(e, speakerData);
-    //         }, ChatLink.clickTimeout);
-    //     } else {
-    //         ChatLink.clickCount = 0;
-    //         clearTimeout(ChatLink.clickTimer);
-    //         ChatLink.panToToken(speakerData);
-    //     }
-    // }
-    // clickable.on('click', (e) => {
-    //     clicks(e, speakerData)
-    // }).on('dblclick', (e) => {
-    //     e.preventDefault();
-    // });
   }
   /**
    * Bind hover and double-click handlers on the portrait images of a rendered message.
-   * @param {object} _message The ChatMessage document, currently unused.
    * @param {HTMLElement} html The rendered chat message element.
    * @param {object} speakerInfo Speaker, author and message context.
    * @param {string} gameSystemId The active game system identifier.
    * @returns {void}
    */
-  static prepareEventImage(_message, html, speakerInfo, gameSystemId) {
+  static prepareEventImage(html, speakerInfo, gameSystemId) {
     const clickable = html.querySelectorAll(`.chat-portrait-message-portrait-${gameSystemId}`);
     const speaker = speakerInfo.message ? speakerInfo.message.speaker : speakerInfo;
     if (!(speaker.actor || speaker.token)) {
       return;
     }
     // Removed 4535992 just a bug i can avoid to manage
-    //ChatLink.formatLink(clickable);
     const speakerName =
       clickable[0]?.textContent ?? speaker.alias ?? ChatLink.i18n(CONSTANTS.MODULE_ID + ".genericName");
     const speakerData = {
@@ -131,26 +87,7 @@ export class ChatLink {
       });
       element.addEventListener("dblclick", () => ChatLink.panToToken(speakerData));
     });
-    // function clicks(e, speakerData) {
-    //     ChatLink.clickCount++;
-    //     if (ChatLink.clickCount == 1) {
-    //         ChatLink.clickTimer = setTimeout(() => {
-    //             ChatLink.clickCount = 0;
-    //             ChatLink.selectToken(e, speakerData);
-    //         }, ChatLink.clickTimeout);
-    //     } else {
-    //         ChatLink.clickCount = 0;
-    //         clearTimeout(ChatLink.clickTimer);
-    //         ChatLink.panToToken(speakerData);
-    //     }
-    // }
-    // clickable.on('click', (e) => {
-    //     clicks(e, speakerData)
-    // }).on('dblclick', (e) => {
-    //     e.preventDefault();
-    // });
   }
-  // If it's reached this far, assume scene is correct.
   /**
    * Center the canvas on the token of a speaker, when it is visible to the current User.
    * @param {object} speakerData The scene, actor and token identifiers of the speaker.
@@ -165,7 +102,7 @@ export class ChatLink {
     if (!ChatLink.permissionToSee(user, speakerData, token)) {
       return;
     }
-    ChatLink.doPanToToken(user, token);
+    ChatLink.doPanToToken(token);
   }
   /**
    * Select or target the token of a speaker from a click event.
@@ -254,7 +191,6 @@ export class ChatLink {
    * @returns {boolean} True when the User is a GM or a player owner of the token.
    */
   static permissionToControl(user, token) {
-    // return user.isGM || token.actor?.hasPerm(user, 'OWNER');
     return user.isGM || token.actor?.hasPlayerOwner;
   }
   /**
@@ -267,24 +203,22 @@ export class ChatLink {
   static doSelectToken(event, user, token) {
     const ctrlKey = event.ctrlKey;
     if (!ChatLink.permissionToControl(user, token)) {
-      ChatLink.targetToken(event, user, token, ctrlKey);
+      ChatLink.targetToken(token, ctrlKey);
       return;
     }
     const shiftKey = event.shiftKey;
     if (shiftKey) {
-      ChatLink.targetToken(event, user, token, ctrlKey);
+      ChatLink.targetToken(token, ctrlKey);
     } else {
-      ChatLink.controlToken(event, user, token, ctrlKey);
+      ChatLink.controlToken(token, ctrlKey);
     }
   }
   /**
    * Animate the canvas to the center of a token.
-   * @param {object} _user The current User, currently unused.
    * @param {object} token The token placeable to center on.
    * @returns {void}
    */
-  static doPanToToken(_user, token) {
-    //
+  static doPanToToken(token) {
     const scale = canvas.scene?._viewPosition.scale;
     canvas.animatePan({ x: token.x, y: token.y, scale: scale, duration: 500 });
     if (token && token.isVisible) {
@@ -293,13 +227,11 @@ export class ChatLink {
   }
   /**
    * Control a token, releasing the other controlled tokens unless the control key is held.
-   * @param {Event} _event The originating event, currently unused.
-   * @param {object} _user The current User, currently unused.
    * @param {object} token The token placeable to control.
    * @param {boolean} ctrlKey Whether the control key is held.
    * @returns {void}
    */
-  static controlToken(_event, _user, token, ctrlKey) {
+  static controlToken(token, ctrlKey) {
     // v14 exposes the controlled state through the public "controlled" accessor and expects an options object.
     if (ctrlKey && token.controlled) {
       token.release();
@@ -309,13 +241,11 @@ export class ChatLink {
   }
   /**
    * Toggle the targeted state of a token.
-   * @param {Event} _event The originating event, currently unused.
-   * @param {object} _user The current User, currently unused.
    * @param {object} token The token placeable to target.
    * @param {boolean} ctrlKey Whether the control key is held.
    * @returns {void}
    */
-  static targetToken(_event, _user, token, ctrlKey) {
+  static targetToken(token, ctrlKey) {
     const releaseOthers = { releaseOthers: !ctrlKey };
     if (ctrlKey) {
       if (token.isTargeted) token.setTarget(false, releaseOthers);
@@ -327,15 +257,6 @@ export class ChatLink {
     else token.setTarget(true, releaseOthers);
   }
   /**
-   * Build the coordinates object used to reference a token position.
-   * @param {object} token The token placeable to read.
-   * @returns {{x: number, y: number, width: number, height: number}} The token coordinates.
-   */
-  static getCoords(token) {
-    const result = { x: token.center.x, y: token.center.y, width: 1, height: 1 };
-    return result;
-  }
-  /**
    * Report a chat link warning through the module logger.
    * @param {string} message The warning message.
    * @returns {void}
@@ -345,17 +266,12 @@ export class ChatLink {
     ui.notifications?.warn(`${CONSTANTS.MODULE_ID} | ${message}`);
   }
 }
-ChatLink.clickTimeout = 250;
-ChatLink.clickCount = 0;
 /**
  * Build the localized warning shown when a speaker token is not in sight.
  * @param {object} data The interpolation data providing the speaker name.
  * @returns {string} The localized warning message.
  */
 ChatLink.playerWarning = (data) => ChatLink.i18nFormat(CONSTANTS.MODULE_ID + ".notInSight", data);
-ChatLink.showTooltip = true;
-ChatLink.hoverTimeout = 1000;
-ChatLink.hoverTimer = null;
 /**
  * Localize a translation key.
  * @param {string} toTranslate The translation key.
@@ -365,14 +281,12 @@ ChatLink.i18n = (toTranslate) => game.i18n.localize(toTranslate);
 /**
  * Localize a translation key with interpolation data.
  * @param {string} toTranslate The translation key.
- * @param {string} toTranslate The translation key.
  * @param {object} data The interpolation data.
  * @returns {string} The localized string.
  */
 ChatLink.i18nFormat = (toTranslate, data) => game.i18n.format(toTranslate, data);
 /**
  * Forward a mouse enter event to the token of a speaker, when it is visible.
- * @param {Event} event The originating mouse event.
  * @param {Event} event The originating mouse event.
  * @param {object} speaker The speaker data of the message.
  * @returns {void}
@@ -390,46 +304,13 @@ ChatLink.hoverIn = (event, speaker) => {
 /**
  * Forward a mouse leave event to the last hovered token.
  * @param {Event} event The originating mouse event.
- @returns {void}
+ * @returns {void}
  */
 ChatLink.hoverOut = (event) => {
-  //
   const token = ChatLink.lastHoveredToken;
   if (token?.hover) {
     event.fromChat = true;
-    //
     token._onHoverOut(event);
     ChatLink.lastHoveredToken = null;
   }
 };
-// export class TooltipHelper {
-//     static getContent() {
-//         let tips = game.user.isGM ? TooltipHelper.gmTips() : TooltipHelper.playerTips();
-//         let tooltipData = {
-//             title: game.i18n.localize(CONSTANTS.MODULE_ID+".instructionsTitle"),
-//             tips: tips
-//         }
-//         //let template = Handlebars.compile(`{{> modules/${CONSTANTS.MODULE_ID}/templates/instructions.html}}`);
-//         let template = Handlebars.compile(`{{> modules/${CONSTANTS.MODULE_ID}/templates/instructions.hbs }}`);
-//         let content = template(tooltipData);
-//         return content;
-//     }
-//     static gmTips() {
-//         return [
-//             game.i18n.localize(CONSTANTS.MODULE_ID+".gmClick"),
-//             game.i18n.localize(CONSTANTS.MODULE_ID+".shiftClick"),
-//             game.i18n.localize(CONSTANTS.MODULE_ID+".doubleClick"),
-//             game.i18n.localize(CONSTANTS.MODULE_ID+".gmCtrlClick"),
-//             game.i18n.localize(CONSTANTS.MODULE_ID+".gmCtrlShiftClick")
-//         ]
-//     }
-//     static playerTips() {
-//         return [
-//             game.i18n.localize(CONSTANTS.MODULE_ID+".playerClick"),
-//             game.i18n.localize(CONSTANTS.MODULE_ID+".shiftClick"),
-//             game.i18n.localize(CONSTANTS.MODULE_ID+".doubleClick"),
-//             game.i18n.localize(CONSTANTS.MODULE_ID+".playerCtrlClick"),
-//             game.i18n.localize(CONSTANTS.MODULE_ID+".playerCtrlShiftClick")
-//         ]
-//     }
-// }

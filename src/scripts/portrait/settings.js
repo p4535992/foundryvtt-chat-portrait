@@ -1,11 +1,7 @@
-// import { ChatPortraitForm } from './ChatPortraitForm';
 import CONSTANTS from "./constants.js";
 import { i18n } from "./lib/i18n.js";
 import { logger } from "../logger.js";
 import { SYSTEMS } from "./systems.js";
-// export const CONSTANTS.MODULE_ID = 'chat-portrait';
-// export const INV_UNIDENTIFIED_BOOK = `modules/${CONSTANTS.MODULE_ID}/assets/inv-unidentified-book.png`;
-// export const CHAT_PORTRAIT_DEF_TOKEN_IMG_NAME = 'mystery-man';
 /**
  * Register every module setting and menu exposed by Chat Portrait.
  * @returns {void}
@@ -13,6 +9,7 @@ import { SYSTEMS } from "./systems.js";
 export const registerSettings = function () {
   game.settings.registerMenu(CONSTANTS.MODULE_ID, "resetAllSettings", {
     name: `${CONSTANTS.MODULE_ID}.setting.reset.name`,
+    label: `${CONSTANTS.MODULE_ID}.setting.reset.name`,
     hint: `${CONSTANTS.MODULE_ID}.setting.reset.hint`,
     icon: "fas fa-coins",
     type: class extends foundry.applications.api.ApplicationV2 {
@@ -22,16 +19,6 @@ export const registerSettings = function () {
     },
     restricted: true,
   });
-  // =====================================================================
-  // game.settings.registerMenu(CONSTANTS.MODULE_ID, CONSTANTS.MODULE_ID, {
-  //   name: CONSTANTS.MODULE_ID + '.form',
-  //   label: CONSTANTS.MODULE_ID + '.form-title',
-  //   hint: CONSTANTS.MODULE_ID + '.form-hint',
-  //   icon: 'fas fa-portrait',
-  //   type: ChatPortraitForm,
-  //   restricted: true,
-  // });
-  // Form setitngs
   game.settings.register(CONSTANTS.MODULE_ID, "disableChatPortrait", {
     name: `${CONSTANTS.MODULE_ID}.settings.disableChatPortrait.name`,
     hint: `${CONSTANTS.MODULE_ID}.settings.disableChatPortrait.hint`,
@@ -48,7 +35,6 @@ export const registerSettings = function () {
     type: Boolean,
     default: true,
   });
-  // Form setitngs
   game.settings.register(CONSTANTS.MODULE_ID, "useTokenImage", {
     name: `${CONSTANTS.MODULE_ID}.settings.useTokenImage.name`,
     hint: `${CONSTANTS.MODULE_ID}.settings.useTokenImage.hint`,
@@ -158,14 +144,6 @@ export const registerSettings = function () {
     type: Boolean,
     default: true,
   });
-  // game.settings.register(CONSTANTS.MODULE_ID, "flavorNextToPortrait", {
-  // 	name: `${CONSTANTS.MODULE_ID}.settings.flavorNextToPortrait.name`,
-  // 	hint: `${CONSTANTS.MODULE_ID}.settings.flavorNextToPortrait.hint`,
-  // 	scope: "client",
-  // 	config: true,
-  // 	type: Boolean,
-  // 	default: false,
-  // });
   game.settings.register(CONSTANTS.MODULE_ID, "forceNameSearch", {
     name: `${CONSTANTS.MODULE_ID}.settings.forceNameSearch.name`,
     hint: `${CONSTANTS.MODULE_ID}.settings.forceNameSearch.hint`,
@@ -174,15 +152,6 @@ export const registerSettings = function () {
     type: Boolean,
     default: false,
   });
-  // game.settings.register(CONSTANTS.MODULE_ID,'hoverTooltip', {
-  //   // name : game.i18n.localize('chat-portrait.settings.hoverTooltip.name'),
-  //   // hint : game.i18n.localize('chat-portrait.settings.hoverTooltip.hint'),
-  //   scope : 'world',
-  //   config : false,
-  //   type : Boolean,
-  //   default : false,
-  //   onChange: value => { ChatLink.updateSettings(); }
-  // });
   game.settings.register(CONSTANTS.MODULE_ID, "textSizeName", {
     name: `${CONSTANTS.MODULE_ID}.settings.textSizeName.name`,
     hint: `${CONSTANTS.MODULE_ID}.settings.textSizeName.hint`,
@@ -199,14 +168,6 @@ export const registerSettings = function () {
     type: Boolean,
     default: false,
   });
-  // game.settings.register(CONSTANTS.MODULE_ID, "displayMessageTagNextToName", {
-  // 	name: `${CONSTANTS.MODULE_ID}.settings.displayMessageTagNextToName.name`,
-  // 	hint: `${CONSTANTS.MODULE_ID}.settings.displayMessageTagNextToName.hint`,
-  // 	scope: "client",
-  // 	config: true,
-  // 	type: Boolean,
-  // 	default: false,
-  // });
   game.settings.register(CONSTANTS.MODULE_ID, "useImageReplacer", {
     name: `${CONSTANTS.MODULE_ID}.settings.useImageReplacer.name`,
     hint: `${CONSTANTS.MODULE_ID}.settings.useImageReplacer.hint`,
@@ -255,14 +216,6 @@ export const registerSettings = function () {
     type: Boolean,
     default: false,
   });
-  // game.settings.register(CONSTANTS.MODULE_ID, "applyPreCreateChatMessagePatch", {
-  // 	name: `${CONSTANTS.MODULE_ID}.settings.applyPreCreateChatMessagePatch.name`,
-  // 	hint: `${CONSTANTS.MODULE_ID}.settings.applyPreCreateChatMessagePatch.hint`,
-  // 	scope: "client",
-  // 	config: true,
-  // 	type: Boolean,
-  // 	default: false,
-  // });
   game.settings.register(CONSTANTS.MODULE_ID, "displaySetting", {
     name: `${CONSTANTS.MODULE_ID}.settings.displaySetting.name`,
     hint: `${CONSTANTS.MODULE_ID}.settings.displaySetting.hint`,
@@ -335,56 +288,7 @@ export const registerSettings = function () {
     type: Boolean,
     default: false,
   });
-  //   game.settings.register(CONSTANTS.MODULE_ID, "displayUnknown", {
-  //     name: `${CONSTANTS.MODULE_ID}.settings.displayUnknown.name`,
-  //     hint: `${CONSTANTS.MODULE_ID}.settings.displayUnknown.hint`,
-  //     scope: "world",
-  //     config: true,
-  //     default: "none",
-  //     type: String,
-  //     choices: {
-  //       allCards: i18n(`${CONSTANTS.MODULE_ID}.settings.displayUnknown.choice.allCards`),
-  //       selfAndGM: i18n(`${CONSTANTS.MODULE_ID}.settings.displayUnknown.choice.selfAndGM`),
-  //       self: i18n(`${CONSTANTS.MODULE_ID}.settings.displayUnknown.choice.self`),
-  //       gm: i18n(`${CONSTANTS.MODULE_ID}.settings.displayUnknown.choice.gm`),
-  //       player: i18n(`${CONSTANTS.MODULE_ID}.settings.displayUnknown.choice.player`),
-  //       none: i18n(`${CONSTANTS.MODULE_ID}.settings.displayUnknown.choice.none`),
-  //       onlyNpc: i18n(`${CONSTANTS.MODULE_ID}.settings.displayUnknown.choice.onlyNpc`),
-  //     },
-  //   });
-  //   game.settings.register(CONSTANTS.MODULE_ID, "displayUnknownPlaceHolderActorName", {
-  //     name: `${CONSTANTS.MODULE_ID}.settings.displayUnknownPlaceHolderActorName.name`,
-  //     hint: `${CONSTANTS.MODULE_ID}.settings.displayUnknownPlaceHolderActorName.hint`,
-  //     scope: "world",
-  //     config: true,
-  //     type: String,
-  //     default: "Unknown Actor",
-  //   });
-  //   game.settings.register(CONSTANTS.MODULE_ID, "displayUnknownPlaceHolderItemName", {
-  //     name: `${CONSTANTS.MODULE_ID}.settings.displayUnknownPlaceHolderItemName.name`,
-  //     hint: `${CONSTANTS.MODULE_ID}.settings.displayUnknownPlaceHolderItemName.hint`,
-  //     scope: "world",
-  //     config: true,
-  //     type: String,
-  //     default: "Unknown Item",
-  //   });
-  //   game.settings.register(CONSTANTS.MODULE_ID, "displayUnknownPlaceHolderItemIcon", {
-  //     name: `${CONSTANTS.MODULE_ID}.settings.displayUnknownPlaceHolderItemIcon.name`,
-  //     hint: `${CONSTANTS.MODULE_ID}.settings.displayUnknownPlaceHolderItemIcon.hint`,
-  //     scope: "world",
-  //     config: true,
-  //     type: String,
-  //     default: `modules/${CONSTANTS.MODULE_ID}/assets/inv-unidentified.png`,
-  //   });
 
-  // game.settings.register(CONSTANTS.MODULE_ID, 'customStylingMessageSystem', {
-  //   name: `${CONSTANTS.MODULE_ID}.settings.customStylingMessageSystem.name`,
-  //   hint: `${CONSTANTS.MODULE_ID}.settings.customStylingMessageSystem.hint`,
-  //   scope: 'client',
-  //   config: true,
-  //   type: Boolean,
-  //   default: true,
-  // });
   game.settings.register(CONSTANTS.MODULE_ID, "customStylingMessageText", {
     name: `${CONSTANTS.MODULE_ID}.settings.customStylingMessageText.name`,
     hint: `${CONSTANTS.MODULE_ID}.settings.customStylingMessageText.hint`,
@@ -440,33 +344,6 @@ export const registerSettings = function () {
     config: true,
     type: Boolean,
     default: false,
-  });
-  // ========================================================================
-  game.settings.register(CONSTANTS.MODULE_ID, "debug", {
-    name: `${CONSTANTS.MODULE_ID}.setting.debug.name`,
-    hint: `${CONSTANTS.MODULE_ID}.setting.debug.hint`,
-    scope: "world",
-    config: true,
-    default: false,
-    type: Boolean,
-  });
-  // game.settings.register(CONSTANTS.MODULE_ID, 'debugHooks', {
-  //   scope: 'world',
-  //   config: false,
-  //   default: false,
-  //   type: Boolean,
-  // });
-  game.settings.register(CONSTANTS.MODULE_ID, "systemFound", {
-    scope: "world",
-    config: false,
-    default: false,
-    type: Boolean,
-  });
-  game.settings.register(CONSTANTS.MODULE_ID, "systemNotFoundWarningShown", {
-    scope: "world",
-    config: false,
-    default: false,
-    type: Boolean,
   });
   game.settings.register(CONSTANTS.MODULE_ID, "preconfiguredSystem", {
     name: `${CONSTANTS.MODULE_ID}.setting.preconfiguredSystem.name`,

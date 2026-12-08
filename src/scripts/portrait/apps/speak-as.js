@@ -23,7 +23,6 @@ export const readySpeakAs = function () {
   });
   Hooks.on("chatMessage", (_dialog, _$element, targets) => {
     let namelist = document.getElementById("namelist");
-    //
     let checkedSpeakAS = document.getElementById("speakerSwitch")?.checked;
     if (!checkedSpeakAS) {
       logger.debug(`checkedSpeakAS is not checked`);
@@ -33,49 +32,39 @@ export const readySpeakAs = function () {
       logger.warn(`namelist is not checked`);
       return;
     }
-    switch (namelist.value) {
-      case "userName": {
-        targets.speaker.actor = null;
-        targets.speaker.token = null;
-        //
-        targets.speaker.alias = null;
-        break;
-      }
-      default: {
-        let map = game.scenes?.find((scene) => scene.isView);
-        if (map) {
-          let tokenTarget = map.tokens.find((token) => {
+    if (namelist.value === "userName") {
+      targets.speaker.actor = null;
+      targets.speaker.token = null;
+      targets.speaker.alias = null;
+    } else {
+      let map = game.scenes?.find((scene) => scene.isView);
+      if (map) {
+        let tokenTarget = map.tokens.find((token) => {
+          return (
+            token.id === namelist.options[namelist.selectedIndex].value ||
+            token.actor?.id === namelist.options[namelist.selectedIndex].value
+          );
+        });
+        if (!tokenTarget) {
+          logger.debug(`No target is been found`);
+          let myactors = game.actors.filter((actor) => actor.permission >= 2);
+          let actorTarget = myactors?.find((actor) => {
             return (
-              // token.name === namelist.options[namelist.selectedIndex].text ||
-              // token.actor?.name === namelist.options[namelist.selectedIndex].text ||
-              token.id === namelist.options[namelist.selectedIndex].value ||
-              token.actor?.id === namelist.options[namelist.selectedIndex].value
+              actor?.name === namelist.options[namelist.selectedIndex].text ||
+              actor?.id === namelist.options[namelist.selectedIndex].value
             );
           });
-          if (!tokenTarget) {
-            logger.debug(`No target is been found`);
-            // targets.speaker.token = "Speak As zzzz";
-            let myactors = game.actors.filter((actor) => actor.permission >= 2);
-            let actorTarget = myactors?.find((actor) => {
-              return (
-                actor?.name === namelist.options[namelist.selectedIndex].text ||
-                actor?.id === namelist.options[namelist.selectedIndex].value
-              );
-            });
-            if (actorTarget) {
-              //targets.speaker.token = actorTarget.id;
-              targets.speaker.actor = actorTarget.id;
-            }
-            targets.speaker.alias = namelist.options[namelist.selectedIndex].text;
+          if (actorTarget) {
+            targets.speaker.actor = actorTarget.id;
           }
-          if (tokenTarget) {
-            targets.speaker.token = tokenTarget.id;
-            targets.speaker.alias = namelist.options[namelist.selectedIndex].text;
-          }
-        } else {
-          logger.debug(`No scene is viewed at this moment`);
+          targets.speaker.alias = namelist.options[namelist.selectedIndex].text;
         }
-        break;
+        if (tokenTarget) {
+          targets.speaker.token = tokenTarget.id;
+          targets.speaker.alias = namelist.options[namelist.selectedIndex].text;
+        }
+      } else {
+        logger.debug(`No scene is viewed at this moment`);
       }
     }
   });
@@ -103,19 +92,15 @@ export const renderSidebarTabSpeakAs = function () {
     return;
   }
   if (width) {
-    //
     namelist.style.setProperty("width", width, "important");
   }
   if (color) {
-    //
     namelist.style.setProperty("color", color, "important");
   }
   if (height) {
-    //
     namelist.style.setProperty("height", height, "important");
   }
   if (bgcolor) {
-    //
     namelist.style.setProperty("background", bgcolor, "important");
   }
   namelist.setAttribute("title", "Speak As……");
@@ -211,27 +196,11 @@ function updateSpeakerList() {
 		</select>
     </div>
     `;
-  /*
-  let addText = `<div style="flex: 0;" id="divnamelist">
-  <input type="checkbox" id="speakerSwitch" name="speakerSwitch" checked>
-  <select name="namelist" id="namelist" class="namelist">
-  <optgroup label="Speak As....">`;
-  if (selectedCharacter) {
-    addText += `<option value="${selectedCharacter.id}">${selectedCharacter.name}</option>`;
-  }
-  addText += `<option value="userName" name="XX">${myUser.name}</option>`;
-  for (let index = 0; index < myactors.length; index++) {
-    addText += `\n<option value="${myactors[index].id}">${myactors[index].name}</option>`;
-  }
-  addText += `\n</select></div>`;
-  */
   return addText;
 }
 function check() {
-  // let checkedSetting = game.settings.get(CONSTANTS.MODULE_ID, "speak-as-checked");
   let speaker = document.getElementById("speakerSwitch");
   if (speaker) {
-    //
     speaker.checked = checkedSetting;
   }
 }
