@@ -5,6 +5,7 @@
 ### Added
 
 - Settings: add **Hide the portrait drawn by the game system** (`hideSystemPortrait`, enabled by default), so the module portrait stays the only image next to the sender name on systems that draw their own avatar.
+- Systems: add the **Delta Green** (`deltagreen`), **Fallout** (`fallout`) and **Cyberpunk RED** (`cyberpunk-red-core`) stylesheets, copied from the generic one for now, so each system has its own file to customise.
 
 ### Changed
 

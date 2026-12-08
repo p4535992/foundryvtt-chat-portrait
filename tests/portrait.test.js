@@ -33,7 +33,7 @@ test("portrait macros use the saved mappings and resolve supported and unknown g
     else globalThis.game = previous;
   });
 
-  for (const id of ["a5e", "dnd5e", "pf2e", "swade"]) {
+  for (const id of ["a5e", "cyberpunk-red-core", "deltagreen", "dnd5e", "fallout", "pf2e", "swade"]) {
     globalThis.game.system.id = id;
     assert.equal(moduleApi.retrieveSystemId(), id);
   }
@@ -102,7 +102,7 @@ test("all eight languages build with the stored Chat Portrait setting keys", asy
     assert.ok(translations[MODULE_ID]["portrait-size-s"]);
   }
   const styles = await fs.readFile(path.join(PROJECT_ROOT, "src", "module.js"), "utf8");
-  for (const system of ["a5e", "dnd5e", "generic", "pf2e", "swade"]) {
+  for (const system of ["a5e", "cyberpunk-red-core", "deltagreen", "dnd5e", "fallout", "generic", "pf2e", "swade"]) {
     assert.ok(styles.includes(`"./styles/chat-portrait-style-${system}.css"`));
   }
 });
