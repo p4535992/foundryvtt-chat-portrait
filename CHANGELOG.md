@@ -9,7 +9,6 @@
 
 ### Changed
 
-- The release workflow checks the dated changelog entry before installing dependencies and explains how to fix invalid or missing notes in the run summary.
 - Move Chat Portrait to the Foundry VTT 14 module template, including its build, native query service and release workflows.
 - Preserve the module ID, portrait settings, image-replacer API, eight languages and system-specific styles.
 - Remove the unused chat-card renderer that still targeted the v13 chat log.
