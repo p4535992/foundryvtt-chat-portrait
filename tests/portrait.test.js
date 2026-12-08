@@ -91,6 +91,36 @@ test("a speaker without a token or an actor falls back to the author avatar (iss
   assert.equal(ChatPortrait.loadImagePathForChatMessage({ message }), CONSTANTS.DEF_TOKEN_IMG_PATH);
 });
 
+test("a message without a token uses the prototype token art when Use Token Image is enabled (issue #60)", (t) => {
+  const previous = { CONST: globalThis.CONST, game: globalThis.game };
+  globalThis.CONST = { CHAT_MESSAGE_STYLES: { OTHER: 0, IC: 2, OOC: 1, EMOTE: 3 } };
+  const author = { id: "player", avatar: "user/avatar.webp" };
+  const actor = {
+    id: "actor",
+    type: "character",
+    img: "actors/actor.webp",
+    // Foundry 14 removed the deprecated actor.token accessor, so only the prototype token carries the art.
+    token: null,
+    prototypeToken: { texture: { src: "tokens/prototype.webp" } },
+  };
+  globalThis.game = {
+    users: new Map([[author.id, author]]),
+    actors: new Map([[actor.id, actor]]),
+    settings: { get: (_namespace, key) => (key === "useTokenImage" ? true : undefined) },
+  };
+  t.after(() => {
+    if (previous.CONST === undefined) delete globalThis.CONST;
+    else globalThis.CONST = previous.CONST;
+    if (previous.game === undefined) delete globalThis.game;
+    else globalThis.game = previous.game;
+  });
+  // An actor-sheet card carries the actor only, without the token of the speaker.
+  const message = { author, speaker: { actor: actor.id, alias: "Rowan" }, style: 2 };
+  assert.equal(ChatPortrait.loadImagePathForChatMessage({ message }), "tokens/prototype.webp");
+  globalThis.game.settings.get = (_namespace, key) => (key === "useTokenImage" ? false : undefined);
+  assert.equal(ChatPortrait.loadImagePathForChatMessage({ message }), "actors/actor.webp");
+});
+
 test("all eight languages build with the stored Chat Portrait setting keys", async () => {
   const manifest = readManifest();
   const languages = manifest.languages.map(({ lang }) => lang).sort();

@@ -1252,15 +1252,15 @@ export class ChatPortrait {
       let imgActor = "";
       if (actor) {
         if ((!imgActor || imgActor.includes(CONSTANTS.DEF_TOKEN_IMG_NAME)) && useTokenImage) {
-          //
-          imgActor = actor?.token?.texture.src;
+          // Foundry 14 removed the deprecated actor.token accessor: the prototype token carries the art.
+          imgActor = actor?.prototypeToken?.texture?.src;
           if (imgActor && ChatPortrait.isWildcardImage(imgActor)) {
             imgActor = "";
           }
         }
         if ((!imgActor || imgActor.includes(CONSTANTS.DEF_TOKEN_IMG_NAME)) && useTokenImage) {
           //
-          imgActor = actor?.token?.texture.src;
+          imgActor = actor?.prototypeToken?.texture?.src;
           if (imgActor && ChatPortrait.isWildcardImage(imgActor)) {
             imgActor = "";
           }
@@ -2063,15 +2063,15 @@ export class ChatPortrait {
     let imgActor = "";
     if (actor) {
       if ((!imgActor || imgActor.includes(CONSTANTS.DEF_TOKEN_IMG_NAME)) && useTokenImage) {
-        //
-        imgActor = actor?.token?.texture.src;
+        // Foundry 14 removed the deprecated actor.token accessor: the prototype token carries the art.
+        imgActor = actor?.prototypeToken?.texture?.src;
         if (imgActor && ChatPortrait.isWildcardImage(imgActor)) {
           imgActor = "";
         }
       }
       if ((!imgActor || imgActor.includes(CONSTANTS.DEF_TOKEN_IMG_NAME)) && useTokenImage) {
         //
-        imgActor = actor?.token?.texture.src;
+        imgActor = actor?.prototypeToken?.texture?.src;
         if (imgActor && ChatPortrait.isWildcardImage(imgActor)) {
           imgActor = "";
         }
