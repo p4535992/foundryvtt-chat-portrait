@@ -1449,7 +1449,10 @@ export class ChatPortrait {
     const useUserBackgroundColor = ChatPortrait.settings.useUserColorAsChatBackgroundColor;
     if (useUserBackgroundColor) {
       //html.setAttribute('style','background-color:' + authorColor + ';background-blend-mode:screen;');
-      html.style.background = "url(../ui/parchment.jpg) repeat";
+      // The parchment texture is what turns the author color into its lighter version, and a
+      // relative URL in an inline style is resolved against the document URL, so it loses the
+      // route prefix of the server and the image is not found (issue #54).
+      html.style.background = `url(${foundry.utils.getRoute("ui/parchment.jpg")}) repeat`;
       html.style.backgroundColor = authorColor;
       //
       html.style.backgroundBlendMode = "screen";
