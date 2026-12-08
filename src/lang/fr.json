@@ -100,10 +100,6 @@
         "name": "Ajoute une balise textuelle aux messages de discussion",
         "hint": "Ajout d'une balise textuelle aux messages de discussion pour identifier facilement si le message est un chuchotement, un jet caché ou un jet personnel à côté de l'horodatage"
       },
-      "useImageReplacer": {
-        "name": "Utiliser la fonction de remplacement d'image",
-        "hint": "Certaines personnes n'aiment pas les images de l'Image Replacer ; vous pouvez maintenant désactiver cette fonction"
-      },
       "disablePortraitForAliasGmMessage": {
         "name": "Désactiver le portrait de discution si l'alias du message de chat provient d'un MJ",
         "hint": "Si l'option est activée, chaque message de discussion effectué avec un alias référencé à un MJ n'appliquera pas le mécanisme de portrait de discussion"
@@ -181,17 +177,9 @@
         "name": "Afficher le message de discussion ou chuchoter à l'autre",
         "hint": "Configuration d'un style personnalisé pour le message de chuchotement à l'autre"
       },
-      "customStylingMessageImage": {
-        "name": "Configuration d'un style personnalisé supplémentaire sur l'image avant le texte du message de discussion",
-        "hint": "Configurez un style personnalisé supplémentaire sur l'image ajoutez au message de discussion textuel au message de discussion avec le langage CSS (notez qu'il remplace toute autre propriété précédente)"
-      },
       "displayMessageTagNextToName": {
         "name": "Afficher la balise textuelle, mais à côté du nom au lieu de l'horodatage",
         "hint": "Ce paramètre n'a de sens que si l'option \"Ajoute une étiquette textuelle aux messages de discussion\" est activée, car elle annule la position de l'étiquette et la place à côté du nom plutôt que de l'horodatage de discussion"
-      },
-      "useImageReplacerDamageType": {
-        "name": "Utiliser Image Replacer pour la fonction \"Type de dégâts\"",
-        "hint": "Certaines personnes n'aiment pas les images de l'Image Replacer pour le \"type de dégâts\" ; vous pouvez désormais désactiver cette fonction"
       },
       "applyOnCombatTracker": {
         "name": "Appliquer le portrait de discussion sur le \"Combat tracker\"",
@@ -254,14 +242,6 @@
         "confirm": "Appliquer les valeurs par défaut du système",
         "content": "Ce système n'était auparavant pas pris en charge, mais dans une mise à jour récente, il a été ajouté comme système pris en charge !<br><br>Voulez-vous charger les paramètres de pile d'objets par défaut de ce système ?"
       }
-    },
-    "labels": {
-      "check": "vérifier",
-      "skill": "compétence",
-      "checkEN": "vérifier",
-      "skillEN": "compétence",
-      "ability": "capacité",
-      "abilityEN": "capacité"
     },
     "form-hint": "Ouvre la fenêtre de configuration. Rafraîchit la page actuelle lors de la sauvegarde",
     "use-token-image-l": "Utilisez l'image du token de l'acteur au lieu de l'image standard de l'acteur.",

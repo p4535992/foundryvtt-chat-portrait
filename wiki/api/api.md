@@ -28,24 +28,19 @@ console.log(api.getStatus());
 await api.openSettings();
 ```
 
-## Image replacer mappings
+## System resolution
 
-| Getter | Asynchronous setter |
-| --- | --- |
-| `imageReplacerDamageType` | `setImageReplacerDamageType(value)` |
-| `imageReplacerWeaponProperties` | `setImageReplacerWeaponProperties(value)` |
-| `imageReplacerIconizer` | `setImageReplacerIconizer(value)` |
-
-Getters read saved mappings or the system default and may return an array of objects with `name` and `icon` fields, a string, or undefined. Setters require a serialized mapping string, mark the system as preconfigured and save the corresponding setting. Use a user with permission to change the settings. Inspect and preserve existing mappings before replacing them.
+| Member               | Description                                                                                    |
+| -------------------- | ---------------------------------------------------------------------------------------------- |
+| `retrieveSystemId()` | Returns the game system id when the module ships a stylesheet for it, otherwise `"generic"`.    |
 
 ```js
-console.log(api.imageReplacerDamageType);
-console.log(api.imageReplacerWeaponProperties);
-console.log(api.imageReplacerIconizer);
 console.log(api.retrieveSystemId());
 ```
 
-`retrieveSystemId()` returns the matching configured game system ID or `"generic"`.
+The returned value is the suffix of every class the module adds to a chat message, for example
+`chat-portrait-message-portrait-dnd5e`, and selects the stylesheet that lays the message out. The systems
+with a dedicated stylesheet are listed in `SUPPORTED_SYSTEMS` in `src/scripts/portrait/systems.js`.
 
 ## Native socket queries
 

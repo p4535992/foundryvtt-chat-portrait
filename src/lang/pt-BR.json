@@ -9,14 +9,6 @@
     "none": "Nenhuma",
     "force-name-search-s": "Forçar Busca por Nome",
     "force-name-search-l": "Se não há um ator nos dados da mensagem de chat, buscar por um ator cujo nome corresponde ao alias do interlocutor da mensagem. Essa opção é necessária para a compatibilidade com o módulo Theatre Insert.",
-    "labels": {
-      "check": "Verifica",
-      "ability": "habilidade",
-      "skill": "habilidade",
-      "checkEN": "check",
-      "abilityEN": "ability",
-      "skillEN": "skill"
-    },
     "save": "Salvar Alterações",
     "form": "Configuração da Imagem do Chat",
     "form-title": "Configuração da Imagem do Chat",

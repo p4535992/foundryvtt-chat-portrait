@@ -211,14 +211,6 @@ export class SettingsForm {
   static setCustomStylingMessageText(value) {
     game.settings.set(CONSTANTS.MODULE_ID, "customStylingMessageText", value);
   }
-  /** Read the `customStylingMessageImage` module setting. @returns {*} The current value. */
-  static getCustomStylingMessageImage() {
-    return game.settings.get(CONSTANTS.MODULE_ID, "customStylingMessageImage");
-  }
-  /** Write the `customStylingMessageImage` module setting. @param {*} value The new value. @returns {void} */
-  static setCustomStylingMessageImage(value) {
-    game.settings.set(CONSTANTS.MODULE_ID, "customStylingMessageImage", value);
-  }
   /** Read the `displayMessageTag` module setting. @returns {*} The current value. */
   static getDisplayMessageTag() {
     return game.settings.get(CONSTANTS.MODULE_ID, "displayMessageTag");
@@ -226,22 +218,6 @@ export class SettingsForm {
   /** Write the `displayMessageTag` module setting. @param {*} value The new value. @returns {void} */
   static setDisplayMessageTag(value) {
     game.settings.set(CONSTANTS.MODULE_ID, "displayMessageTag", value);
-  }
-  /** Read the `useImageReplacer` module setting. @returns {*} The current value. */
-  static getUseImageReplacer() {
-    return game.settings.get(CONSTANTS.MODULE_ID, "useImageReplacer");
-  }
-  /** Write the `useImageReplacer` module setting. @param {*} value The new value. @returns {void} */
-  static setUseImageReplacer(value) {
-    game.settings.set(CONSTANTS.MODULE_ID, "useImageReplacer", value);
-  }
-  /** Read the `useImageReplacerDamageType` module setting. @returns {*} The current value. */
-  static getUseImageReplacerDamageType() {
-    return game.settings.get(CONSTANTS.MODULE_ID, "useImageReplacerDamageType");
-  }
-  /** Write the `useImageReplacerDamageType` module setting. @param {*} value The new value. @returns {void} */
-  static setUseImageReplacerDamageType(value) {
-    game.settings.set(CONSTANTS.MODULE_ID, "useImageReplacerDamageType", value);
   }
   /** Read the `applyOnCombatTracker` module setting. @returns {*} The current value. */
   static getApplyOnCombatTracker() {

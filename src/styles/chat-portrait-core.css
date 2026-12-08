@@ -28,16 +28,10 @@
     content: "]";
 }
 
-/* Element that receives the icon resolved by the image replacer. */
+/* Label of the item card, ability, skill, tool and saving throw entries. */
 .message [class*="chat-portrait-text-size-name"] {
     margin: auto;
     min-width: 0;
-}
-
-.message [class*="chat-portrait-image-size-name"] {
-    flex: 0 0 auto;
-    margin-right: 5px;
-    vertical-align: middle;
 }
 
 /* Blind, self and private indicators. */
@@ -63,6 +57,7 @@
 
 /* Message header rebuilt around the portrait. */
 .message [class*="chat-portrait-message-header"] {
+    flex-wrap: wrap;
     justify-content: space-between;
     align-items: center;
     margin: 0;
@@ -96,24 +91,4 @@
     border: none;
     line-height: 20px;
     align-items: center;
-}
-
-/*
- * Damage type and weapon property icons resolved by the image replacer. The size of the
- * icons follows the portraitSizeItem setting through the width and height attributes.
- */
-.chat-portrait-icon-row {
-    display: inline-flex;
-    flex: 0 0 auto;
-    align-items: center;
-    gap: 2px;
-    margin-left: 4px;
-    vertical-align: middle;
-}
-
-.message img.chat-portrait-icon {
-    flex: 0 0 auto;
-    margin: 0;
-    border-radius: 2px;
-    object-fit: contain;
 }

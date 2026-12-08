@@ -14,40 +14,19 @@ import { MODULE_ID } from "../src/scripts/constants.js";
 import CONSTANTS from "../src/scripts/portrait/constants.js";
 import { ChatPortrait } from "../src/scripts/portrait/chat-portrait.js";
 import { ChatLink } from "../src/scripts/portrait/chat-link.js";
-import { ImageReplacer } from "../src/scripts/portrait/image-replacer.js";
 
-test("portrait macros use the saved mappings and resolve supported and unknown game systems", async (t) => {
-  const values = new Map();
+test("portrait macros resolve the supported and the unknown game systems", (t) => {
   const previous = globalThis.game;
-  globalThis.game = {
-    system: { id: "dnd5e" },
-    settings: {
-      get: (namespace, key) => values.get(`${namespace}.${key}`),
-      set: async (namespace, key, value) => {
-        values.set(`${namespace}.${key}`, value);
-        return value;
-      },
-    },
-  };
+  globalThis.game = { system: { id: "dnd5e" } };
   t.after(() => {
     if (previous === undefined) delete globalThis.game;
     else globalThis.game = previous;
   });
 
-  for (const id of ["a5e", "cyberpunk-red-core", "deltagreen", "dnd5e", "fallout", "pf2e", "swade"]) {
+  for (const id of ["a5e", "cyberpunk-red-core", "deltagreen", "dnd5e", "fallout", "generic", "pf2e", "swade"]) {
     globalThis.game.system.id = id;
     assert.equal(moduleApi.retrieveSystemId(), id);
   }
-  globalThis.game.system.id = "dnd5e";
-  assert.ok(moduleApi.imageReplacerDamageType.length > 0);
-  for (const suffix of ["DamageType", "WeaponProperties", "Iconizer"]) {
-    const key = `imageReplacer${suffix}`;
-    const mapping = JSON.stringify([{ name: "Test", icon: "icons/example.svg" }]);
-    await moduleApi[`setImageReplacer${suffix}`](mapping);
-    assert.equal(values.get(`${MODULE_ID}.${key}`), mapping);
-    assert.equal(moduleApi[key], mapping);
-  }
-  assert.equal(values.get(`${MODULE_ID}.preconfiguredSystem`), true);
   globalThis.game.system.id = "unknown-system";
   assert.equal(moduleApi.retrieveSystemId(), "generic");
 });
@@ -408,84 +387,4 @@ test("the use token name setting replaces the displayed sender with the token na
   assert.equal(ChatPortrait.replaceMatchingTextNodes(createFakeElement("A", "A"), "A", "B"), 2);
   assert.equal(ChatPortrait.replaceMatchingTextNodes(createFakeElement("A"), "", "B"), 0);
   assert.equal(ChatPortrait.replaceMatchingTextNodes(null, "A", "B"), 0);
-});
-test("the image replacer matches localized names by word and prefers the most specific entry", (t) => {
-  const previous = globalThis.game;
-  const translations = {
-    "chat-portrait.labels.check": "check",
-    "chat-portrait.labels.ability": "ability",
-    "chat-portrait.labels.skill": "skill",
-    "chat-portrait.labels.checkEN": "check",
-    "chat-portrait.labels.abilityEN": "ability",
-    "chat-portrait.labels.skillEN": "skill",
-    "DND5E.AbilityStr": "Strength",
-    "DND5E.SkillAth": "Athletics",
-    "DND5E.DAMAGE.Type.Fire": "Fire",
-    "DND5E.DAMAGE.Type.Slashing": "Slashing",
-    "DND5E.DAMAGE.Type.Acid": "Acid",
-  };
-  globalThis.game = {
-    system: { id: "dnd5e" },
-    i18n: { lang: "en", localize: (key) => translations[key] ?? key },
-  };
-  t.after(() => {
-    if (previous === undefined) delete globalThis.game;
-    else globalThis.game = previous;
-  });
-
-  const iconizer = [
-    { name: "DND5E.AbilityStr", icon: "strength.svg" },
-    { name: "DND5E.SkillAth", icon: "athletics.svg" },
-  ];
-  // The check keyword and the case of the message text never prevent the match.
-  assert.equal(ImageReplacer.resolve({ iconizer, name: "Athletics Check" }).iconMainReplacer, "athletics.svg");
-  assert.equal(ImageReplacer.resolve({ iconizer, name: "STRENGTH" }).iconMainReplacer, "strength.svg");
-  assert.equal(ImageReplacer.resolve({ iconizer, name: "Athletics" }).iconMainReplacer, "athletics.svg");
-  assert.equal(ImageReplacer.resolve({ iconizer, name: "Longsword" }).iconMainReplacer, "");
-
-  // A word inside a longer word is not a match.
-  const damageType = [
-    { name: "DND5E.DAMAGE.Type.Acid", icon: "acid.svg" },
-    { name: "DND5E.DAMAGE.Type.Fire", icon: "fire.svg" },
-  ];
-  assert.deepEqual(ImageReplacer.resolve({ damageType, name: "Acidity" }).iconsDamageType, []);
-
-  // The icons follow the order of the text and are never duplicated.
-  const resolved = ImageReplacer.resolve({
-    damageType: [
-      { name: "DND5E.DAMAGE.Type.Fire", icon: "fire.svg" },
-      { name: "DND5E.DAMAGE.Type.Slashing", icon: "slashing.svg" },
-    ],
-    name: "Longsword",
-    content: "1d8 + 3 Slashing plus 1d6 Fire, and again Fire",
-  });
-  assert.deepEqual(resolved.iconsDamageType, ["slashing.svg", "fire.svg"]);
-
-  // The most specific entry wins over the generic one and the mapping is cached per array.
-  const specific = [
-    { name: "DND5E.AbilityStr", icon: "strength.svg" },
-    { name: "DND5E.SkillAth", icon: "athletics.svg" },
-  ];
-  assert.equal(ImageReplacer.index(specific), ImageReplacer.index(specific));
-  assert.equal(ImageReplacer.resolve({ iconizer: specific, name: "Athletics" }).iconMainReplacer, "athletics.svg");
-
-  // Entries without an icon, and mappings saved by a macro as a serialized array, are supported.
-  assert.deepEqual(
-    ImageReplacer.resolve({ weaponProperties: [{ name: "DND5E.ITEM.Property.Heavy", icon: "" }], content: "Heavy" })
-      .iconsWeaponProperties,
-    [],
-  );
-  assert.deepEqual(
-    ImageReplacer.resolve({
-      damageType: JSON.stringify([{ name: "DND5E.DAMAGE.Type.Fire", icon: "fire.svg" }]),
-      content: "Fire",
-    }).iconsDamageType,
-    ["fire.svg"],
-  );
-
-  // A different language rebuilds the index with the new localized names.
-  translations["DND5E.SkillAth"] = "Atletica";
-  globalThis.game.i18n.lang = "it";
-  assert.equal(ImageReplacer.resolve({ iconizer, name: "Atletica" }).iconMainReplacer, "athletics.svg");
-  assert.equal(ImageReplacer.resolve({ iconizer, name: "Athletics" }).iconMainReplacer, "");
 });

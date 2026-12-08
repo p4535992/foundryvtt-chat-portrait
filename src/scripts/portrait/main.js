@@ -161,33 +161,5 @@ export async function readyHooks() {
         textbox.val(value);
         $(this).replaceWith(textbox);
       });
-    const nameCustomStylingMessageImage = `${CONSTANTS.MODULE_ID}.customStylingMessageImage`;
-    $(`input[name="${nameCustomStylingMessageImage}"]`, html)
-      .attr(
-        "placeholder",
-        `.chat-portrait-image-size-name-dnd5e .chat-portrait-system-dnd5e {
-			display: flex;
-			margin: auto;
-		}
-		`,
-      )
-      .attr("id", nameCustomStylingMessageImage)
-      .each(function () {
-        const style = $(this).attr("style");
-        const name = $(this).attr("name");
-        const id = $(this).attr("id");
-        const datadtype = $(this).attr("data-dtype");
-        const value = $(this).attr("value");
-        const placeholder = $(this).attr("placeholder");
-        const textbox = $(document.createElement("textarea"))
-          .attr("style", style)
-          .attr("name", name)
-          .attr("id", id)
-          .attr("data-dtype", datadtype)
-          .attr("value", value)
-          .attr("placeholder", placeholder);
-        textbox.val(value);
-        $(this).replaceWith(textbox);
-      });
   });
 }

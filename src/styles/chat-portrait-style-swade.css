@@ -22,12 +22,6 @@
     display: flex;
 }
 
-.chat-portrait-image-size-name-swade {
-    height: auto;
-    display: flex;
-    margin-right: 5px;
-}
-
 .chat-portrait-indicator-swade {
     display: inline-block;
     margin: 0 3px 0 0;

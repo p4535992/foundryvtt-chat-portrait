@@ -25,14 +25,6 @@
     "flavor-next-to-portrait": "Zeige den Chat-Flavour-Text neben dem Portrait",
     "force-name-search-s": "Erzwinge Namenssuche",
     "force-name-search-l": "Wenn kein Aktor in der Chat-Nachricht enthalten ist, dann suche nach einem Aktor dessen Name dem Namen des Sprechers der Nachricht entspricht. Diese Option wird für das Theatre Insert Modul benötigt.",
-    "labels": {
-      "check": "überprüfen",
-      "ability": "Fähigkeit",
-      "skill": "Können",
-      "checkEN": "check",
-      "abilityEN": "ability",
-      "skillEN": "skill"
-    },
     "portrait-size-item-s": "Porträt Größe anderer Bilder (px)",
     "portrait-size-item-l": "Konfiguriere die Porträt Bildgröße aller anderen Bilder in einer Chat Nachricht (außer des Porträts selber). Standard = 36px",
     "noTokenFound": "Keine Spielfigur gefunden.",

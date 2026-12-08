@@ -23,14 +23,6 @@
     "flavor-next-to-portrait": "Mostrar texto estilo chat junto al retrato",
     "force-name-search-s": "Forzar la busqueda por nombre",
     "force-name-search-l": "Si no se encuentra ningún actor que coincida con los datos del mensaje de chat, busca el actor cuyo nombre se corresponda con el apodo de quien ha hablado. Esta opción es necesaria para la compatibilidad con el módulo Theatre Insert.",
-    "labels": {
-      "check": "controlar",
-      "ability": "capacidad",
-      "skill": "habilidad",
-      "checkEN": "controlar",
-      "abilityEN": "Capacidad",
-      "skillEN": "Habilidad"
-    },
     "noTokenFound": "No se encontró un ícono.",
     "noSceneFound": "No se encontró una escena.",
     "notInSight": "{name} no se ve en ningún lado.",
@@ -191,14 +183,6 @@
         "name": "Mostrar etiqueta textual, pero al lado del nombre en lugar de la marca de tiempo",
         "hint": "Esta configuración solo tiene sentido con 'Agregar una etiqueta de texto a los mensajes de chat' habilitado, anulará la posición de la etiqueta y se colocará junto al nombre en lugar de la marca de tiempo del chat"
       },
-      "useImageReplacer": {
-        "name": "Usar la función de Reemplazo de Imagen",
-        "hint": "A algunas personas no les gustan las imágenes del Reemplazo de imágenes, ahora puede desactivar esta función"
-      },
-      "useImageReplacerDamageType": {
-        "name": "Utilice el Reemplazo de imagen para la función tipo Daño",
-        "hint": "A algunas personas no les gustan las imágenes del Reemplazo de imágenes para el tipo Daño, ahora puede desactivar esta función"
-      },
       "applyOnCombatTracker": {
         "name": "Aplicar el retrato del chat al registro de combate",
         "hint": "Aplicar la recuperación de la imagen del registro de combate. Nota: si eres un GM y el combatiente no es propiedad de un jugador, 'Usar imagen de ficha' está habilitado de todos modos"
@@ -214,10 +198,6 @@
       "doNotUseTokenImageWithSpecificType": {
         "name": "No usar imagen de Ficha con los siguientes actores (ej. personajes jugadores, no jugadores, etc. separado por personaje',')",
         "hint": "Recordad que el tipo de actor distingue mayúsculas y minúsculas. Tiene sentido solo si la configuración 'Usar Imagen de Ficha' está seleccionada"
-      },
-      "customStylingMessageImage": {
-        "name": "Configurar estilo personalizado adicional en la imagen antes del mensaje de chat",
-        "hint": "Configurar estilo personalizado adicional en la imagen antes del mensaje de chat usando lenguaje CSS (tenga en cuenta que anula cualquier otra propiedad anterior)"
       },
       "disablePortraitForAliasGmMessage": {
         "name": "Deshabilite el retrato de chat si el alias del mensaje de chat es de un GM",

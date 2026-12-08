@@ -222,10 +222,6 @@
         "name": "Setup additional custom styling on the text chat message",
         "hint": "Setup additional custom styling on the text chat message with CSS language (note override any other prior property)"
       },
-      "customStylingMessageImage": {
-        "name": "Setup additional custom styling on the image prepend the text chat message",
-        "hint": "Setup additional custom styling on the image prepend the text chat message chat message with CSS language (note override any other prior property)"
-      },
       "displayMessageTag": {
         "name": "Adds a textual tag to chat messages",
         "hint": "Adds a textual tag to chat messages to easily identify whether the message is a whisper, blind roll, or self roll next to the timestamp"
@@ -233,14 +229,6 @@
       "displayMessageTagNextToName": {
         "name": "Show textual tag, but next to name instead the timestamp",
         "hint": "This settings make sense only with 'Adds a textual tag to chat messages' enabled, it till override the position of the tag and it will put next to the name instead to the timestamp of the chat"
-      },
-      "useImageReplacer": {
-        "name": "Use Image Replacer feature",
-        "hint": "Some people do not like images from the Image Replacer now you can disable this function"
-      },
-      "useImageReplacerDamageType": {
-        "name": "Use Image Replacer for Damage Type feature",
-        "hint": "Some people do not like images from the Image Replacer for Damage Type now you can disable this function"
       },
       "applyOnCombatTracker": {
         "name": "Apply chat portrait on combat tracker",
@@ -299,14 +287,6 @@
         "content": "This system was previously not supported, but in an recent update it was added as a supported system!<br><br>Do you want to load this system's default Item Pile settings?",
         "confirm": "Apply System Defaults"
       }
-    },
-    "labels": {
-      "check": "check",
-      "ability": "ability",
-      "skill": "skill",
-      "checkEN": "check",
-      "abilityEN": "ability",
-      "skillEN": "skill"
     },
     "unlocked": "Nothing is preventing you from speaking as this character.",
     "locked": "{module} has locked you to this speaker.",

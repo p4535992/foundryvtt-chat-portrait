@@ -6,19 +6,19 @@ folder collects the per-system behaviour, with screenshots of the rendered resul
 
 ## Contents
 
-| Page                                                       | What it covers                                                                              |
-| ---------------------------------------------------------- | ------------------------------------------------------------------------------------------- |
-| [Game systems](systems/README.md)                          | How the module adapts to a system, the shared matching rules and the status of every system |
-| [dnd5e](systems/dnd5e/README.md)                           | D&D 5e: attack cards, ability check, skill check, saving throw                              |
-| [pf2e](systems/pf2e/README.md)                             | Pathfinder Second Edition: melee strike, skill check, saving throw, perception              |
-| [a5e](systems/a5e/README.md)                               | Adventurer's Guide to A5E: the largest image replacer mapping                               |
-| [swade](systems/swade/README.md)                           | Savage Worlds Adventure Edition                                                             |
-| [deltagreen](systems/deltagreen/README.md)                 | Delta Green                                                                                 |
-| [fallout](systems/fallout/README.md)                       | Fallout                                                                                     |
-| [cyberpunk-red-core](systems/cyberpunk-red-core/README.md) | Cyberpunk RED                                                                               |
-| [generic](systems/generic/README.md)                       | The fallback used by every system without a dedicated configuration                         |
-| [API reference](api/api.md)                                | The public macro API, the readiness helpers and the integration hooks                       |
-| [Images](images/)                                          | The images referenced by the README and by the legacy wiki pages                            |
+| Page                                                       | What it covers                                                                 |
+| ---------------------------------------------------------- | ------------------------------------------------------------------------------ |
+| [Game systems](systems/README.md)                          | How the module adapts to a system and the status of every system               |
+| [dnd5e](systems/dnd5e/README.md)                           | D&D 5e: attack card, ability check, skill check, saving throw                  |
+| [pf2e](systems/pf2e/README.md)                             | Pathfinder Second Edition: melee strike, skill check, saving throw, perception |
+| [a5e](systems/a5e/README.md)                               | Adventurer's Guide to A5E                                                      |
+| [swade](systems/swade/README.md)                           | Savage Worlds Adventure Edition                                                |
+| [deltagreen](systems/deltagreen/README.md)                 | Delta Green                                                                    |
+| [fallout](systems/fallout/README.md)                       | Fallout                                                                        |
+| [cyberpunk-red-core](systems/cyberpunk-red-core/README.md) | Cyberpunk RED                                                                  |
+| [generic](systems/generic/README.md)                       | The fallback used by every system without a dedicated stylesheet               |
+| [API reference](api/api.md)                                | The public macro API, the readiness helpers and the integration hooks          |
+| [Images](images/)                                          | The images referenced by the README and by the legacy wiki pages               |
 
 ## Verification baseline
 
@@ -32,7 +32,7 @@ The screenshots of the system pages were captured in the local test lab with:
 | Chat Portrait            | 14.0.0  |
 
 A page without screenshots states the version of the system it was written for and marks the result as not
-verified: the mapping and the stylesheet are read from the source, but no rendering confirms them.
+verified: the stylesheet is read from the source, but no rendering confirms it.
 
 ## Reporting a wrong result
 

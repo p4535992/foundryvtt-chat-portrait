@@ -134,25 +134,9 @@
       "displayMessageTag": {
         "name": "채팅 메시지에 텍스트 태그 추가",
         "hint": "채팅 메시지에 텍스트 태그를 추가하여 속삭임, 블라인드 롤, 셀프 롤을 식별할 수 있게 합니다."
-      },
-      "useImageReplacer": {
-        "name": "이미지 대체 기능 활성화",
-        "hint": "일부 유저들이 이미지 대체기에서 대체한 이미지를 좋아하지 않을 수 있기 때문에 이 기능을 비활성화 할 수 있습니다."
-      },
-      "useImageReplacerDamageType": {
-        "name": "피에 유형에 따라 이미지 대체 기능 사용",
-        "hint": "일부 유저들이 피해 유형에 따른 이미지 대체기에서 대체한 이미지를 좋아하지 않을 수 있기 때문에 이 기능을 비활성화 할 수 있습니다."
       }
     },
     "from": "From",
-    "whisper": "속삭임",
-    "labels": {
-      "check": "확인하다",
-      "ability": "능력",
-      "skill": "기술",
-      "checkEN": "check",
-      "abilityEN": "ability",
-      "skillEN": "skill"
-    }
+    "whisper": "속삭임"
   }
 }

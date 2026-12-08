@@ -8,10 +8,9 @@
 /*
  * Hide the avatar that the game system draws in the message header, so the portrait added by
  * this module stays the only image next to the sender name. The class is added by the module
- * when the "Hide the portrait drawn by the game system" setting is enabled. The icon resolved by
- * the image replacer is kept, because the module prepends it to the flavor text of the header.
+ * when the "Hide the portrait drawn by the game system" setting is enabled.
  */
-.chat-portrait-hide-system-portrait .message-header img:not([class*="chat-portrait-message-portrait"]):not([class*="chat-portrait-image-size-name"]),
+.chat-portrait-hide-system-portrait .message-header img:not([class*="chat-portrait-message-portrait"]),
 .chat-portrait-hide-system-portrait .message-header .avatar {
     display: none;
 }
@@ -88,12 +87,6 @@
 .chat-portrait-text-size-name-fallout {
     /* display: flex; apply suggestion https://github.com/p4535992/foundryvtt-chat-portrait/issues/44 */
     margin: auto;
-}
-
-.chat-portrait-image-size-name-fallout {
-    /* display: flex;
-  margin: auto; */
-    margin-right: 5px;
 }
 
 .chat-portrait-indicator-fallout {

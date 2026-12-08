@@ -1,12 +1,9 @@
 import { ChatLink } from "./chat-link.js";
 import { SettingsForm } from "./settings-form.js";
-import { ImageReplacer } from "./image-replacer.js";
 import CONSTANTS from "./constants.js";
 import { moduleApi as API } from "../api.js";
 import { i18n } from "./lib/i18n.js";
 import { logger } from "../logger.js";
-
-/** @import { ImageReplacerData } from "./chat-portrait-models.js" */
 
 /**
  * Main class wrapper for all of our features.
@@ -338,32 +335,10 @@ export class ChatPortrait {
     imgPath = ChatPortrait.loadImagePathForChatMessage(speaker);
     const chatPortraitCustomData = {
       customIconPortraitImage: imgPath,
-      customImageReplacer: {},
-      customImageReplacerData: API.imageReplacerIconizer,
     };
     Hooks.call("ChatPortraitReplaceData", chatPortraitCustomData, chatMessage);
     if (chatPortraitCustomData.customIconPortraitImage) {
       imgPath = chatPortraitCustomData.customIconPortraitImage;
-    }
-    // ty to Mejari for the contribute
-    let imageReplacerToUse = [];
-    if (
-      !!chatPortraitCustomData.customImageReplacerData &&
-      typeof chatPortraitCustomData.customImageReplacerData === "object"
-    ) {
-      imageReplacerToUse = chatPortraitCustomData.customImageReplacerData;
-    } else if (
-      chatPortraitCustomData.customImageReplacer &&
-      !!chatPortraitCustomData.customImageReplacer &&
-      typeof chatPortraitCustomData.customImageReplacer === "object"
-    ) {
-      const imageReplacerToUseOLD = chatPortraitCustomData.customImageReplacer;
-      for (const key in imageReplacerToUseOLD) {
-        imageReplacerToUse.push({
-          name: key,
-          icon: imageReplacerToUseOLD[key],
-        });
-      }
     }
     return ChatPortrait.generatePortraitImageElement(imgPath, gameSystemId).then((imgElement) => {
       // Very very rare use case ????
@@ -404,31 +379,6 @@ export class ChatPortrait {
         return html;
       }
       const messageData = messageDataBase.message;
-      // GOD HELP ME: Use case where we not must prepend the image or imagReplacer
-      // PATCH
-      const isRollTable = messageData.flags?.core?.RollTable ? true : false;
-      let messageHtmlContent;
-      try {
-        const template = document.createElement("template");
-        template.innerHTML = messageData.content ?? "";
-        messageHtmlContent = template.content.firstElementChild;
-      } catch {
-        messageHtmlContent = undefined;
-      }
-      // PATCH CUB - Enhanced Cconditions
-      const isEnhancedConditionsCUB = messageHtmlContent
-        ? messageHtmlContent.classList.contains("enhanced-conditions")
-        : false;
-      // PATCH MIDIQOL - SAVE DISPLAY
-      const isMidiDisplaySave = messageHtmlContent
-        ? !!messageHtmlContent.querySelector(".midi-qol-saves-display")
-        : false;
-      // PATCH STARWARSFFG SYSTEM - DICE ROLL
-      const isStarwarsffgDiceRoll = messageHtmlContent
-        ? messageHtmlContent.classList.contains("starwarsffg") && messageHtmlContent.classList.contains("dice-roll")
-        : false;
-      const doNotPrependImage = isRollTable || isEnhancedConditionsCUB || isMidiDisplaySave || isStarwarsffgDiceRoll;
-      const doNotImageReplacer = isMidiDisplaySave;
       if (doNotPrintPortrait) {
         imgElement.style.display = "none";
       } else if (ChatPortrait.settings.hideSystemPortrait) {
@@ -474,57 +424,16 @@ export class ChatPortrait {
           }
         }
       }
-      // Check for Ability/Skills/Tools/Saving Throw for avoid the double portrait
+      // Ability, skill, tool and saving throw cards draw their own label: keep the name readable
+      // and let the portrait stay the only image of the message.
       if (elementItemNameList.length > 0) {
         for (let i = 0; i < elementItemNameList.length; i++) {
           const elementItemName = elementItemNameList[i];
-          if (elementItemName) {
-            if (!elementItemName.classList.contains(`chat-portrait-text-size-name-${gameSystemId}`)) {
-              elementItemName.classList.add(`chat-portrait-text-size-name-${gameSystemId}`);
-            }
-            let value = "";
-            let images = { iconMainReplacer: "", iconsDamageType: [] };
-            if (ChatPortrait.useImageReplacer()) {
-              images = ChatPortrait.getImagesReplacerAsset(
-                imageReplacerToUse,
-                elementItemName.innerText,
-                elementItemContentList[i],
-              );
-              if (images && images.iconMainReplacer) {
-                value = images.iconMainReplacer;
-              }
-            }
-            if (value) {
-              const elementItemImage = elementItemImageList.length > 0 ? elementItemImageList[i] : undefined;
-              if (elementItemImageList.length > 0 && !elementItemImage) {
-                continue;
-              }
-              ChatPortrait.applyImageReplacer({
-                targetElement: elementItemName,
-                itemImage: elementItemImage,
-                images,
-                gameSystemId,
-                doNotImageReplacer,
-                doNotPrependImage,
-                messageContent,
-              });
-            } else {
-              const elementItemImage =
-                elementItemImageList.length > 0 ? elementItemImageList[i] : document.createElement("img");
-              if (!elementItemImage) {
-                continue;
-              }
-              ChatPortrait.restoreItemImage(elementItemImage, messageHtmlContent, doNotImageReplacer);
-              ChatPortrait.applyImageReplacer({
-                targetElement: elementItemName,
-                itemImage: elementItemImage,
-                images,
-                gameSystemId,
-                doNotImageReplacer,
-                doNotPrependImage,
-                messageContent,
-              });
-            }
+          if (!elementItemName) {
+            continue;
+          }
+          if (!elementItemName.classList.contains(`chat-portrait-text-size-name-${gameSystemId}`)) {
+            elementItemName.classList.add(`chat-portrait-text-size-name-${gameSystemId}`);
           }
         }
       } else {
@@ -532,36 +441,6 @@ export class ChatPortrait {
           const elementItemText = elementItemTextList[i];
           if (!elementItemText.classList.contains(`chat-portrait-text-size-name-${gameSystemId}`)) {
             elementItemText.classList.add(`chat-portrait-text-size-name-${gameSystemId}`);
-          }
-          let value = "";
-          let images = { iconMainReplacer: "", iconsDamageType: [] };
-          if (ChatPortrait.useImageReplacer()) {
-            images = ChatPortrait.getImagesReplacerAsset(
-              imageReplacerToUse,
-              elementItemText.innerText,
-              elementItemContentList[i],
-            );
-            if (images && images.iconMainReplacer) {
-              value = images.iconMainReplacer;
-            }
-          }
-          if (value) {
-            const elementItemImage = elementItemImageList.length > 0 ? elementItemImageList[i] : undefined;
-            if (elementItemImageList.length > 0 && !elementItemImage) {
-              continue;
-            }
-            ChatPortrait.applyImageReplacer({
-              targetElement: elementItemText,
-              itemImage: elementItemImage,
-              images,
-              gameSystemId,
-              doNotImageReplacer,
-              doNotPrependImage,
-              messageContent,
-            });
-          } else {
-            // Issue #52: without a replacer image the content images must stay where the system
-            // put them, otherwise a message that draws its own cards loses its layout and size.
           }
         }
       }
@@ -869,7 +748,7 @@ export class ChatPortrait {
     }
   }
   /**
-   * Apply the configured custom CSS text and image styling to the decorated elements of a message.
+   * Apply the configured custom CSS text styling to the decorated text elements of a message.
    * @param {HTMLElement} html The rendered chat message element.
    * @param {string} gameSystemId The active game system identifier.
    * @returns {void}
@@ -881,15 +760,6 @@ export class ChatPortrait {
       if (elementItemText) {
         if (ChatPortrait.settings.customStylingMessageText) {
           elementItemText.style.cssText = ChatPortrait.settings.customStylingMessageText;
-        }
-      }
-    }
-    const elementItemImageList = html.querySelectorAll(`.chat-portrait-image-size-name-${gameSystemId}`);
-    for (let i = 0; i < elementItemImageList.length; i++) {
-      const elementItemImage = elementItemImageList[i];
-      if (elementItemImage) {
-        if (ChatPortrait.settings.customStylingMessageImage) {
-          elementItemImage.style.cssText = ChatPortrait.settings.customStylingMessageImage;
         }
       }
     }
@@ -962,10 +832,7 @@ export class ChatPortrait {
       displaySettingROLL: SettingsForm.getDisplaySettingROLL(),
       displaySettingWhisperToOther: SettingsForm.getDisplaySettingWhisperToOther(),
       customStylingMessageText: SettingsForm.getCustomStylingMessageText(),
-      customStylingMessageImage: SettingsForm.getCustomStylingMessageImage(),
       displayMessageTag: SettingsForm.getDisplayMessageTag(),
-      useImageReplacer: SettingsForm.getUseImageReplacer(),
-      useImageReplacerDamageType: SettingsForm.getUseImageReplacerDamageType(),
       applyOnCombatTracker: SettingsForm.getApplyOnCombatTracker(),
       disablePortraitForAliasGmMessage: SettingsForm.getDisablePortraitForAliasGmMessage(),
       setUpPortraitForAliasGmMessage: SettingsForm.getSetUpPortraitForAliasGmMessage(),
@@ -1002,136 +869,6 @@ export class ChatPortrait {
     }
 
     return actor;
-  }
-  /**
-   * Resolve the image replacer assets (main icon and damage type icons) matching a message content.
-   * @param {object[]} imageReplacer The configured image replacer entries.
-   * @param {string} innerText The text of the item name element.
-   * @param {HTMLElement} elementItemContent The message content element used for text matching.
-   * @returns {ImageReplacerData} The resolved icons.
-   */
-  static getImagesReplacerAsset(imageReplacer, innerText, elementItemContent) {
-    const useIcons = !!ChatPortrait.settings.useImageReplacerDamageType;
-    return ImageReplacer.resolve({
-      iconizer: imageReplacer,
-      damageType: API.imageReplacerDamageType,
-      weaponProperties: API.imageReplacerWeaponProperties,
-      name: innerText,
-      content: elementItemContent?.innerText ?? "",
-      includeDamageType: useIcons,
-      includeWeaponProperties: useIcons,
-    });
-  }
-  /**
-   * Render the damage type and weapon property icons of a resolved entry.
-   * @param {HTMLElement} targetElement The element the icons follow.
-   * @param {string[]} icons The icon paths to render.
-   * @param {string} gameSystemId The active game system identifier.
-   * @returns {void}
-   */
-  static appendIconRow(targetElement, icons, gameSystemId) {
-    const list = (icons ?? []).filter((icon) => typeof icon === "string" && icon.length > 0);
-    if (!list.length || !targetElement?.parentNode) {
-      return;
-    }
-    const container = document.createElement("div");
-    container.classList.add("chat-portrait-icon-row", `chat-portrait-icon-row-${gameSystemId}`);
-    const size = ChatPortrait.settings.portraitSizeItem;
-    for (const icon of list) {
-      const element = document.createElement("img");
-      element.classList.add("chat-portrait-icon", `chat-portrait-message-portrait-${gameSystemId}`);
-      element.src = icon;
-      element.alt = "";
-      if (size && size > 0) {
-        element.width = size;
-        element.height = size;
-      }
-      container.appendChild(element);
-    }
-    targetElement.parentNode.insertBefore(container, targetElement.nextSibling);
-  }
-  /**
-   * Restore the item image of a message without a replacer icon (merchant sheet patch).
-   * @param {HTMLImageElement} elementItemImage The image element of the message entry.
-   * @param {HTMLElement} messageHtmlContent The parsed message content.
-   * @param {boolean} [doNotImageReplacer] True when the image replacer must leave the entry untouched.
-   * @returns {void}
-   */
-  static restoreItemImage(elementItemImage, messageHtmlContent, doNotImageReplacer = false) {
-    if (doNotImageReplacer) {
-      return;
-    }
-    if (elementItemImage.src && !elementItemImage.src.includes(CONSTANTS.DEF_TOKEN_IMG_NAME)) {
-      return;
-    }
-    elementItemImage.src = "";
-    const itemName = messageHtmlContent?.querySelector(".item-name")?.textContent ?? "";
-    if (!itemName) {
-      return;
-    }
-    const actorIdMerchant = messageHtmlContent.getAttribute("data-actor-id");
-    const item = actorIdMerchant
-      ? game.actors?.get(actorIdMerchant)?.items?.find((myItem) => myItem.name === itemName)
-      : game.items?.find((myItem) => myItem.name === itemName);
-    if (item?.img) {
-      elementItemImage.src = item.img;
-    }
-    if (!elementItemImage.src || elementItemImage.src.includes(CONSTANTS.DEF_TOKEN_IMG_NAME)) {
-      elementItemImage.src = "";
-    }
-  }
-  /**
-   * Apply the image replacer icons to one message entry.
-   * @param {{targetElement: HTMLElement, itemImage?: HTMLImageElement, images: ImageReplacerData, gameSystemId: string, doNotImageReplacer?: boolean, doNotPrependImage?: boolean, messageContent?: HTMLElement}} options
-   * @returns {void}
-   */
-  static applyImageReplacer({
-    targetElement,
-    itemImage,
-    images,
-    gameSystemId,
-    doNotImageReplacer = false,
-    doNotPrependImage = false,
-    messageContent,
-  }) {
-    if (!targetElement || !images) {
-      return;
-    }
-    const size = ChatPortrait.settings.portraitSizeItem;
-    const image = itemImage ?? document.createElement("img");
-    if (size && size > 0) {
-      image.width = size;
-      image.height = size;
-    }
-    if (images.iconMainReplacer && !doNotImageReplacer) {
-      image.src = images.iconMainReplacer;
-    }
-    image.classList.remove(`chat-portrait-message-portrait-${gameSystemId}`);
-    // PATCH FOR MONK JOURNAL https://github.com/p4535992/foundryvtt-chat-portrait/issues/16
-    // PATCH FOR PF2E DAMAGE https://github.com/p4535992/foundryvtt-chat-portrait/issues/15
-    const canPrepend =
-      !doNotImageReplacer &&
-      !doNotPrependImage &&
-      !image.src.endsWith("/game") &&
-      !image.classList.contains("chat-actor-icon") &&
-      !(game.system.id === "pf2e" && messageContent?.querySelectorAll(".damage-application")?.length > 0);
-    if (canPrepend) {
-      image.classList.add(`chat-portrait-image-size-name-${gameSystemId}`);
-      targetElement.prepend(image);
-    }
-    ChatPortrait.appendIconRow(
-      targetElement,
-      [...(images.iconsDamageType ?? []), ...(images.iconsWeaponProperties ?? [])],
-      gameSystemId,
-    );
-  }
-
-  /**
-   * Whether the image replacer feature is enabled for the current message.
-   * @returns {boolean} True when the image replacer must be applied.
-   */
-  static useImageReplacer() {
-    return !!ChatPortrait.settings.useImageReplacer;
   }
   /**
    * Inject the blind/self/private/whisper indicator tag into the message header.

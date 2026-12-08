@@ -18,7 +18,7 @@
 
 ## Summary
 
-Chat Portrait enhances Foundry VTT chat messages with recognizable portraits, customizable speaker names and visual styling, making it easier to distinguish characters, players and GMs during gameplay. It provides configurable portrait sources, message appearance, optional combat tracker enhancements and system-specific image replacements.
+Chat Portrait enhances Foundry VTT chat messages with recognizable portraits, customizable speaker names and visual styling, making it easier to distinguish characters, players and GMs during gameplay. It provides configurable portrait sources, message appearance, optional combat tracker enhancements and system-specific styles.
 
 This module builds on the original [Chat Portrait by ShoyuVanilla](https://github.com/ShoyuVanilla/FoundryVTT-Chat-Portrait).
 
@@ -32,9 +32,8 @@ This module builds on the original [Chat Portrait by ShoyuVanilla](https://githu
 - **Roll visibility indicators:** Identify whispers, blind rolls and self rolls with textual tags.
 - **Token navigation:** Double-click a portrait or token name to pan to its token on the current scene.
 - **Combat tracker portraits:** Optionally apply portrait selection to combatants.
-- **Image replacer:** Use system-specific icons for rolls, damage types and other supported mappings.
 - **Speaking As:** Optional embedded speaker selection and out-of-character controls.
-- **Multisystem customization:** Extend system-specific styles and image mappings, with custom CSS options.
+- **Multisystem customization:** Extend system-specific styles with custom CSS options.
 - **Developer integrations:** Access the public macro API, native socket queries and documented integration hooks.
 
 For detailed options and system-specific limitations, see [Features/Settings](https://github.com/p4535992/foundryvtt-chat-portrait/blob/master/README.md#featuressettings).
@@ -46,19 +45,19 @@ For the complete and most up-to-date guide, see the [official README on GitHub](
 The [wiki](wiki/README.md) documents the behaviour of each supported game system, with screenshots of the
 rendered chat messages:
 
-| System | Documentation |
-| --- | --- |
-| dnd5e | [wiki/systems/dnd5e](wiki/systems/dnd5e/README.md) |
-| pf2e | [wiki/systems/pf2e](wiki/systems/pf2e/README.md) |
-| a5e | [wiki/systems/a5e](wiki/systems/a5e/README.md) |
-| swade | [wiki/systems/swade](wiki/systems/swade/README.md) |
-| deltagreen | [wiki/systems/deltagreen](wiki/systems/deltagreen/README.md) |
-| fallout | [wiki/systems/fallout](wiki/systems/fallout/README.md) |
+| System             | Documentation                                                                |
+| ------------------ | ---------------------------------------------------------------------------- |
+| dnd5e              | [wiki/systems/dnd5e](wiki/systems/dnd5e/README.md)                           |
+| pf2e               | [wiki/systems/pf2e](wiki/systems/pf2e/README.md)                             |
+| a5e                | [wiki/systems/a5e](wiki/systems/a5e/README.md)                               |
+| swade              | [wiki/systems/swade](wiki/systems/swade/README.md)                           |
+| deltagreen         | [wiki/systems/deltagreen](wiki/systems/deltagreen/README.md)                 |
+| fallout            | [wiki/systems/fallout](wiki/systems/fallout/README.md)                       |
 | cyberpunk-red-core | [wiki/systems/cyberpunk-red-core](wiki/systems/cyberpunk-red-core/README.md) |
-| generic | [wiki/systems/generic](wiki/systems/generic/README.md) |
+| generic            | [wiki/systems/generic](wiki/systems/generic/README.md)                       |
 
-The [game systems overview](wiki/systems/README.md) explains how the module resolves the configuration of the
-active system, how the image replacer matches a label and which systems are verified with screenshots.
+The [game systems overview](wiki/systems/README.md) explains how the module resolves the stylesheet of the
+active system and which systems are verified with screenshots.
 
 ## API
 
@@ -94,18 +93,17 @@ No module is required: Chat Portrait runs on Foundry VTT 14 alone.
 
 ## How help to make the Integration multisystem for my system ?
 
-Since version 0.7.0, the module has been rewritten to allow for each system to have a css file to define the style and a description file of the mapping for the "ImageReplacer" feature.
+Since version 0.7.0, the module has been rewritten to allow for each system to have a css file to define the style.
 
 Now the community can "come" to me a little, testing the css on their browser and help me understand which combination is the best, i file css si trovano nella directory degli [styles](https://github.com/p4535992/foundryvtt-chat-portrait/blob/master/src/styles), here a example for the [dnd5e system](https://github.com/p4535992/foundryvtt-chat-portrait/blob/master/src/styles/chat-portrait-style-dnd5e.css)
 
 So the steps to follow to create or update a system are:
 
 1) Creation or update of the style file in the [styles](https://github.com/p4535992/foundryvtt-chat-portrait/blob/master/src/styles) directory the file must respect the `chat-portrait-style-XXX.css` nomenclature where XXX is the system id e.g. "dnd5e". The rules shared by every system live in [chat-portrait-core.css](https://github.com/p4535992/foundryvtt-chat-portrait/blob/master/src/styles/chat-portrait-core.css) and match the `-XXX` class suffix, so a system sheet only overrides what is really system-specific.
-2) Creation or update of the JavaScript file for the mapping of the "ImageReplacer" feature if you do not want to use this feature create the file as empty and I'll take care of integrating the version with the empty arrays. **In the minimal case** you just need to copy the contents of the file [generic.js](https://github.com/p4535992/foundryvtt-chat-portrait/blob/master/src/scripts/portrait/systems/generic.js) and insert the id of your system in the property "SYSTEM_ID" remember that you have to rename the file with the system id. Every entry holds the i18n key the system itself uses for the label (e.g. `DND5E.DAMAGE.Type.acid`) and an icon resolved through the `asset()` helper, which points at a file in `src/assets` (e.g. `acid.svg`).
-3) Insert the system if absent in the configuration file [systems.js](https://github.com/p4535992/foundryvtt-chat-portrait/blob/master/src/scripts/portrait/systems.js)
-4) Open a pr on contact me in some way, by open a issue ecc.
+2) Insert the system id if absent in the list [systems.js](https://github.com/p4535992/foundryvtt-chat-portrait/blob/master/src/scripts/portrait/systems.js)
+3) Open a pr on contact me in some way, by open a issue ecc.
 
-NOTE: You can use other modules like [Custom CSS](https://github.com/cswendrowski/FoundryVTT-Custom-CSS) for manage the css classes, the module help you by defining two css classes you can customize for the purpose of this module `chat-portrait-text-size-name` for the text chat message (_the 'Setup additional custom styling on the text chat message' setting_) and `chat-portrait-image-size-name` for the image prepend the text chat message (_the 'Setup additional custom styling on the image prepend the text chat message' setting_)
+NOTE: You can use other modules like [Custom CSS](https://github.com/cswendrowski/FoundryVTT-Custom-CSS) for manage the css classes, the module help you by defining a css class you can customize for the purpose of this module `chat-portrait-text-size-name` for the text chat message (_the 'Setup additional custom styling on the text chat message' setting_)
 
 The module will continue to allow the use of custom CSS if desired.
 
@@ -129,14 +127,7 @@ The module will continue to allow the use of custom CSS if desired.
 const chatPortraitCustomData = {
     // url or file string reference to the image portrait path
     customIconPortraitImage,
-    // [DEPRECATED use instead the 'customImageReplacerData'] Customize your own imageReplacer (Record<string,string>)
-    customImageReplacer,
-    // Customize your own imageReplacer ( array of {  name: string; icon: string;})
-    customImageReplacerData: imageReplacerData,
 }
-
-/// WARNING: internal data - do not use if possible
-// data schema is defined in: src/scripts/portrait/chat-portrait-models.js
 ```
 
 ### Example
@@ -161,14 +152,12 @@ Hooks.on('ChatPortraitEnabled', chatMessage, html, speakerInfo) => {
 
 ```
 
-Use your own code for give me a customized image reference to put on the portrait , if you want you can give me a specific image reference for the 'Image Replacer" feature.
+Use your own code for give me a customized image reference to put on the portrait.
 
 ```js
 
 const chatPortraitCustomData = {
   customIconPortraitImage: "http://myimageurl/test.png", // url or file string reference to the image portrait path
-  customImageReplacer: imageReplacer, // [DEPRECATED use instead the 'customImageReplacerData'] Customize your own imageReplacer (Record<string,string>)
-  customImageReplacerData: imageReplacerData, // Customize your own imageReplacer ( array of {  name: string; icon: string;})
 };
 
 Hooks.call('ChatPortraitReplaceData', chatPortraitCustomData, chatMessage);
@@ -202,12 +191,7 @@ Hooks.on('ChatPortraitReplaceData', (chatPortraitCustomData, chatMessage) => {
 Hooks.on('ChatPortraitReplaceData', (chatPortraitCustomData, chatMessage) => {
 	const speaker = ChatMessage.getSpeakerActor(chatMessage.data.speaker);
 	if('KW_WarfareUnitSheet' === speaker?.sheet?.constructor.name) {
-		chatPortraitCustomData.iconMainCustomReplacer = {
-			"KW_WARFARE.Power": "systems/dnd5e/icons/skills/yellow_08.jpg",
-			"KW_WARFARE.Attack": "systems/dnd5e/icons/skills/red_31.jpg",
-			"KW_WARFARE.Morale": "systems/dnd5e/icons/skills/yellow_17.jpg",
-			"KW_WARFARE.Command": "systems/dnd5e/icons/skills/ice_16.jpg"
-		};
+		chatPortraitCustomData.customIconPortraitImage = "systems/dnd5e/icons/skills/red_31.jpg";
 	}
 	return chatPortraitCustomData;
 });
@@ -302,7 +286,7 @@ any other system need some fed back from the community
 
 - **[CSS CUSTOM SETTING] Setup additional custom styling on the text chat message** : Setup additional custom styling on the text chat message with CSS language (note override any other prior property)
 
-NOTE: You can use other modules like [Custom CSS](https://github.com/cswendrowski/FoundryVTT-Custom-CSS) for manage the css classes, the module help you by defining two css classes you can customize for the purpose of this module `chat-portrait-text-size-name` for the text chat message (_the 'Setup additional custom styling on the text chat message' setting_) and `chat-portrait-image-size-name` for the image prepend the text chat message (_the 'Setup additional custom styling on the image prepend the text chat message' setting_)
+NOTE: You can use other modules like [Custom CSS](https://github.com/cswendrowski/FoundryVTT-Custom-CSS) for manage the css classes, the module help you by defining a css class you can customize for the purpose of this module `chat-portrait-text-size-name` for the text chat message (_the 'Setup additional custom styling on the text chat message' setting_)
 
 ##### Example of css piece of code for the dnd5e system to load on your world
 
@@ -313,29 +297,7 @@ NOTE: You can use other modules like [Custom CSS](https://github.com/cswendrowsk
 }
 ```
 
-- **[CSS CUSTOM SETTING] Setup additional custom styling on the image prepend the text chat message**: Setup additional custom styling on the image prepend the text chat message chat message with CSS language (note override any other prior property)
-
-NOTE: You can use other modules like [Custom CSS](https://github.com/cswendrowski/FoundryVTT-Custom-CSS) for manage the css classes, the module help you by defining two css classes you can customize for the purpose of this module `chat-portrait-text-size-name` for the text chat message (_the 'Setup additional custom styling on the text chat message' setting_) and `chat-portrait-image-size-name` for the image prepend the text chat message (_the 'Setup additional custom styling on the image prepend the text chat message' setting_)
-
-##### Example of css piece of code for the dnd5e system to load on your world
-
-```
-.chat-portrait-image-size-name-dnd5e .chat-portrait-system-dnd5e {
-  display: flex;
-  margin: auto;
-}
-```
-
 ![chat_portrait_feature](https://github.com/p4535992/foundryvtt-chat-portrait/raw/bb6a2131b180435ebd4a422261113e5664090936/wiki/images/chat_portrait_feature.png)
-
-- **Image Replacer**: This feature for avoid the double portrait when you roll Ability / Skills / Saving Throw / Tools, for now the support is limited to the following systems :
-
-  -  Dnd5e system
-  -  PF2
-
-The lookup compares whole words of the rendered label against the localized system names, ignores the trailing "check"/"ability"/"skill" noise words and keeps the most specific match, so "Strength Saving Throw" is not replaced by the plain "Strength" entry. If you want to add your own system it's very simple!!! you can just give to me a map of strings key=value of label and image, for a live example check out what i have done for d&d5e with the english language here a example for the dnd5e system [ImageReplacer for dnd5e](https://github.com/p4535992/foundryvtt-chat-portrait/blob/master/src/scripts/portrait/systems/dnd5e.js). It's ugly but it's simple to integrated.
-
-![replacer](https://github.com/p4535992/foundryvtt-chat-portrait/raw/bb6a2131b180435ebd4a422261113e5664090936/wiki/images/image_replacer_feature.png)
 
 - **Disable the chat portrait if the alias of the chat message is from a GM**: If enable every chat message done with a alias referenced to a GM will ot apply the chat portrait mechanism
 
@@ -346,22 +308,13 @@ The lookup compares whole words of the rendered label against the localized syst
 
 [ON DEVELOPING SO ANY SUGGESTION IS WELCOME]
 
-- **Image Replacer Damage Types**: Add some image for better identify the type of damage of the weapon, for now the support is limited to the following systems :
-
-  -  Dnd5e system
-  -  PF2
-
-The icons are appended in the order the damage types appear in the card, at most eight per message, and the dnd5e weapon properties stay without an icon until the module ships them. If you want to add your own system it's very simple!!! you can just give to me a map of strings key=value of label and image, for a live example check out what i have done for d&d5e with the english language here a example for the dnd5e system [ImageReplacer for dnd5e](https://github.com/p4535992/foundryvtt-chat-portrait/blob/master/src/scripts/portrait/systems/dnd5e.js). It's ugly but it's simple to integrated.
-
-![replacer_damage_types](https://github.com/p4535992/foundryvtt-chat-portrait/raw/bb6a2131b180435ebd4a422261113e5664090936/wiki/images/damage_types_feature.png)
-
 ## Development
 
 Chat Portrait targets Foundry VTT 14. The source version is 14.0.0. This migration is unreleased. It uses [Foundry VTT Module Template at fccac9c](https://github.com/p4535992/foundryvtt-module-template/tree/fccac9c79d5cc3ba3a327fb2afb4a1d79937a8ba).
 
 Use Node 24 (see `.nvmrc`) and run `npm ci`. Run `npm run check` for lint, formatting, generated declarations, documentation, tests, production build and distribution verification. The installable output is `dist/chat-portrait/`. For a local world, copy `foundryconfig.example.json` to `foundryconfig.json`, configure your Foundry Data path, run `npm run dev`, then `npm run link`. Use `npm run watch` while editing.
 
-Chat Portrait's settings and image-replacer methods retain their original names. The client diagnostic setting uses the key `clientDebug`, and the module settings page offers a **Report an issue** entry that opens the issue tracker declared by `module.json`. Macros can access the module through `game.modules.get("chat-portrait").api`, await `api.whenReady` and use the native query service through `api.socket`.
+Chat Portrait's settings methods retain their original names. The client diagnostic setting uses the key `clientDebug`, and the module settings page offers a **Report an issue** entry that opens the issue tracker declared by `module.json`. Macros can access the module through `game.modules.get("chat-portrait").api`, await `api.whenReady` and use the native query service through `api.socket`.
 
 The Check workflow runs on a branch push or manual dispatch. The release workflow validates and packages a numeric version tag as a draft. Manual dispatch selects a version and a stable or prerelease channel. Add a dated section for that version to [CHANGELOG.md](CHANGELOG.md) before preparing a release. The published assets are `module.json` and `module.zip`.
 

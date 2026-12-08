@@ -1,7 +1,6 @@
 import CONSTANTS from "./constants.js";
 import { i18n } from "./lib/i18n.js";
 import { logger } from "../logger.js";
-import { SYSTEMS } from "./systems.js";
 /**
  * Register every module setting and menu exposed by Chat Portrait.
  * @returns {void}
@@ -168,46 +167,6 @@ export const registerSettings = function () {
     type: Boolean,
     default: false,
   });
-  game.settings.register(CONSTANTS.MODULE_ID, "useImageReplacer", {
-    name: `${CONSTANTS.MODULE_ID}.settings.useImageReplacer.name`,
-    hint: `${CONSTANTS.MODULE_ID}.settings.useImageReplacer.hint`,
-    scope: "world",
-    config: true,
-    type: Boolean,
-    default: false,
-  });
-  game.settings.register(CONSTANTS.MODULE_ID, "useImageReplacerDamageType", {
-    name: `${CONSTANTS.MODULE_ID}.settings.useImageReplacerDamageType.name`,
-    hint: `${CONSTANTS.MODULE_ID}.settings.useImageReplacerDamageType.hint`,
-    scope: "world",
-    config: true,
-    type: Boolean,
-    default: false,
-  });
-  game.settings.register(CONSTANTS.MODULE_ID, "imageReplacerDamageType", {
-    name: `${CONSTANTS.MODULE_ID}.setting.imageReplacerDamageType.name`,
-    hint: `${CONSTANTS.MODULE_ID}.setting.imageReplacerDamageType.hint`,
-    scope: "world",
-    config: false,
-    default: SYSTEMS.DATA ? SYSTEMS.DATA.imageReplacerDamageType : [],
-    type: Array,
-  });
-  game.settings.register(CONSTANTS.MODULE_ID, "imageReplacerWeaponProperties", {
-    name: `${CONSTANTS.MODULE_ID}.setting.imageReplacerWeaponProperties.name`,
-    hint: `${CONSTANTS.MODULE_ID}.setting.imageReplacerWeaponProperties.hint`,
-    scope: "world",
-    config: false,
-    default: SYSTEMS.DATA ? SYSTEMS.DATA.imageReplacerWeaponProperties : [],
-    type: Array,
-  });
-  game.settings.register(CONSTANTS.MODULE_ID, "imageReplacerIconizer", {
-    name: `${CONSTANTS.MODULE_ID}.setting.imageReplacerIconizer.name`,
-    hint: `${CONSTANTS.MODULE_ID}.setting.imageReplacerIconizer.hint`,
-    scope: "world",
-    config: false,
-    default: SYSTEMS.DATA ? SYSTEMS.DATA.imageReplacerIconizer : [],
-    type: Array,
-  });
   game.settings.register(CONSTANTS.MODULE_ID, "applyOnCombatTracker", {
     name: `${CONSTANTS.MODULE_ID}.settings.applyOnCombatTracker.name`,
     hint: `${CONSTANTS.MODULE_ID}.settings.applyOnCombatTracker.hint`,
@@ -292,14 +251,6 @@ export const registerSettings = function () {
   game.settings.register(CONSTANTS.MODULE_ID, "customStylingMessageText", {
     name: `${CONSTANTS.MODULE_ID}.settings.customStylingMessageText.name`,
     hint: `${CONSTANTS.MODULE_ID}.settings.customStylingMessageText.hint`,
-    scope: "client",
-    config: true,
-    type: String,
-    default: "",
-  });
-  game.settings.register(CONSTANTS.MODULE_ID, "customStylingMessageImage", {
-    name: `${CONSTANTS.MODULE_ID}.settings.customStylingMessageImage.name`,
-    hint: `${CONSTANTS.MODULE_ID}.settings.customStylingMessageImage.hint`,
     scope: "client",
     config: true,
     type: String,

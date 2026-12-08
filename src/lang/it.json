@@ -190,10 +190,6 @@
         "name": "Imposta uno stile personalizzato aggiuntivo per il messaggio di chat di testo",
         "hint": "Imposta uno stile personalizzato aggiuntivo per il messaggio di chat di testo con il linguaggio CSS (nota: sovrascrive qualsiasi altra proprietà precedente)"
       },
-      "customStylingMessageImage": {
-        "name": "Imposta uno stile personalizzato aggiuntivo sull'immagine che precede il messaggio di chat",
-        "hint": "Imposta uno stile personalizzato aggiuntivo sull'immagine anteponendo il messaggio di testo della chat al messaggio della chat con il linguaggio CSS (nota che sovrascrive qualsiasi altra proprietà precedente)"
-      },
       "displayMessageTag": {
         "name": "Aggiunge un tag testuale ai messaggi di chat",
         "hint": "Aggiunge un tag testuale ai messaggi di chat per identificare facilmente se il messaggio è un sussurro, un blind roll o un self roll accanto al timestamp"
@@ -201,14 +197,6 @@
       "displayMessageTagNextToName": {
         "name": "Mostra il tag testuale, ma accanto al nome invece del timestamp",
         "hint": "Questa impostazione ha senso solo con 'Aggiunge un tag testuale ai messaggi di chat' abilitato, finché non sovrascrive la posizione del tag e lo metterà accanto al nome invece che al timestamp della chat"
-      },
-      "useImageReplacer": {
-        "name": "Usa la funzione Rimpiazza immagine",
-        "hint": "Ad alcune persone non piacciono le immagini di Rimpiazza immagine, ora è possibile disabilitare questa funzione"
-      },
-      "useImageReplacerDamageType": {
-        "name": "Usa Rimpiazza immagine per la funzione Tipo di danno",
-        "hint": "Ad alcune persone non piacciono le immagini della funzione Rimpiazza immagine per Tipo di danno, ora è possibile disabilitare questa funzione"
       },
       "applyOnCombatTracker": {
         "name": "Applica il ritratto della chat al segnalatore di combattimento",
@@ -275,14 +263,6 @@
         "content": "In precedenza questo sistema non era supportato, ma in un recente aggiornamento è stato aggiunto come sistema supportato!<br><br>Vuoi caricare le impostazioni predefinite della pila degli oggetti di questo sistema?",
         "confirm": "Applica impostazioni predefinite di sistema"
       }
-    },
-    "labels": {
-      "check": "spuntare",
-      "ability": "abilità",
-      "skill": "abilità",
-      "checkEN": "spuntare",
-      "abilityEN": "capacità",
-      "skillEN": "abilità"
     },
     "locked": "{modulo} ti ha bloccato su questo altoparlante.",
     "unlocked": "Niente ti impedisce di parlare come questo personaggio.",
