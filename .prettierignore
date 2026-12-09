@@ -20,3 +20,7 @@ src/scripts/lib/libwrapper-shim.js
 # Third-party browser libraries retain their upstream formatting.
 src/scripts/portrait/lib/jquery-factory.js
 src/scripts/portrait/lib/dd.min.js
+
+# Keep the shared issue templates in their source format.
+.github/ISSUE_TEMPLATE/bug_report.md
+.github/ISSUE_TEMPLATE/feature_request.md
