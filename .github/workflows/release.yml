@@ -2,8 +2,6 @@ name: Create Release
 run-name: Prepare ${{ inputs.version || github.ref_name }} from ${{ github.ref_name }}
 
 on:
-  push:
-    tags: ["[0-9]*"]
   workflow_dispatch:
     inputs:
       channel:
