@@ -122,7 +122,6 @@ To install this module manually:
 No module is required: Chat Portrait runs on Foundry VTT 14 alone.
 
 - **libWrapper** is optional. When it is installed the module registers through it; otherwise the bundled shim in `src/scripts/lib/libwrapper-shim.js` is used and the GM is warned once.
-- **socketlib** is not required. Remote actions use the native Foundry 14 query transport (`ModuleSocket`); `SocketlibProxy` only adapts socketlib-style positional calls onto that same service.
 
 ## How help to make the Integration multisystem for my system ?
 
@@ -139,12 +138,6 @@ So the steps to follow to create or update a system are:
 NOTE: You can use other modules like [Custom CSS](https://github.com/cswendrowski/FoundryVTT-Custom-CSS) for manage the css classes, the module help you by defining a css class you can customize for the purpose of this module `chat-portrait-text-size-name` for the text chat message (_the 'Setup additional custom styling on the text chat message' setting_)
 
 The module will continue to allow the use of custom CSS if desired.
-
-## Known Issue\Limitation
-
-- Integration multisystem it's very hard to find the time for this, for now i'm supporting only the system i use or ask by issue request, but anyone can point out what system has problem. i have prepared a base code for support multysistem, i will not actively developing on the short term.
-
-- Better integration with midi-qol and CUB for their mechanism of Unknown creature, but there is no conflict because it's just css and html modification on the chat message so you can use without any issue beyween this modules
 
 ## Hooks
 
