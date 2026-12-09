@@ -1,30 +1,45 @@
 # Delta Green (`deltagreen`)
 
-Chat Portrait supports the _Delta Green_ system through `src/styles/chat-portrait-style-deltagreen.css`,
-with the shared rules of `src/styles/chat-portrait-core.css`.
+Chat Portrait supports the _Delta Green: The Role-Playing Game_ system through
+`src/styles/chat-portrait-style-deltagreen.css`, with the shared rules of `src/styles/chat-portrait-core.css`.
 
-| Item                     | Value  |
-| ------------------------ | ------ |
-| Foundry Virtual Tabletop | 14.371 |
-| Verified                 | No     |
+| Item                     | Value            |
+| ------------------------ | ---------------- |
+| Foundry Virtual Tabletop | 14.371           |
+| Game system              | deltagreen 2.0.1 |
+| Chat Portrait            | 14.0.0           |
+| Verified                 | Yes              |
 
-The system is not installed in the test lab, so no screenshot confirms the rendered result. The stylesheet
-was read from the source.
+The screenshot on this page was captured in the test lab with the settings listed in
+[Reproducing these results](#reproducing-these-results).
 
-## What is expected
+## Portrait and message styling
 
-- The portrait of the speaker replaces the avatar of the message header.
-- The player colour is used for the portrait border and, when enabled, for the message background and
-  border.
-- The label of the message keeps the layout that deltagreen renders.
+The portrait of the speaker replaces the avatar of the message header, and the border keeps the player
+colour. The message keeps the markup that Delta Green renders: the module adds the portrait, the player
+name and the colours and leaves the rest of the card untouched.
 
-## How to verify it
+![Chat message with the portrait](images/chat-message.png)
 
-1. Install the system and create a world with an agent that owns a weapon.
-2. Roll a skill check, a sanity check and a weapon attack.
-3. Compare the header of the messages with the rules of `chat-portrait-style-deltagreen.css`.
-4. Add the screenshots to `images/` and update this page, including the versions of Foundry and of the
-   system.
+## Reproducing these results
+
+The message comes from a world with a single agent and a plain text message:
+
+```js
+const actor = await Actor.create({ name: "Lab Hero", type: "agent", img: "icons/svg/mystery-man.svg" });
+await ChatMessage.create({
+    content: "<p>Delta Green integration check</p>",
+    speaker: ChatMessage.getSpeaker({ actor }),
+});
+```
+
+The settings are the defaults:
+
+| Setting              | Value        |
+| -------------------- | ------------ |
+| `hideSystemPortrait` | on (default) |
+| `portraitSize`       | 36           |
+| `portraitSizeItem`   | 36           |
 
 ## Related pages
 

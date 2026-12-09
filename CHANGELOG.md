@@ -7,6 +7,8 @@
 - Settings: add a **Report an issue** entry to the module settings page, which opens the issue tracker declared by `module.json` in a new browser tab.
 - Settings: add **Hide the portrait drawn by the game system** (`hideSystemPortrait`, enabled by default), so the module portrait stays the only image next to the sender name on systems that draw their own avatar.
 - Systems: add the **Delta Green** (`deltagreen`), **Fallout** (`fallout`) and **Cyberpunk RED** (`cyberpunk-red-core`) stylesheets, copied from the generic one for now, so each system has its own file to customise.
+- Systems: verify and document **Black Flag Roleplaying** (`black-flag`), **Call of Cthulhu 7th Edition** (`CoC7`), **Daggerheart** (`daggerheart`), **GURPS 4e Game Aid** (`gurps`), **Fabula Ultima** (`projectfu`) and **Twodsix** (`twodsix`) against Foundry 14.371, with a screenshot of the rendered message and the versions of the system.
+- Systems: document **Warhammer Fantasy Roleplay 4th / 5th Edition** (`wfrp4e`), whose world cannot be launched in the test lab because the system requires the `warhammer-lib` module.
 
 ### Changed
 
@@ -63,6 +65,8 @@
 - Message header: keep the pf2e portrait inside the message, because the two fixed rows of the portrait area centered a taller portrait and its border was drawn outside the card.
 - Item card: center the name and the subtitle on an item image larger than the system icon, because the stretched compact header pinned them to the top and the bottom of the image.
 - Documentation: add the feature audit under `wiki/features/`, with a screenshot of every visible feature on dnd5e, pf2e and Forbidden Lands.
+- Chat portrait: keep the player name and the message colours on a system whose message template has no `.message-sender` element, because the missing element raised a `TypeError` that stopped the decoration half way (Daggerheart).
+- Chat portrait: skip the portrait when the message has no header element, and the player name when the author cannot be resolved, instead of raising on the missing element.
 
 ### Removed
 

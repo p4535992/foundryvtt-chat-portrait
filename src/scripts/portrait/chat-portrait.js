@@ -193,7 +193,7 @@ export class ChatPortrait {
       ChatPortrait.setCustomStylingText(html, gameSystemId);
       ChatPortrait.setChatMessageBackground(html, authorColor);
       ChatPortrait.setChatMessageBorder(html, messageData, authorColor);
-      if (ChatPortrait.settings.displayPlayerName) {
+      if (ChatPortrait.settings.displayPlayerName && messageHeaderElementBase) {
         ChatPortrait.appendPlayerName(messageHeaderElementBase, speakerInfo.author, gameSystemId);
       }
       if (ChatPortrait.settings.displayMessageTag) {
@@ -362,6 +362,11 @@ export class ChatPortrait {
         }
       }
       const headerTextElement = messageHeaderBase; //<HTMLElement>html.find('.message-header')[0];
+      if (!headerTextElement) {
+        // A system template without a message header has nowhere to place the portrait.
+        logger.warn(`No message header in the ${gameSystemId} chat message; the portrait is skipped.`);
+        return html;
+      }
       headerTextElement.prepend(imgElement);
       if (!headerTextElement.classList.contains(`chat-portrait-message-header-${gameSystemId}`)) {
         headerTextElement.classList.add(`chat-portrait-message-header-${gameSystemId}`);
@@ -388,14 +393,17 @@ export class ChatPortrait {
       }
       ChatPortrait.setImageBorder(imgElement, authorColor);
       // Default style
-      if (!messageSender.classList.contains(`chat-portrait-text-size-name-${gameSystemId}`)) {
-        messageSender.classList.add(`chat-portrait-text-size-name-${gameSystemId}`);
-        messageSender.style.alignSelf = "center";
-      }
-      // Update size text name by settings
-      if (ChatPortrait.settings.textSizeName > 0) {
-        const size = ChatPortrait.settings.textSizeName;
-        messageSender.style.fontSize = size + "px";
+      // Some systems (Daggerheart, for example) draw no sender element, so the styling is optional.
+      if (messageSender) {
+        if (!messageSender.classList.contains(`chat-portrait-text-size-name-${gameSystemId}`)) {
+          messageSender.classList.add(`chat-portrait-text-size-name-${gameSystemId}`);
+          messageSender.style.alignSelf = "center";
+        }
+        // Update size text name by settings
+        if (ChatPortrait.settings.textSizeName > 0) {
+          const size = ChatPortrait.settings.textSizeName;
+          messageSender.style.fontSize = size + "px";
+        }
       }
       if (ChatPortrait.settings.textSizeName > 0) {
         const size = ChatPortrait.settings.textSizeName;
@@ -1578,6 +1586,10 @@ ChatPortrait.replaceMatchingTextNodes = function (parent, match, replacement) {
  * @returns {void}
  */
 ChatPortrait.appendPlayerName = function (headerTextElement, author, gameSystemId) {
+  // A message without a header or with an unknown author has no player name to show.
+  if (!headerTextElement || !author) {
+    return;
+  }
   const playerName = author.name;
   const playerNameElem = document.createElement("span");
   playerNameElem.appendChild(document.createTextNode(playerName));

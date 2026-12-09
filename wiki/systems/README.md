@@ -1,27 +1,36 @@
 # Game systems
 
-Chat Portrait adds a portrait to the chat messages of eight game systems. The module resolves the active
-system in `src/scripts/portrait/systems.js`, which lists the identifiers that ship a stylesheet, and loads
-`src/styles/chat-portrait-style-<id>.css` next to the shared `src/styles/chat-portrait-core.css`.
+Chat Portrait adds a portrait to the chat messages of every game system. Eight systems ship a stylesheet of
+their own: the module resolves the active system in `src/scripts/portrait/systems.js`, which lists the
+identifiers that ship a stylesheet, and loads `src/styles/chat-portrait-style-<id>.css` next to the shared
+`src/styles/chat-portrait-core.css`.
 
 A system that is not in the list uses the `generic` identifier and `chat-portrait-style-generic.css`: the
 portrait, the colours and the shared layout keep working, only the system-specific overrides are missing.
 
 ## Status
 
-| System                                             | Stylesheet                                   | Verified                    |
-| -------------------------------------------------- | -------------------------------------------- | --------------------------- |
-| [dnd5e](dnd5e/README.md)                           | `chat-portrait-style-dnd5e.css`              | Foundry 14.371, dnd5e 6.1.2 |
-| [pf2e](pf2e/README.md)                             | `chat-portrait-style-pf2e.css`               | Foundry 14.371, pf2e 8.7.2  |
-| [a5e](a5e/README.md)                               | `chat-portrait-style-a5e.css`                | Not verified                |
-| [swade](swade/README.md)                           | `chat-portrait-style-swade.css`              | Not verified                |
-| [deltagreen](deltagreen/README.md)                 | `chat-portrait-style-deltagreen.css`         | Not verified                |
-| [fallout](fallout/README.md)                       | `chat-portrait-style-fallout.css`            | Not verified                |
-| [cyberpunk-red-core](cyberpunk-red-core/README.md) | `chat-portrait-style-cyberpunk-red-core.css` | Not verified                |
-| [generic](generic/README.md)                       | `chat-portrait-style-generic.css`            | Not verified                |
+| System                                             | Stylesheet                                   | Verified                           |
+| -------------------------------------------------- | -------------------------------------------- | ---------------------------------- |
+| [dnd5e](dnd5e/README.md)                           | `chat-portrait-style-dnd5e.css`              | Foundry 14.371, dnd5e 6.1.2        |
+| [pf2e](pf2e/README.md)                             | `chat-portrait-style-pf2e.css`               | Foundry 14.371, pf2e 8.7.2         |
+| [deltagreen](deltagreen/README.md)                 | `chat-portrait-style-deltagreen.css`         | Foundry 14.371, deltagreen 2.0.1   |
+| [a5e](a5e/README.md)                               | `chat-portrait-style-a5e.css`                | Not verified                       |
+| [swade](swade/README.md)                           | `chat-portrait-style-swade.css`              | Not verified                       |
+| [fallout](fallout/README.md)                       | `chat-portrait-style-fallout.css`            | Not verified                       |
+| [cyberpunk-red-core](cyberpunk-red-core/README.md) | `chat-portrait-style-cyberpunk-red-core.css` | Not verified                       |
+| [generic](generic/README.md)                       | `chat-portrait-style-generic.css`            | Foundry 14.371                     |
+| [black-flag](black-flag/README.md)                 | `chat-portrait-style-generic.css`            | Foundry 14.371, black-flag 3.0.079 |
+| [coc7](coc7/README.md)                             | `chat-portrait-style-generic.css`            | Foundry 14.371, CoC7 9.2           |
+| [daggerheart](daggerheart/README.md)               | `chat-portrait-style-generic.css`            | Foundry 14.371, daggerheart 2.13.5 |
+| [gurps](gurps/README.md)                           | `chat-portrait-style-generic.css`            | Foundry 14.371, gurps 0.18.27      |
+| [projectfu](projectfu/README.md)                   | `chat-portrait-style-generic.css`            | Foundry 14.371, projectfu 5.0.1    |
+| [twodsix](twodsix/README.md)                       | `chat-portrait-style-generic.css`            | Foundry 14.371, twodsix 7.7.3      |
+| [wfrp4e](wfrp4e/README.md)                         | `chat-portrait-style-generic.css`            | Not verified                       |
 
-"Not verified" means that the system is not installed in the test lab: the stylesheet was read from the
-source, but no screenshot confirms the rendered result.
+"Not verified" means that no screenshot confirms the rendered result. The system is either not installed in
+the test lab, or it is installed but its world cannot be launched: `wfrp4e` requires the `warhammer-lib`
+module, which the lab payload does not contain.
 
 ## What the module adds to a message
 

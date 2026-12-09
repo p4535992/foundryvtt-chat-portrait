@@ -85,6 +85,13 @@ rendered chat messages:
 | fallout            | [wiki/systems/fallout](wiki/systems/fallout/README.md)                       |
 | cyberpunk-red-core | [wiki/systems/cyberpunk-red-core](wiki/systems/cyberpunk-red-core/README.md) |
 | generic            | [wiki/systems/generic](wiki/systems/generic/README.md)                       |
+| black-flag         | [wiki/systems/black-flag](wiki/systems/black-flag/README.md)                 |
+| coc7               | [wiki/systems/coc7](wiki/systems/coc7/README.md)                             |
+| daggerheart        | [wiki/systems/daggerheart](wiki/systems/daggerheart/README.md)               |
+| gurps              | [wiki/systems/gurps](wiki/systems/gurps/README.md)                           |
+| projectfu          | [wiki/systems/projectfu](wiki/systems/projectfu/README.md)                   |
+| twodsix            | [wiki/systems/twodsix](wiki/systems/twodsix/README.md)                       |
+| wfrp4e             | [wiki/systems/wfrp4e](wiki/systems/wfrp4e/README.md)                         |
 
 The [game systems overview](wiki/systems/README.md) explains how the module resolves the stylesheet of the
 active system and which systems are verified with screenshots.
@@ -226,10 +233,14 @@ Hooks.on('ChatPortraitReplaceData', (chatPortraitCustomData, chatMessage) => {
 
 ## Systems
 
-For now the following system are the only one i tested
+Eight systems ship a stylesheet of their own: dnd5e, pf2e, deltagreen, a5e, swade, fallout, cyberpunk-red-core
+and generic. Every other system uses the `generic` identifier and keeps the shared layout, the portrait and
+the player colours; only the system-specific overrides are missing.
 
-  -  Dnd5e system
-  -  PF2
+Verified with screenshots in Foundry 14.371: dnd5e 6.1.2, pf2e 8.7.2, deltagreen 2.0.1, black-flag 3.0.079,
+CoC7 9.2, daggerheart 2.13.5, gurps 0.18.27, projectfu 5.0.1 and twodsix 7.7.3. a5e, swade, fallout,
+cyberpunk-red-core and wfrp4e are not verified: the last one requires the `warhammer-lib` module, which the
+test lab does not provide.
 
 any other system need some fed back from the community
 

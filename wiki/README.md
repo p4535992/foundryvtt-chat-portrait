@@ -18,6 +18,13 @@ folder collects the per-system behaviour, with screenshots of the rendered resul
 | [fallout](systems/fallout/README.md)                       | Fallout                                                                        |
 | [cyberpunk-red-core](systems/cyberpunk-red-core/README.md) | Cyberpunk RED                                                                  |
 | [generic](systems/generic/README.md)                       | The fallback used by every system without a dedicated stylesheet               |
+| [black-flag](systems/black-flag/README.md)                 | Black Flag Roleplaying                                                         |
+| [coc7](systems/coc7/README.md)                             | Call of Cthulhu 7th Edition                                                    |
+| [daggerheart](systems/daggerheart/README.md)               | Daggerheart                                                                    |
+| [gurps](systems/gurps/README.md)                           | GURPS 4e Game Aid                                                              |
+| [projectfu](systems/projectfu/README.md)                   | Fabula Ultima                                                                  |
+| [twodsix](systems/twodsix/README.md)                       | Twodsix - Cepheus & Traveller                                                  |
+| [wfrp4e](systems/wfrp4e/README.md)                         | Warhammer Fantasy Roleplay 4th / 5th Edition                                   |
 | [API reference](api/api.md)                                | The public macro API, the readiness helpers and the integration hooks          |
 | [Images](images/)                                          | The images referenced by the README and by the legacy wiki pages               |
 
