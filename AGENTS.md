@@ -12,7 +12,7 @@
 - Document public contracts in typed JSDoc and use type-only JSDoc imports. Run the declaration consumer and TypeDoc checks before release.
 - Use English for documentation, comments, workflow labels, and source translations.
 - Keep module documentation in `README.md` and `build/README.md` and all Node.js development, build, and release scripts in `build/`.
-- Keep package, source-manifest, and literal constant versions synchronized; the imported Chat Portrait source version is `14.0.0`.
+- Keep package, source-manifest, and literal constant versions synchronized; the imported Chat Portrait source version is `14.1.0`.
 - Preserve the ModuleApi readiness contract and public paths `game.modules.get(MODULE_ID).api` and, after readiness, `game.modules.get(MODULE_ID).socket`. The canonical service is `.api.socket`.
 - Guard the runtime socket alias and preserve the boolean core manifest flag in source and serialization. Never overwrite an unknown accessor; record a real Foundry smoke test before claiming compatibility.
 - Use the original ModuleSocket over native Foundry 14 queries, with no socketlib dependency or fallback. Registered actions default to GM caller authorization; broader access must be explicit. Use core caller context, QUERY_USER permission checks, JSON payloads/results, and unchanged per-user settled results. Do not infer cancellation from timeouts or automatically retry mutations.

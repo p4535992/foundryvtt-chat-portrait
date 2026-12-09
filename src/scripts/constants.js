@@ -8,7 +8,7 @@ export const MODULE_ID = "chat-portrait";
 /** Display name used in application windows. */
 export const MODULE_TITLE = "Chat Portrait";
 /** Source version validated against the manifest. */
-export const MODULE_VERSION = "14.0.0";
+export const MODULE_VERSION = "14.1.0";
 /** Base path for resources served by this module. */
 export const MODULE_PATH = `modules/${MODULE_ID}`;
 

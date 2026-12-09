@@ -7,7 +7,7 @@ rules of `src/styles/chat-portrait-core.css`.
 | ------------------------ | ----------- |
 | Foundry Virtual Tabletop | 14.371      |
 | Game system              | dnd5e 6.1.2 |
-| Chat Portrait            | 14.0.0      |
+| Chat Portrait            | 14.1.0      |
 | Verified                 | Yes         |
 
 The screenshots on this page were captured in the test lab with the settings listed in

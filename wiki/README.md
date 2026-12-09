@@ -37,7 +37,7 @@ The screenshots of the system pages were captured in the local test lab with:
 | Foundry Virtual Tabletop | 14.371  |
 | dnd5e                    | 6.1.2   |
 | pf2e                     | 8.7.2   |
-| Chat Portrait            | 14.0.0  |
+| Chat Portrait            | 14.1.0  |
 
 A page without screenshots states the version of the system it was written for and marks the result as not
 verified: the stylesheet is read from the source, but no rendering confirms it.

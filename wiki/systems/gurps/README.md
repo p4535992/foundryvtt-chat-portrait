@@ -8,7 +8,7 @@ because the system has no dedicated stylesheet yet.
 | ------------------------ | ------------- |
 | Foundry Virtual Tabletop | 14.371        |
 | Game system              | gurps 0.18.27 |
-| Chat Portrait            | 14.0.0        |
+| Chat Portrait            | 14.1.0        |
 | Verified                 | Yes           |
 
 The screenshot on this page was captured in the test lab with the settings listed in

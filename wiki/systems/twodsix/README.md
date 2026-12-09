@@ -8,7 +8,7 @@ stylesheet `src/styles/chat-portrait-style-generic.css`, with the shared rules o
 | ------------------------ | ------------- |
 | Foundry Virtual Tabletop | 14.371        |
 | Game system              | twodsix 7.7.3 |
-| Chat Portrait            | 14.0.0        |
+| Chat Portrait            | 14.1.0        |
 | Verified                 | Yes           |
 
 The screenshot on this page was captured in the test lab with the settings listed in

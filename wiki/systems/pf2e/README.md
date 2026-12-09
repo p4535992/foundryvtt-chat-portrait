@@ -7,7 +7,7 @@ Chat Portrait supports the Pathfinder Second Edition system through
 | ------------------------ | ---------- |
 | Foundry Virtual Tabletop | 14.371     |
 | Game system              | pf2e 8.7.2 |
-| Chat Portrait            | 14.0.0     |
+| Chat Portrait            | 14.1.0     |
 | Verified                 | Yes        |
 
 The screenshots on this page were captured in the test lab with the settings listed in

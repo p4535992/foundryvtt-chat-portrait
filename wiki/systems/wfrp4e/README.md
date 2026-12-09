@@ -8,7 +8,7 @@ stylesheet `src/styles/chat-portrait-style-generic.css`, with the shared rules o
 | ------------------------ | ------------- |
 | Foundry Virtual Tabletop | 14.371        |
 | Game system              | wfrp4e 10.2.1 |
-| Chat Portrait            | 14.0.0        |
+| Chat Portrait            | 14.1.0        |
 | Verified                 | No            |
 
 The system is installed in the test lab, but Foundry does not offer the **Launch World** control for it:

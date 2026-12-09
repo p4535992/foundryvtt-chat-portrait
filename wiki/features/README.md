@@ -13,7 +13,7 @@ source.
 | dnd5e                    | 6.1.2   |
 | pf2e                     | 8.7.2   |
 | forbidden-lands          | 14.0.4  |
-| Chat Portrait            | 14.0.0  |
+| Chat Portrait            | 14.1.0  |
 
 Every image is a screenshot of the rendered chat message, taken in a GM session with the sidebar expanded
 at its default width and the module settings at their defaults, unless the row names a different value.
