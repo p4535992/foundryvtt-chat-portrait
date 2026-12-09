@@ -36,6 +36,7 @@
     "shiftClick": "Shift+clic: objetivo",
     "doubleClick": "Doble clic: panorámica a",
     "whisper": "Susurro",
+    "blind": "Ciego para el GM",
     "settings": {
       "useTokenImage": {
         "name": "Usar la imagen del icono",

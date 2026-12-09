@@ -901,7 +901,8 @@ export class ChatPortrait {
     const isRoll = messageData.rolls !== undefined;
     let tagText;
     if (isBlind) {
-      tagText = i18n("CHAT.MODES.blind");
+      // The Foundry label ("Blind to Gamemasters") is too long for a tag next to the timestamp.
+      tagText = i18n(`${CONSTANTS.MODULE_ID}.blind`);
     } else if (isSelf && whisperTargets[0]) {
       tagText = i18n("CHAT.MODES.self");
     } else if (isRoll && isWhisper) {

@@ -42,6 +42,7 @@
     "doubleClick": "Clique duas vezes: deslocar para",
     "from": "De",
     "whisper": "Sussurrar",
+    "blind": "Cego para o GM",
     "settings": {
       "useTokenImage": {
         "name": "Usar imagem de token",

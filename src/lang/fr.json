@@ -22,6 +22,7 @@
     "doubleClick": "Double-clic : panoramique sur",
     "from": "De",
     "whisper": "Murmure",
+    "blind": "Aveugle pour le MJ",
     "settings": {
       "useTokenImage": {
         "name": "Utiliser l'image du token",

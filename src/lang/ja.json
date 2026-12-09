@@ -43,6 +43,7 @@
     "doubleClick": "ダブルクリック:コマへズーム",
     "from": "送信元",
     "whisper": "ウィスパー",
+    "blind": "GMにブラインド",
     "settings": {
       "disableChatPortrait": {
         "name": "チャットポートレートを無効化",

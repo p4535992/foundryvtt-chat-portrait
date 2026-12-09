@@ -42,6 +42,12 @@ export async function readyHooks() {
       }
     }
     readySpeakAs();
+    // The ready hook runs after the chat log is rendered, so renderChatLog cannot fill the selector.
+    renderSidebarTabSpeakAs();
+    // The chat input is rendered again when the sidebar expands, which is when the chat form exists.
+    Hooks.on("renderChatInput", () => {
+      renderSidebarTabSpeakAs();
+    });
   }
   Hooks.on("renderChatLog", () => {
     if (game.settings.get(CONSTANTS.MODULE_ID, "enableSpeakAs")) {

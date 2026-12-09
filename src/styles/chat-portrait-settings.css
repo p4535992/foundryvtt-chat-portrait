@@ -113,3 +113,116 @@ textarea[name="chat-portrait.customStylingMessageText"] {
         filter: drop-shadow(0 0 0px red);
     }
 }
+
+/* Speak As selector in the chat controls.
+   The bundled MSDropdown stylesheet (dd.css) is a light desktop widget: it draws a
+   #f6f6f6 selected option, a #ccc border and a 52px header written inline by the library,
+   so the selector is re-themed as a Foundry select of the chat control row. */
+
+#divnamelist {
+    display: flex;
+    align-items: center;
+    gap: 0.25rem;
+    min-height: 32px;
+}
+
+#divnamelist #speakerSwitch {
+    flex: 0 0 auto;
+    margin: 0;
+}
+
+#divnamelist .ms-dd {
+    flex: 1 1 auto;
+    min-width: 0;
+    vertical-align: middle;
+}
+
+#divnamelist .ms-dd-header {
+    /* The library writes the header height inline from the option image size. */
+    min-height: 0 !important;
+    border: 1px solid transparent;
+    border-radius: 4px;
+    background: var(--color-cool-4, #302831);
+}
+
+#divnamelist .ms-dd-header a.option-selected {
+    background: none;
+    color: var(--color-text-secondary, #e7d1b1);
+    font-size: var(--font-size-14, 0.875rem);
+    font-weight: normal;
+    line-height: 1.2;
+    padding: 4px 22px 4px 8px;
+}
+
+#divnamelist .ms-dd-option-image,
+#divnamelist .ms-dd-selected-img {
+    width: 22px;
+    height: 22px;
+    margin-right: 0.4rem;
+    border: 0;
+    border-radius: 2px;
+    object-fit: cover;
+}
+
+#divnamelist .ms-dd-arrow {
+    right: 8px;
+}
+
+#divnamelist .ms-dd-arrow.ms-dd-pointer-down {
+    border-top-color: currentColor;
+}
+
+#divnamelist .ms-dd-arrow.ms-dd-pointer-up {
+    border-bottom-color: currentColor;
+}
+
+/* The library mirrors the value in a text input placed over the header: keep it in the
+   form flow but never painted, so a shorter header cannot expose it. */
+#divnamelist .ms-value-input {
+    opacity: 0;
+    pointer-events: none;
+}
+
+#divnamelist .ms-dd-header .ms-filter-box {
+    border-bottom-color: var(--color-border-light-tertiary, #7a7971);
+}
+
+#divnamelist .ms-dd-header .ms-filter-box input,
+#divnamelist .ms-dd-header .ms-filter-box input:focus {
+    border-color: transparent;
+    background: var(--color-cool-5, #0b0a13);
+    color: var(--color-text-primary, #efe6d8);
+}
+
+/* The option list is a panel over the chat: it needs the theme surface too. */
+
+#divnamelist .ms-options {
+    background: var(--color-cool-5, #0b0a13);
+    border: 1px solid var(--color-border-light-tertiary, #7a7971);
+    border-top: none;
+    box-shadow: 0 0 8px rgb(0 0 0 / 60%);
+}
+
+#divnamelist .ms-options .ms-list-option {
+    color: var(--color-text-primary, #efe6d8);
+    border-bottom-color: var(--color-border-light-tertiary, #7a7971);
+    padding: 4px 8px;
+}
+
+#divnamelist .ms-options .ms-list-option:hover {
+    background: var(--color-cool-4, #302831);
+    color: var(--color-text-primary, #efe6d8);
+}
+
+#divnamelist .ms-options .ms-list-option.option-selected {
+    background: var(--color-cool-3, #584a75);
+}
+
+#divnamelist .ms-optgroup:hover {
+    background: none;
+    color: inherit;
+}
+
+#divnamelist .ms-optgroup-padding {
+    color: var(--color-text-primary, #efe6d8);
+}

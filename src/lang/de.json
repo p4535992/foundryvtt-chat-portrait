@@ -40,6 +40,7 @@
     "doubleClick": "Doppelklick: schwenke zu",
     "from": "Von",
     "whisper": "Flüstern",
+    "blind": "Blind für SL",
     "settings": {
       "useTokenImage": {
         "name": "Nutze Spielfiguren Bild",

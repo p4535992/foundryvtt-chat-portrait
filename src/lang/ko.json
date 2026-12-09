@@ -137,6 +137,7 @@
       }
     },
     "from": "From",
-    "whisper": "속삭임"
+    "whisper": "속삭임",
+    "blind": "GM에게 블라인드"
   }
 }

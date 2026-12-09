@@ -9,6 +9,8 @@ let checkedSetting = true;
  * @returns {HTMLElement|null} The chat controls element, or null when the chat is not rendered.
  */
 function findChatControls() {
+  // v14 renders the chat input in the sidebar form when expanded and in the notification column
+  // when collapsed: the selector is rebuilt on every chat input render, so both hosts are valid.
   return document.querySelector("#chat-controls, .chat-controls");
 }
 /**
@@ -117,7 +119,8 @@ function applyRollTypeStyling() {
   if (!reference) return;
   const computed = getComputedStyle(reference);
   color = computed.color;
-  height = computed.height;
+  // The button column is much taller than a select, so only a select provides a usable height.
+  height = reference.tagName === "SELECT" ? computed.height : "";
   bgcolor = computed.background;
 }
 function resortCharacter(activeActor, characterList, selectedCharacter) {

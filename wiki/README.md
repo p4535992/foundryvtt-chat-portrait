@@ -9,6 +9,7 @@ folder collects the per-system behaviour, with screenshots of the rendered resul
 | Page                                                       | What it covers                                                                 |
 | ---------------------------------------------------------- | ------------------------------------------------------------------------------ |
 | [Game systems](systems/README.md)                          | How the module adapts to a system and the status of every system               |
+| [Feature audit](features/README.md)                        | Screenshot of every visible feature on dnd5e, pf2e and Forbidden Lands         |
 | [dnd5e](systems/dnd5e/README.md)                           | D&D 5e: attack card, ability check, skill check, saving throw                  |
 | [pf2e](systems/pf2e/README.md)                             | Pathfinder Second Edition: melee strike, skill check, saving throw, perception |
 | [a5e](systems/a5e/README.md)                               | Adventurer's Guide to A5E                                                      |

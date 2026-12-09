@@ -11,6 +11,13 @@
     display: flex;
 }
 
+/* The module can enlarge the item image beyond the 24px icon of the compact card, which stretches
+   the header: the name, the activity icon and the chevron stay centered on the image instead of
+   being pinned to its top edge. */
+.message .message-content .card-header:has(> .item-icon > img[class*="chat-portrait-message-portrait"]) {
+    align-items: center;
+}
+
 /* The author color background is light, so the transparent pills need a dark label to stay readable. */
 .message.chat-portrait-color-background .pill.transparent {
     color: var(--color-dark-4, #4b4a44);

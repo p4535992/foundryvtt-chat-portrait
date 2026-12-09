@@ -20,6 +20,7 @@
 - Remove the unused `chat-portrait-form.html` template and the two empty `MessageRenderData.js` and `ChatPortraitSettings.js` stubs.
 - Rename the two source files to kebab case (`chat-portrait.js`, `chat-link.js`), so the file names follow one naming convention.
 - Move the rules shared by every system into `src/styles/chat-portrait-core.css` and leave only the system-specific overrides in `chat-portrait-style-dnd5e.css` and `chat-portrait-style-pf2e.css`.
+- Message tags: shorten the blind tag to **Blind to GM** through a module translation key, because the Foundry label (`Blind to Gamemasters`) is too long for the timestamp line.
 
 ### Fixed
 
@@ -51,6 +52,17 @@
 - Message tags: draw the blind, self and private tags on the timestamp line of the message header, as the previous releases did, instead of under the portrait, and keep the sender readable when the tag is long.
 - Message tags: give the tags their own font size and text colour, because the header font made them oversized and the header colour matched the grey background, so the label was unreadable.
 - Message images: apply the **Portrait Size for other images** size through the inline style, because the game system sizes its own images with a stylesheet rule that overrides the `width` and `height` attributes, so the setting had no effect on the dnd5e cards.
+- Player name: render the name of the message author as a small subtitle, because the heading the module adds above the message content inherited the 24px bold style of the system content.
+- Message tags: keep the timestamp on the same line as the tag, because the tag squeezed the timestamp into two lines on the narrow generic header.
+- Speak As: render the selector when the world is ready and again whenever the chat input is rendered, because the ready hook runs after the chat log render and the selector stayed missing until the chat log was rendered again.
+- Speak As: keep the selector one row tall, because it copied the height of the vertical `#message-modes` button column.
+- Speak As: theme the selector as a Foundry select of the chat control row, because the bundled MSDropdown stylesheet drew a 54px white box with black bold text inside the dark chat input.
+- Message header: keep the sender name next to the portrait on pf2e, because the auto margin of the item labels centered it inside the named grid area of the header.
+- Message header: let the pf2e portrait column follow the module portrait, because the fixed 44px column of the system made a wider portrait overlap the sender name.
+- Message header: keep the check name and its tags at the start of the pf2e header, because the auto margin of the item labels centered them inside the header grid, away from the card edge.
+- Message header: keep the pf2e portrait inside the message, because the two fixed rows of the portrait area centered a taller portrait and its border was drawn outside the card.
+- Item card: center the name and the subtitle on an item image larger than the system icon, because the stretched compact header pinned them to the top and the bottom of the image.
+- Documentation: add the feature audit under `wiki/features/`, with a screenshot of every visible feature on dnd5e, pf2e and Forbidden Lands.
 
 ### Removed
 
@@ -61,7 +73,7 @@
 
 ## Previous releases
 
-### 14.0.0 
+### 14.0.0
 
 - Update manifest
 
@@ -69,7 +81,7 @@
 
 - Update Japanese
 
-### 13.0.1 
+### 13.0.1
 
 - Add Disable Pf2e Chat Portrait has suggestyed here https://github.com/p4535992/foundryvtt-chat-portrait/issues/53#issuecomment-3070376349
 
@@ -95,7 +107,6 @@
 
 - Bug fix: https://github.com/p4535992/foundryvtt-chat-portrait/issues/43#issuecomment-2027565042
 - Patch: https://github.com/p4535992/foundryvtt-chat-portrait/issues/42
-
 
 ### 0.9.5
 
@@ -226,7 +237,7 @@
 
 ### 0.7.1
 
-- Bug fix:  [Fix ::before style element for player names in the generic style set](https://github.com/ShoyuVanilla/FoundryVTT-Chat-Portrait/pull/101) ty to @DrMcCoy
+- Bug fix: [Fix ::before style element for player names in the generic style set](https://github.com/ShoyuVanilla/FoundryVTT-Chat-Portrait/pull/101) ty to @DrMcCoy
 
 ### 0.7.0 [BREAKING CHANGES]
 
@@ -236,7 +247,6 @@
 - Update of the settings panel, abandoned the customized dialogue in favor of the standard foundry method and moved most of the settings from the 'world' scope to the 'client' scope so each player can apply their own preferences.
 - Readme update where I try to explain as best I can how to apply the css for your system and or the image mapping for the "ImageReplacer" feature.
 - I certainly foresee problems in case you can install the latest version of the 0.6.X series at this url https://github.com/ShoyuVanilla/FoundryVTT-Chat-Portrait/releases/download/v0.6.4/module.json
-
 
 ### 0.6.4
 
@@ -258,7 +268,7 @@
 
 ### 0.6.0
 
-- Add new settings for better manage the css algnague on different system `Setup the custom styling for the current system` and  `Setup additional custom styling on the image prepend the text chat message`
+- Add new settings for better manage the css algnague on different system `Setup the custom styling for the current system` and `Setup additional custom styling on the image prepend the text chat message`
 
 ### 0.5.36
 
@@ -283,7 +293,7 @@
 
 ### 0.5.31
 
-- Bug fix  [Compatibility with roll of fate](https://github.com/ShoyuVanilla/FoundryVTT-Chat-Portrait/issues/87)
+- Bug fix [Compatibility with roll of fate](https://github.com/ShoyuVanilla/FoundryVTT-Chat-Portrait/issues/87)
 
 ### 0.5.30
 
@@ -369,7 +379,7 @@
 
 ### 0.5.8
 
-- Bug fix function '_onHoverIn' for TokenDocument instead fro 'Token'
+- Bug fix function '\_onHoverIn' for TokenDocument instead fro 'Token'
 
 ### 0.5.7
 
@@ -427,8 +437,8 @@
 ### 0.4.6
 
 - Small bug fix for Narrator Module multi language [
-background color with narrator tools
-](https://github.com/ShoyuVanilla/FoundryVTT-Chat-Portrait/issues/65)
+  background color with narrator tools
+  ](https://github.com/ShoyuVanilla/FoundryVTT-Chat-Portrait/issues/65)
 
 ### 0.4.5
 
@@ -510,10 +520,9 @@ background color with narrator tools
 - Add another module setting for use a custom styling for the text and resolved this issue [Font Class of the Styling](https://github.com/ShoyuVanilla/FoundryVTT-Chat-Portrait/issues/49)
 -
 
-
 ### 0.3.5
 
-- Add css class for a "better"  display of the text on the chat
+- Add css class for a "better" display of the text on the chat
 
 ### 0.3.4
 
@@ -539,7 +548,7 @@ background color with narrator tools
 ### 0.3.0
 
 - Add other module settings 'displaySettingOTHER', 'displaySettingOOC', 'displaySettingIC', 'displaySettingEMOTE',
-'displaySettingWHISPER', 'displaySettingROLL', 'displaySettingWhisperToOther'
+  'displaySettingWHISPER', 'displaySettingROLL', 'displaySettingWhisperToOther'
 - Add other module settings 'displayUnknownPlaceHolderActorName', displayUnknownPlaceHolderItemName', 'displayUnknownPlaceHolderItemIcon', 'useTokenName'
 - Check for the issue [Name appears as "Unknown Actor" and portrait still appears when styling is disabled](https://github.com/ShoyuVanilla/FoundryVTT-Chat-Portrait/issues/40)
 - Add some minor feature and bug fix.
@@ -611,7 +620,7 @@ background color with narrator tools
 ### 0.2.3
 
 - Preparation for foundry 0.8.0
-- Bootstrapped with League of Extraordinary FoundryVTT Developers  [foundry-vtt-types](https://github.com/League-of-Foundry-Developers/foundry-vtt-types)
+- Bootstrapped with League of Extraordinary FoundryVTT Developers [foundry-vtt-types](https://github.com/League-of-Foundry-Developers/foundry-vtt-types)
 - Added [Bug Reporter Module](https://foundryvtt.com/packages/bug-reporter/)
 - [New Feature: Configurable option to use the player's color as blended background color of the message. by @Biggles](https://github.com/MOAM-Biggles/FoundryVTT-Chat-Portrait/)
 - [Translation: Updated German translation by @Biggles](https://github.com/MOAM-Biggles/FoundryVTT-Chat-Portrait/)

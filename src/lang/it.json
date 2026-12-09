@@ -43,6 +43,7 @@
     "doubleClick": "Doppio clic: panoramica verso",
     "from": "Da",
     "whisper": "Sussurro",
+    "blind": "Cieco per il GM",
     "settings": {
       "useTokenImage": {
         "name": "Usa immagine token",

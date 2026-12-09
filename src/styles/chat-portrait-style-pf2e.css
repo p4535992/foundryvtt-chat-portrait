@@ -7,6 +7,25 @@
     flex-wrap: nowrap;
 }
 
+/* pf2e reserves a fixed 44px column for its own portrait, which the module hides: the column
+   follows the module portrait so a portrait wider than 44px never overlaps the sender name. */
+.message .chat-portrait-message-header-pf2e.with-image {
+    grid-template-columns: auto 1fr min-content;
+}
+
+/* pf2e fixes the two rows of the portrait area to 1.375rem and 1.125rem, so a taller portrait is
+   centered in the first row and its border is drawn outside the message: the rows follow the
+   configured portrait size and the header grows with it. */
+.message .chat-portrait-message-header-pf2e.with-image {
+    grid-template-rows: minmax(1.375rem, auto) minmax(1.125rem, auto) var(--spacer-4, 4px) min-content 1fr;
+}
+
+/* The module portrait takes the area pf2e reserves for the portrait it hides. */
+.message .chat-portrait-message-header-pf2e img[class*="chat-portrait-message-portrait"] {
+    grid-area: img;
+    align-self: center;
+}
+
 /* Disable the pf2e portrait in the chat sidebar and in the notifications. */
 #sidebar-content .portrait.token {
     display: none;

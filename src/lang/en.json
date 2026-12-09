@@ -67,6 +67,7 @@
     "doubleClick": "Double-click: pan to",
     "from": "From",
     "whisper": "Whisper",
+    "blind": "Blind to GM",
     "settings": {
       "disableChatPortrait": {
         "name": "Disable chat portrait",
