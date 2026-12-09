@@ -109,10 +109,11 @@ Report bugs and feature requests in the [Chat Portrait issue tracker](https://gi
 It's always easiest to install modules from the in game add-on browser.
 
 To install this module manually:
+
 1.  Inside the Foundry "Configuration and Setup" screen, click "Add-on Modules"
 2.  Click "Install Module"
 3.  In the "Manifest URL" field, paste the following url:
-`https://github.com/p4535992/foundryvtt-chat-portrait/releases/latest/download/module.json`
+    `https://github.com/p4535992/foundryvtt-chat-portrait/releases/latest/download/module.json`
 4.  Click 'Install' and wait for installation to complete
 5.  Don't forget to enable the module in game using the "Manage Module" button
 
@@ -131,9 +132,9 @@ Now the community can "come" to me a little, testing the css on their browser an
 
 So the steps to follow to create or update a system are:
 
-1) Creation or update of the style file in the [styles](https://github.com/p4535992/foundryvtt-chat-portrait/blob/master/src/styles) directory the file must respect the `chat-portrait-style-XXX.css` nomenclature where XXX is the system id e.g. "dnd5e". The rules shared by every system live in [chat-portrait-core.css](https://github.com/p4535992/foundryvtt-chat-portrait/blob/master/src/styles/chat-portrait-core.css) and match the `-XXX` class suffix, so a system sheet only overrides what is really system-specific.
-2) Insert the system id if absent in the list [systems.js](https://github.com/p4535992/foundryvtt-chat-portrait/blob/master/src/scripts/portrait/systems.js)
-3) Open a pr on contact me in some way, by open a issue ecc.
+1. Creation or update of the style file in the [styles](https://github.com/p4535992/foundryvtt-chat-portrait/blob/master/src/styles) directory the file must respect the `chat-portrait-style-XXX.css` nomenclature where XXX is the system id e.g. "dnd5e". The rules shared by every system live in [chat-portrait-core.css](https://github.com/p4535992/foundryvtt-chat-portrait/blob/master/src/styles/chat-portrait-core.css) and match the `-XXX` class suffix, so a system sheet only overrides what is really system-specific.
+2. Insert the system id if absent in the list [systems.js](https://github.com/p4535992/foundryvtt-chat-portrait/blob/master/src/scripts/portrait/systems.js)
+3. Open a pr on contact me in some way, by open a issue ecc.
 
 NOTE: You can use other modules like [Custom CSS](https://github.com/cswendrowski/FoundryVTT-Custom-CSS) for manage the css classes, the module help you by defining a css class you can customize for the purpose of this module `chat-portrait-text-size-name` for the text chat message (_the 'Setup additional custom styling on the text chat message' setting_)
 
@@ -141,7 +142,7 @@ The module will continue to allow the use of custom CSS if desired.
 
 ## Known Issue\Limitation
 
-- Integration multisystem it's very hard to find the time for this, for now i'm supporting only the system i use or ask by issue request, but anyone can point out what system has problem. i have prepared  a base code for support multysistem, i will not actively developing on the short term.
+- Integration multisystem it's very hard to find the time for this, for now i'm supporting only the system i use or ask by issue request, but anyone can point out what system has problem. i have prepared a base code for support multysistem, i will not actively developing on the short term.
 
 - Better integration with midi-qol and CUB for their mechanism of Unknown creature, but there is no conflict because it's just css and html modification on the chat message so you can use without any issue beyween this modules
 
@@ -149,17 +150,15 @@ The module will continue to allow the use of custom CSS if desired.
 
 `ChatPortraitEnabled` is called before the interaction with the chat is executed. When any of executed hooks return `false` the interaction is aborted with the default one of foundry.
 
-
 `ChatPortraitReplaceData` is called like a replacement to the standard chat portrait recovery image, so any system or GM can use a customized version for a specific module.
 
 ### Chat Portrait Custom Data
 
 ```js
-
 const chatPortraitCustomData = {
     // url or file string reference to the image portrait path
     customIconPortraitImage,
-}
+};
 ```
 
 ### Example
@@ -167,10 +166,8 @@ const chatPortraitCustomData = {
 Use your own code to enable/disable the module chat-portrait...
 
 ```js
-
-Hooks.call('ChatPortraitEnabled', chatMessage, html, speakerInfo);
+Hooks.call("ChatPortraitEnabled", chatMessage, html, speakerInfo);
 // DO SOME CHECK 'BEFORE' APPLY THE CHAT PORTRAIT STYLING
-
 ```
 
 How you can use this on your code....
@@ -187,17 +184,15 @@ Hooks.on('ChatPortraitEnabled', chatMessage, html, speakerInfo) => {
 Use your own code for give me a customized image reference to put on the portrait.
 
 ```js
-
 const chatPortraitCustomData = {
-  customIconPortraitImage: "http://myimageurl/test.png", // url or file string reference to the image portrait path
+    customIconPortraitImage: "http://myimageurl/test.png", // url or file string reference to the image portrait path
 };
 
-Hooks.call('ChatPortraitReplaceData', chatPortraitCustomData, chatMessage);
+Hooks.call("ChatPortraitReplaceData", chatPortraitCustomData, chatMessage);
 
 // and then i'll do something with `chatPortraitCustomData`
 
 const blabla = chatPortraitCustomData;
-
 ```
 
 How you can use this on your code....
@@ -220,12 +215,12 @@ Hooks.on('ChatPortraitReplaceData', (chatPortraitCustomData, chatMessage) => {
 ### Full Example
 
 ```js
-Hooks.on('ChatPortraitReplaceData', (chatPortraitCustomData, chatMessage) => {
-	const speaker = ChatMessage.getSpeakerActor(chatMessage.data.speaker);
-	if('KW_WarfareUnitSheet' === speaker?.sheet?.constructor.name) {
-		chatPortraitCustomData.customIconPortraitImage = "systems/dnd5e/icons/skills/red_31.jpg";
-	}
-	return chatPortraitCustomData;
+Hooks.on("ChatPortraitReplaceData", (chatPortraitCustomData, chatMessage) => {
+    const speaker = ChatMessage.getSpeakerActor(chatMessage.data.speaker);
+    if ("KW_WarfareUnitSheet" === speaker?.sheet?.constructor.name) {
+        chatPortraitCustomData.customIconPortraitImage = "systems/dnd5e/icons/skills/red_31.jpg";
+    }
+    return chatPortraitCustomData;
 });
 ```
 
@@ -248,7 +243,7 @@ any other system need some fed back from the community
 
 - **Use Token Image**: Use the actor's Token image instead of the actor's standard image. Note: In the event the token associated with a chat message no longer exists, it will use the actor's prototype token's name. In the event the actor no longer exists, it will try to get the avatar image of the player/GM, and the original chat message's alias (usually the actor's name) to the GM.
 
-- **Do not use Token Image with  the following type of actors** : (e.g. character, npc, ecc. separate by character ','). Remember the actor type is case sensitive. Make sense only with the setting 'Use Token Image' set to true",
+- **Do not use Token Image with the following type of actors** : (e.g. character, npc, ecc. separate by character ','). Remember the actor type is case sensitive. Make sense only with the setting 'Use Token Image' set to true",
 
 - **Use Token Name**: Use the actor's Token name instead of the actor's standard name.
 
@@ -259,10 +254,9 @@ any other system need some fed back from the community
 ![avatar](wiki/images/use_image_avatar_feature.png)
 
 - **Apply chat portrait on combat tracker**: Apply the recovery of the image on the combat tracker.
-
-  - If you are a GM and the combatant is not owned from any player the 'Use token image' feature is enabled anyway.
-  - If you are a GM the 'Use Avatar Image feature' is ignored and the 'Use token image' feature is enabled anyway for all the tokens not owned from any player.
-  - If you are NOT a GM and is enable the 'Use avatar image' feature and the player owned more than a token in combat the image is the same (the avatar image of the player)
+    - If you are a GM and the combatant is not owned from any player the 'Use token image' feature is enabled anyway.
+    - If you are a GM the 'Use Avatar Image feature' is ignored and the 'Use token image' feature is enabled anyway for all the tokens not owned from any player.
+    - If you are NOT a GM and is enable the 'Use avatar image' feature and the player owned more than a token in combat the image is the same (the avatar image of the player)
 
 - **Shows the name of the player next to the name of the actor for any IC messages**
 
@@ -274,15 +268,14 @@ any other system need some fed back from the community
     - None
 
 - **Use Player Color for Portrait Border**
-  - Portrait Border Color
-  - Portrait Border Width (px)
+    - Portrait Border Color
+    - Portrait Border Width (px)
 
 - **Configure portrait border width**. Default is 2 px
 
 - **Change Color of Message Border**: Use the actor's player's color for the border of the entire chat message
 
 - **Change Color of Message Background**: Use the actor's player's color for the background of the entire chat message
-
 
 ![background](wiki/images/background_color_feature.png)
 
@@ -295,12 +288,12 @@ any other system need some fed back from the community
 - **Double Click on the image portrait or the name of the token "pan to token" on the current scene**
 
 - **Configure which chat message should receive custom styling, and which ones should be left as default. Changing this may require you to refresh your window**:
-  - allCards : Affect every message.
-  - selfAndGM : Affect own messages and GM messages.
-  - self : Only affect own messages.
-  - gm : Only affect GM messages.
-  - player : Only affect player messages.
-  - none : Don't affect any messages.
+    - allCards : Affect every message.
+    - selfAndGM : Affect own messages and GM messages.
+    - self : Only affect own messages.
+    - gm : Only affect GM messages.
+    - player : Only affect player messages.
+    - none : Don't affect any messages.
 
 - **Adds a textual tag to chat messages to easily identify whether the message is a whisper, blind roll, or self roll**
 
@@ -340,7 +333,7 @@ NOTE: You can use other modules like [Custom CSS](https://github.com/cswendrowsk
 - **Set up a specific image if the alias of the chat message is from a GM**: If enable will use the image selected here for every chat message done with a alias referenced to a GM. If 'Disable the chat portrait if the alias of the chat message is from a GM' is enable this setting will be ignored
 
 - **Enable 'Speaking As' embedded**: Embedded integration of the module [Speaking As](https://github.com/MrVauxs/speaking-as)
-, Displays the character you are speaking as. You can right click the text to bring up a character selection screen to talk as. You can also lock yourself to speak out of character. Majority of the functionality is attributed to [Illandril's Chat Enhancements](https://github.com/illandril/FoundryVTT-chat-enhancements) and [Cautious Gamemaster's Pack](https://github.com/cs96and/FoundryVTT-CGMP), but with large changes to formatting.
+  , Displays the character you are speaking as. You can right click the text to bring up a character selection screen to talk as. You can also lock yourself to speak out of character. Majority of the functionality is attributed to [Illandril's Chat Enhancements](https://github.com/illandril/FoundryVTT-chat-enhancements) and [Cautious Gamemaster's Pack](https://github.com/cs96and/FoundryVTT-CGMP), but with large changes to formatting.
 
 [ON DEVELOPING SO ANY SUGGESTION IS WELCOME]
 
@@ -348,11 +341,11 @@ NOTE: You can use other modules like [Custom CSS](https://github.com/cswendrowsk
 
 Chat Portrait targets Foundry VTT 14. The source version is 14.1.0. It uses [Foundry VTT Module Template at fccac9c](https://github.com/p4535992/foundryvtt-module-template/tree/fccac9c79d5cc3ba3a327fb2afb4a1d79937a8ba).
 
-Use Node 24 (see `.nvmrc`) and run `npm ci`. Run `npm run check` for lint, formatting, generated declarations, documentation, tests, production build and distribution verification. The installable output is `dist/chat-portrait/`. For a local world, copy `foundryconfig.example.json` to `foundryconfig.json`, configure your Foundry Data path, run `npm run dev`, then `npm run link`. Use `npm run watch` while editing.
+Use Node 24 (see `.nvmrc`) and run `npm ci` to install dependencies and enable Prettier on staged files before each local commit. Run `npm run check` for lint, formatting, generated declarations, documentation, tests, production build and distribution verification. The installable output is `dist/chat-portrait/`. For a local world, copy `foundryconfig.example.json` to `foundryconfig.json`, configure your Foundry Data path, run `npm run dev`, then `npm run link`. Use `npm run watch` while editing.
 
 Chat Portrait's settings methods retain their original names. The client diagnostic setting uses the key `clientDebug`, and the module settings page offers a **Report an issue** entry that opens the issue tracker declared by `module.json`. Macros can access the module through `game.modules.get("chat-portrait").api`, await `api.whenReady` and use the native query service through `api.socket`.
 
-The Check workflow runs on a branch push or manual dispatch. The release workflow validates and packages a numeric version tag as a draft. Manual dispatch selects a version and a stable or prerelease channel. Add a dated section for that version to [CHANGELOG.md](CHANGELOG.md) before preparing a release. The published assets are `module.json` and `module.zip`.
+Run **Actions → Check → Run workflow** for a standalone check. To publish, start **Create Release** manually and select a version and a stable or prerelease channel. The release runs the same checks before packaging. Add a dated section for that version to [CHANGELOG.md](CHANGELOG.md) before preparing a release. The published assets are `module.json` and `module.zip`.
 
 See the [build commands](build/README.md) for staging, packaging, compendiums and module linking.
 
@@ -363,12 +356,12 @@ See [CHANGELOG.md](CHANGELOG.md).
 ## License
 
 - [foundryvtt-typescript-types](https://github.com/ShoyuVanilla/foundryvtt-typescript-types) with [???]()
-- [Chat Portrait](https://github.com/ShoyuVanilla/FoundryVTT-Chat-Portrait)  with [MIT](https://github.com/ShoyuVanilla/FoundryVTT-Chat-Portrait/blob/master/LICENSE)
-- [Token Chat Link](https://github.com/espositos/fvtt-tokenchatlink)  with [CC0 1.0](https://github.com/espositos/fvtt-tokenchatlink/blob/master/LICENSE)
-- [Deepflame's Chat Cards](https://gitlab.com/TimToxopeus/df-chat-cards)  with [MIT](https://gitlab.com/TimToxopeus/df-chat-cards/-/blob/master/LICENSE)
+- [Chat Portrait](https://github.com/ShoyuVanilla/FoundryVTT-Chat-Portrait) with [MIT](https://github.com/ShoyuVanilla/FoundryVTT-Chat-Portrait/blob/master/LICENSE)
+- [Token Chat Link](https://github.com/espositos/fvtt-tokenchatlink) with [CC0 1.0](https://github.com/espositos/fvtt-tokenchatlink/blob/master/LICENSE)
+- [Deepflame's Chat Cards](https://gitlab.com/TimToxopeus/df-chat-cards) with [MIT](https://gitlab.com/TimToxopeus/df-chat-cards/-/blob/master/LICENSE)
 - [Illandril's Chat Enhancements](https://github.com/illandril/FoundryVTT-chat-enhancements/)
-- [Speaking as](https://github.com/MrVauxs/speaking-as)  with [MIT](https://github.com/illandril/FoundryVTT-chat-enhancements/blob/main/LICENSE)
-- [Speak As……](https://github.com/hktrpg/foundryVTT-speak-as)  with [GNU General Public License v3.0](https://github.com/hktrpg/foundryVTT-speak-as/blob/main/LICENSE)
+- [Speaking as](https://github.com/MrVauxs/speaking-as) with [MIT](https://github.com/illandril/FoundryVTT-chat-enhancements/blob/main/LICENSE)
+- [Speak As……](https://github.com/hktrpg/foundryVTT-speak-as) with [GNU General Public License v3.0](https://github.com/hktrpg/foundryVTT-speak-as/blob/main/LICENSE)
 
 - [libWrapper](https://github.com/ruipin/fvtt-lib-wrapper) shim bundled in `src/scripts/lib/libwrapper-shim.js` with [MIT](https://github.com/ruipin/fvtt-lib-wrapper/blob/master/shim/LICENSE), the optional module itself with [LGPL-3.0](https://github.com/ruipin/fvtt-lib-wrapper/blob/master/LICENSE)
 
@@ -376,7 +369,7 @@ This package is under an [MIT license](LICENSE) and the [Foundry Virtual Tableto
 
 ## Acknowledgements
 
-Bootstrapped with League of Extraordinary FoundryVTT Developers  [foundry-vtt-types](https://github.com/League-of-Foundry-Developers/foundry-vtt-types).
+Bootstrapped with League of Extraordinary FoundryVTT Developers [foundry-vtt-types](https://github.com/League-of-Foundry-Developers/foundry-vtt-types).
 
 Mad props to the 'League of Extraordinary FoundryVTT Developers' community which helped me figure out a lot.
 

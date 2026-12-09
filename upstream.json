@@ -326,10 +326,7 @@
       "decision": "Original ModuleApi readiness and status contract, reusable client-debug settings application, and guarded runtime socket alias preserving serialized manifest data."
     },
     {
-      "localPaths": [
-        "src/scripts/socket/module-socket.js",
-        "src/scripts/socket/handlers.js"
-      ],
+      "localPaths": ["src/scripts/socket/module-socket.js", "src/scripts/socket/handlers.js"],
       "decision": "Original native Foundry 14 query adapter with namespaced registration, canonical caller context, explicit authorization, QUERY_USER checks, and unchanged multi-user settled results. No socketlib implementation is copied or required.",
       "references": [
         "https://foundryvtt.com/api/v14/variables/CONFIG.queries.html",
@@ -340,17 +337,11 @@
       ]
     },
     {
-      "localPaths": [
-        "build/identity.js",
-        "build/rename.js"
-      ],
+      "localPaths": ["build/identity.js", "build/rename.js"],
       "decision": "Original validation of the three authored identity files, structural language-root transformation, and targeted renaming with generated lockfile metadata."
     },
     {
-      "localPaths": [
-        "src/scripts/socket/socketlib-proxy.js",
-        "wiki/socketlib-migration.md"
-      ],
+      "localPaths": ["src/scripts/socket/socketlib-proxy.js", "wiki/socketlib-migration.md"],
       "decision": "Original opt-in adapter for documented socketlib instance methods over ModuleSocket: variadic arguments, local handler-reference lookup, awaited single-user results including undefined, non-blocking broadcasts with error reporting, explicit caller authorization, and ownership-guarded cleanup. API contracts were reviewed without copying socketlib implementation code or emulating its globals, factories, events, protocol, or error classes.",
       "references": [
         "https://github.com/farling42/foundryvtt-socketlib/blob/develop/README.md",

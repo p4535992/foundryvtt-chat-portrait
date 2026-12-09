@@ -15,14 +15,14 @@ console.log(api.getStatus());
 
 ## Readiness and settings
 
-| Member | Description |
-| --- | --- |
-| `id`, `title`, `version` | Installed module identity. |
-| `ready`, `status`, `error` | Initialization state and startup error, if any. |
-| `whenReady` | Promise resolving to the API instance or rejecting with the startup error. |
-| `getStatus()` | Snapshot of module identity, readiness and socket status. |
-| `open()`, `openSettings()` | Open the module settings application asynchronously. |
-| `socket` | Native Foundry query service. |
+| Member                     | Description                                                                |
+| -------------------------- | -------------------------------------------------------------------------- |
+| `id`, `title`, `version`   | Installed module identity.                                                 |
+| `ready`, `status`, `error` | Initialization state and startup error, if any.                            |
+| `whenReady`                | Promise resolving to the API instance or rejecting with the startup error. |
+| `getStatus()`              | Snapshot of module identity, readiness and socket status.                  |
+| `open()`, `openSettings()` | Open the module settings application asynchronously.                       |
+| `socket`                   | Native Foundry query service.                                              |
 
 ```js
 await api.openSettings();
@@ -30,9 +30,9 @@ await api.openSettings();
 
 ## System resolution
 
-| Member               | Description                                                                                    |
-| -------------------- | ---------------------------------------------------------------------------------------------- |
-| `retrieveSystemId()` | Returns the game system id when the module ships a stylesheet for it, otherwise `"generic"`.    |
+| Member               | Description                                                                                  |
+| -------------------- | -------------------------------------------------------------------------------------------- |
+| `retrieveSystemId()` | Returns the game system id when the module ships a stylesheet for it, otherwise `"generic"`. |
 
 ```js
 console.log(api.retrieveSystemId());

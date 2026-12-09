@@ -43,7 +43,9 @@
     "upstream:check": "node build/upstream.js",
     "types": "tsc -p jsconfig.json",
     "types:check": "npm run types && tsc -p jsconfig.validation.json",
-    "docs": "typedoc --options typedoc.json"
+    "docs": "typedoc --options typedoc.json",
+    "format:staged": "lint-staged",
+    "prepare": "node build/install-git-hooks.js"
   },
   "devDependencies": {
     "@eslint/js": "10.0.1",
@@ -51,10 +53,14 @@
     "@types/node": "24.12.0",
     "eslint": "10.15.0",
     "globals": "17.14.0",
+    "lint-staged": "17.7.0",
     "prettier": "3.8.3",
     "sass": "1.99.0",
     "typedoc": "0.28.15",
     "typescript": "5.9.3",
     "vite": "8.0.10"
+  },
+  "lint-staged": {
+    "*": "prettier --write --ignore-unknown"
   }
 }
