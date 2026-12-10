@@ -22,7 +22,6 @@ const ALLOWED_FILES = new Set([
   ".nvmrc",
   ".prettierignore",
   ".prettierrc.json",
-  "AGENTS.md",
   "CHANGELOG.md",
   "LICENSE",
   "README.md",
