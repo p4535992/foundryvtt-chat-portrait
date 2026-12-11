@@ -372,6 +372,15 @@ See [CHANGELOG.md](CHANGELOG.md).
 
 ## License
 
+- **Project license.** [MIT License](LICENSE).
+- **Bundled libWrapper shim.** The compatibility shim in [`src/scripts/lib/libwrapper-shim.js`](src/scripts/lib/libwrapper-shim.js) uses the [MIT License](https://github.com/ruipin/fvtt-lib-wrapper/blob/master/shim/LICENSE). Copyright © 2021 fvtt-lib-wrapper Rui Pinheiro.
+- **Optional libWrapper module.** The separately installed [libWrapper module](https://github.com/ruipin/fvtt-lib-wrapper) uses the [GNU Lesser General Public License, version 3](https://github.com/ruipin/fvtt-lib-wrapper/blob/master/LICENSE).
+- **Foundry Virtual Tabletop.** The platform’s [End User License Agreement](https://foundryvtt.com/article/license/) includes the Limited License for Package Development.
+
+See **[Third-party notices](THIRD_PARTY_NOTICES.md)** for the bundled shim’s copyright and permission notice and the upstream license references.
+
+The MIT license in [LICENSE](LICENSE) also covers the bundled template (Copyright (c) 2025 Derek Fredrickson), the shim credited above, and jQuery 3.6.1 including Sizzle (Copyright OpenJS Foundation and other contributors, Copyright 2011, The Dojo Foundation). The icons use [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/legalcode). [Original icon attribution](https://raw.githubusercontent.com/game-icons/icons/master/license.txt)
+
 - [foundryvtt-typescript-types](https://github.com/ShoyuVanilla/foundryvtt-typescript-types) with [???]()
 - [Chat Portrait](https://github.com/ShoyuVanilla/FoundryVTT-Chat-Portrait) with [MIT](https://github.com/ShoyuVanilla/FoundryVTT-Chat-Portrait/blob/master/LICENSE)
 - [Token Chat Link](https://github.com/espositos/fvtt-tokenchatlink) with [CC0 1.0](https://github.com/espositos/fvtt-tokenchatlink/blob/master/LICENSE)
@@ -379,10 +388,6 @@ See [CHANGELOG.md](CHANGELOG.md).
 - [Illandril's Chat Enhancements](https://github.com/illandril/FoundryVTT-chat-enhancements/)
 - [Speaking as](https://github.com/MrVauxs/speaking-as) with [MIT](https://github.com/illandril/FoundryVTT-chat-enhancements/blob/main/LICENSE)
 - [Speak As……](https://github.com/hktrpg/foundryVTT-speak-as) with [GNU General Public License v3.0](https://github.com/hktrpg/foundryVTT-speak-as/blob/main/LICENSE)
-
-- [libWrapper](https://github.com/ruipin/fvtt-lib-wrapper) shim bundled in `src/scripts/lib/libwrapper-shim.js` with [MIT](https://github.com/ruipin/fvtt-lib-wrapper/blob/master/shim/LICENSE), the optional module itself with [LGPL-3.0](https://github.com/ruipin/fvtt-lib-wrapper/blob/master/LICENSE)
-
-This package is under an [MIT license](LICENSE) and the [Foundry Virtual Tabletop Limited License Agreement for module development](https://foundryvtt.com/article/license/).
 
 ## Acknowledgements
 
