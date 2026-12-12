@@ -102,7 +102,7 @@ All information about the API can be found here: [API](https://github.com/p45359
 
 ## Issues
 
-Report bugs and feature requests in the [Chat Portrait issue tracker](https://github.com/p4535992/foundryvtt-chat-portrait/issues). You can also use the [Bug Reporter Module](https://foundryvtt.com/packages/bug-reporter/). The module settings page has a **Report an issue** entry that opens the same tracker.
+To report a bug or request a feature, visit the project’s [GitHub Issues page](https://github.com/p4535992/foundryvtt-chat-portrait/issues) and search for similar issues. If you don’t find a match, select **New issue**.
 
 ## Installation
 
