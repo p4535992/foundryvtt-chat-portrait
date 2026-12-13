@@ -1,10 +1,10 @@
 {
-  "entryPoints": ["src", "build", "vite.config.js", "eslint.config.js", "tests/*.test.js"],
+  "entryPoints": ["src", "build", "vite.config.js", "eslint.config.js"],
   "entryPointStrategy": "expand",
-  "tsconfig": "jsconfig.json",
+  "tsconfig": "jsconfig.typedoc.json",
   "out": ".generated/reference",
   "name": "Chat Portrait developer reference",
-  "readme": "build/README.md",
+  "readme": "wiki/api/api.md",
   "githubPages": false,
   "treatWarningsAsErrors": true,
   "disableSources": true,
