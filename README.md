@@ -98,9 +98,11 @@ active system and which systems are verified with screenshots.
 
 ## API
 
-All information about the API can be found here: [API](https://github.com/p4535992/foundryvtt-chat-portrait/blob/master/wiki/api/api.md).
+See the [API reference](wiki/api/api.md) for macros and integrations.
 
 ## Issues
+
+Use **Report an issue** in the module settings to open the project's issue tracker.
 
 To report a bug or request a feature, visit the project’s [GitHub Issues page](https://github.com/p4535992/foundryvtt-chat-portrait/issues) and search for similar issues. If you don’t find a match, select **New issue**.
 
@@ -121,103 +123,11 @@ To install this module manually:
 
 Chat Portrait runs without additional modules.
 
-- **libWrapper** is optional. When it is installed the module registers through it; otherwise the bundled shim in `src/scripts/lib/libwrapper-shim.js` is used and the GM is warned once.
+**libWrapper** is optional. Without it, Chat Portrait uses its built-in fallback and warns the GM once.
 
-## How help to make the Integration multisystem for my system ?
+## Custom styling
 
-Since version 0.7.0, the module has been rewritten to allow for each system to have a css file to define the style.
-
-Now the community can "come" to me a little, testing the css on their browser and help me understand which combination is the best, i file css si trovano nella directory degli [styles](https://github.com/p4535992/foundryvtt-chat-portrait/blob/master/src/styles), here a example for the [dnd5e system](https://github.com/p4535992/foundryvtt-chat-portrait/blob/master/src/styles/chat-portrait-style-dnd5e.css)
-
-So the steps to follow to create or update a system are:
-
-1. Creation or update of the style file in the [styles](https://github.com/p4535992/foundryvtt-chat-portrait/blob/master/src/styles) directory the file must respect the `chat-portrait-style-XXX.css` nomenclature where XXX is the system id e.g. "dnd5e". The rules shared by every system live in [chat-portrait-core.css](https://github.com/p4535992/foundryvtt-chat-portrait/blob/master/src/styles/chat-portrait-core.css) and match the `-XXX` class suffix, so a system sheet only overrides what is really system-specific.
-2. Insert the system id if absent in the list [systems.js](https://github.com/p4535992/foundryvtt-chat-portrait/blob/master/src/scripts/portrait/systems.js)
-3. Open a pr on contact me in some way, by open a issue ecc.
-
-NOTE: You can use other modules like [Custom CSS](https://github.com/cswendrowski/FoundryVTT-Custom-CSS) for manage the css classes, the module help you by defining a css class you can customize for the purpose of this module `chat-portrait-text-size-name` for the text chat message (_the 'Setup additional custom styling on the text chat message' setting_)
-
-The module will continue to allow the use of custom CSS if desired.
-
-## Hooks
-
-`ChatPortraitEnabled` is called before the interaction with the chat is executed. When any of executed hooks return `false` the interaction is aborted with the default one of foundry.
-
-`ChatPortraitReplaceData` is called like a replacement to the standard chat portrait recovery image, so any system or GM can use a customized version for a specific module.
-
-### Chat Portrait Custom Data
-
-```js
-const chatPortraitCustomData = {
-    // url or file string reference to the image portrait path
-    customIconPortraitImage,
-};
-```
-
-### Example
-
-Use your own code to enable/disable the module chat-portrait...
-
-```js
-Hooks.call("ChatPortraitEnabled", chatMessage, html, speakerInfo);
-// DO SOME CHECK 'BEFORE' APPLY THE CHAT PORTRAIT STYLING
-```
-
-How you can use this on your code....
-
-```js
-
-Hooks.on('ChatPortraitEnabled', chatMessage, html, speakerInfo) => {
-
-    // DO SOMETHING AND RETURN OR TRUE OR FALSE FOR ENABLE THE MODULE CHAT PORTRAIT
-})
-
-```
-
-Use your own code for give me a customized image reference to put on the portrait.
-
-```js
-const chatPortraitCustomData = {
-    customIconPortraitImage: "http://myimageurl/test.png", // url or file string reference to the image portrait path
-};
-
-Hooks.call("ChatPortraitReplaceData", chatPortraitCustomData, chatMessage);
-
-// and then i'll do something with `chatPortraitCustomData`
-
-const blabla = chatPortraitCustomData;
-```
-
-How you can use this on your code....
-
-```js
-
-Hooks.on('ChatPortraitReplaceData', (chatPortraitCustomData, chatMessage) => {
-
-    // Set your own image
-
-    chatPortraitCustomData.customIconPortraitImage = ......
-
-    // DO SOMETHING AND RETURN A NEW chatPortraitCustomData
-
-    return chatPortraitCustomData; // this is blabla
-})
-
-```
-
-### Full Example
-
-```js
-Hooks.on("ChatPortraitReplaceData", (chatPortraitCustomData, chatMessage) => {
-    const speaker = ChatMessage.getSpeakerActor(chatMessage.data.speaker);
-    if ("KW_WarfareUnitSheet" === speaker?.sheet?.constructor.name) {
-        chatPortraitCustomData.customIconPortraitImage = "systems/dnd5e/icons/skills/red_31.jpg";
-    }
-    return chatPortraitCustomData;
-});
-```
-
-![hooks feature](wiki/images/hooks_feature.png)
+Use the `chat-portrait-text-size-name` class to style the sender’s name with [Custom CSS](https://github.com/cswendrowski/FoundryVTT-Custom-CSS) or your own stylesheet.
 
 ## Systems
 
@@ -327,48 +237,6 @@ NOTE: You can use other modules like [Custom CSS](https://github.com/cswendrowsk
 
 - **Enable 'Speaking As' embedded**: Embedded integration of the module [Speaking As](https://github.com/MrVauxs/speaking-as)
   , Displays the character you are speaking as. You can right click the text to bring up a character selection screen to talk as. You can also lock yourself to speak out of character. Majority of the functionality is attributed to [Illandril's Chat Enhancements](https://github.com/illandril/FoundryVTT-chat-enhancements) and [Cautious Gamemaster's Pack](https://github.com/cs96and/FoundryVTT-CGMP), but with large changes to formatting.
-
-[ON DEVELOPING SO ANY SUGGESTION IS WELCOME]
-
-## Development
-
-Chat Portrait uses [Foundry VTT Module Template at fccac9c](https://github.com/p4535992/foundryvtt-module-template/tree/fccac9c79d5cc3ba3a327fb2afb4a1d79937a8ba).
-
-Use Node 24 (see `.nvmrc`) and run `npm ci` to install dependencies and enable Prettier on staged files before each local commit. Run `npm run check` for lint, formatting, generated declarations, documentation, tests, production build and distribution verification. The installable output is `dist/chat-portrait/`. For a local world, copy `foundryconfig.example.json` to `foundryconfig.json`, configure your Foundry Data path, run `npm run dev`, then `npm run link`. Use `npm run watch` while editing.
-
-Chat Portrait's settings methods retain their original names. The client diagnostic setting uses the key `clientDebug`, and the module settings page offers a **Report an issue** entry that opens the issue tracker declared by `module.json`. Macros can access the module through `game.modules.get("chat-portrait").api`, await `api.whenReady` and use the native query service through `api.socket`.
-
-Run **Actions → Check → Run workflow** for a standalone check. To publish, start **Create Release** manually and select a version and a stable or prerelease channel. The release runs the same checks before packaging. Add a dated section for that version to [CHANGELOG.md](CHANGELOG.md) before preparing a release. The published assets are `module.json` and `module.zip`.
-
-See the [build commands](build/README.md) for staging, packaging, compendiums and module linking.
-
-### Source and API conventions
-
-The runtime uses JavaScript ES modules under `src/`, with `module.js` as its entry point. Keep `module.json`, `lang/`, `styles/`, `templates/`, `assets/` and `scripts/` under `src/`. Keep the Node development, build and release scripts in `build/`. Use typed JSDoc with type-only JSDoc imports for public contracts. Run the declaration consumer and TypeDoc checks before a release. Write documentation, comments, workflow labels and source translations in English.
-
-The three authored sources of module identity are `src/module.json`, `package.json` and `src/scripts/constants.js`. Export `MODULE_ID`, `MODULE_TITLE` and `MODULE_VERSION` as literals consistent with the metadata. Derive paths and keys from those constants. During build, watch and hot reload, transform only the translation root `__MODULE_ID__` and inject the Sass variable `$module-id`. A rename preserves translation values, styles and unrelated source files.
-
-Keep application classes and template filenames generic. Use `ModuleSettingsApplication` with the registered client debug setting and register Handlebars helpers through the module-scoped registry during `init`. Keep lifecycle handlers short and expose asynchronous readiness through `ModuleApi`. Keep libWrapper optional for the module’s own wrappers and leave demonstration patches disabled. Maintain the module and build documentation in `README.md` and `build/README.md`.
-
-The public service is `game.modules.get(MODULE_ID).api.socket`. After `api.whenReady` resolves, `game.modules.get(MODULE_ID).socket` exposes the same instance. Preserve the core boolean socket flag in the source manifest and after serialization. Install the alias only on a recognized property shape and verify its behavior in a running Foundry world.
-
-`ModuleSocket` uses native Foundry 14 queries without a socketlib dependency or fallback. Actions default to GM callers. Broader authorization must be explicit, use the caller supplied by core and respect `QUERY_USER`. Keep payloads and results JSON-compatible, including individual settled results for multi-user calls. A timeout ends the wait. Treat delivery and cancellation as unknown, and leave retries of mutations to the caller.
-
-The optional cached `SocketlibProxy` at `.compat` accepts variadic arguments and leaves the native payload/options signatures intact. `executeAsGM` and `executeAsUser` return results. `executeFor*` starts broadcasts and reports later failures through `onError`. Retain the GM default, explicit `true` policy results, frozen canonical sender context and ownership checks on cleanup. Reserve `compat-` and `compat_` for adapter actions. Compatibility is limited to the documented instance methods. It introduces no socketlib globals, readiness events, factories or wire protocol.
-
-### Release and maintenance
-
-Keep source metadata and `MODULE_VERSION` synchronized. Record changes in English under `Unreleased` in `CHANGELOG.md` and prepare a dated, human-written entry for the version selected in **Create Release**. Use an unprefixed semantic version for source metadata and tags, such as `14.0.0` for stable or `14.0.1-rc.1` for prerelease. The workflow stamps the requested version into generated artifacts only. Generate the English installation section from `.github/RELEASE_TEMPLATE.md`.
-
-Build the installable module in `dist/<module-id>/`. Prepare a release in a clean staging directory to protect live compendium data. Attach `module.json` and `module.zip`, with `<module-id>/` as the archive root and byte-identical copies of the manifest inside and outside the ZIP. Point `download` to the exact tag. Stable releases use the stable manifest feed. Prerelease manifests point to their own tags.
-
-Publication validates the selected commit, creates its tag or verifies the existing tag already points there, then verifies both uploaded assets before publishing the draft. Published releases are immutable. Retain all upstream licenses and credits in the source and distribution. The package declares `main: "module.js"` and `license: "SEE LICENSE IN LICENSE"`. The license files contain the applicable terms.
-
-When adopting upstream changes, preserve local architectural decisions and record the reviewed template file hashes in `upstream.json`. Lock dependencies, pin workflow actions to reviewed revisions and keep EditorConfig indentation consistent with Prettier. Test build or release changes with behavioral tests and package validation. Record the results of a real Foundry smoke test separately from source checks.
-
-## Changelog
-
-See [CHANGELOG.md](CHANGELOG.md).
 
 ## License
 

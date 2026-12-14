@@ -55,7 +55,7 @@ The example requires an active GM. The positional compatibility interface is ava
 
 ## Hooks and integrations
 
-See the [Hooks section of the README](../../README.md#hooks) for the documented `ChatPortraitEnabled` and `ChatPortraitReplaceData` integration hooks and custom portrait data examples. Those examples are retained from earlier versions and should be checked against the installed version.
+See the [Hooks section of the development guide](../development.md#hooks) for the documented `ChatPortraitEnabled` and `ChatPortraitReplaceData` integration hooks and custom portrait data examples. Those examples are retained from earlier versions and should be checked against the installed version.
 
 ## Source and developer reference
 
