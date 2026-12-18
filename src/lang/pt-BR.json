@@ -1,5 +1,5 @@
 {
-  "__MODULE_ID__": {
+  "chat-portrait": {
     "use-token-image-s": "Usar imagem do Token",
     "use-token-image-l": "Use a imagem do Token do ator ao invés da imagem comum do ator.",
     "border-shape-s": "Forma da Borda do Retrato",

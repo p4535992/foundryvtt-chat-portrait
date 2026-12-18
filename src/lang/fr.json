@@ -1,5 +1,5 @@
 {
-  "__MODULE_ID__": {
+  "chat-portrait": {
     "save": "Enregistrer les modifications",
     "reset": "Réinitialiser les valeurs par défaut",
     "use-token-image-s": "Utiliser l'image du token",

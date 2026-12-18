@@ -1,5 +1,5 @@
 {
-  "__MODULE_ID__": {
+  "chat-portrait": {
     "form": "Configuración de Chat Portrait",
     "form-title": "Configuración de retratos en el chat (Chat Portrait)",
     "form-hint": "Abre la ventana de configuración. Actualice la página actual al guardar",

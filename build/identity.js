@@ -1,5 +1,5 @@
 /**
- * Validate and transform the authored module identity.
+ * Validate the authored module identity and translation keys.
  * @module
  */
 
@@ -9,9 +9,6 @@ import path from "node:path";
 import { pathToFileURL } from "node:url";
 import { PROJECT_ROOT, readManifest } from "./config.js";
 import { parseReleaseTag } from "./verify-package.js";
-
-/** Authored root of each localization file before the build substitutes the module ID. */
-export const LANGUAGE_NAMESPACE = "__MODULE_ID__";
 
 /**
  * Fail validation when identity metadata disagrees.
@@ -70,26 +67,26 @@ export async function validateProjectIdentity({ projectRoot = PROJECT_ROOT } = {
 }
 
 /**
- * Replace the language namespace structurally and return UTF-8 bytes.
+ * Read and validate a translation file without changing the source.
  * @param {Buffer} bytes
  * @param {{moduleId: string, filename?: string}} options
- * @returns {Buffer}
+ * @returns {Record<string, unknown>}
  */
-export function renderLanguageSource(bytes, { moduleId, filename = "Language source" }) {
-  requireIdentity(/^[a-z][a-z0-9-]*$/u.test(moduleId), "A valid module ID is required to render translations.");
+export function parseLanguageSource(bytes, { moduleId, filename = "Language source" }) {
+  requireIdentity(/^[a-z][a-z0-9-]*$/u.test(moduleId), "A valid module ID is required to validate translations.");
   const translations = JSON.parse(bytes.toString("utf8"));
   requireIdentity(
     translations &&
       typeof translations === "object" &&
       !Array.isArray(translations) &&
       Object.keys(translations).length === 1 &&
-      Object.hasOwn(translations, LANGUAGE_NAMESPACE),
-    `${filename} must contain only the ${LANGUAGE_NAMESPACE} root namespace.`,
+      Object.hasOwn(translations, moduleId),
+    `${filename} must contain only the ${moduleId} root namespace.`,
   );
-  const contents = translations[LANGUAGE_NAMESPACE];
+  const contents = translations[moduleId];
   requireIdentity(
     contents && typeof contents === "object" && !Array.isArray(contents),
-    `${filename} ${LANGUAGE_NAMESPACE} must be an object.`,
+    `${filename} ${moduleId} must be an object.`,
   );
-  return Buffer.from(`${JSON.stringify({ [moduleId]: contents }, null, 2)}\n`);
+  return translations;
 }

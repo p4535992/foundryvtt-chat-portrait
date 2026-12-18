@@ -1,5 +1,5 @@
 /**
- * Exercise validation and renaming of module identity.
+ * Exercise module identity and translation validation.
  * @module
  */
 
@@ -9,7 +9,7 @@ import path from "node:path";
 import test from "node:test";
 import { runBuild } from "../build/build.js";
 import { PROJECT_ROOT } from "../build/config.js";
-import { renderLanguageSource, validateProjectIdentity } from "../build/identity.js";
+import { parseLanguageSource, validateProjectIdentity } from "../build/identity.js";
 
 /**
  * Create the isolated state shared by this suite.
@@ -80,31 +80,31 @@ test("identity validation identifies each conflicting project field", async (t) 
   }
 });
 
-test("translation rendering changes only the root namespace and isolates copied modules", () => {
-  const source = Buffer.from(
-    JSON.stringify({ __MODULE_ID__: { Title: "Settings", Literal: "__MODULE_ID__ old-module" } }),
-  );
-  const original = Buffer.from(source);
-  const first = JSON.parse(renderLanguageSource(source, { moduleId: "first-module" }));
-  const second = JSON.parse(renderLanguageSource(source, { moduleId: "second-module" }));
-  assert.deepEqual(Object.keys(first), ["first-module"]);
-  assert.deepEqual(Object.keys(second), ["second-module"]);
-  assert.deepEqual(first["first-module"], second["second-module"]);
-  assert.equal(first["first-module"].Literal, "__MODULE_ID__ old-module");
-  assert.deepEqual(source, original);
+test("translations use the manifest ID and preserve literal text", () => {
+  const value = { "my-module": { Title: "Settings", Literal: "old-module", Nested: { "my-module": "Text" } } };
+  const source = Buffer.from(JSON.stringify(value));
+  assert.deepEqual(parseLanguageSource(source, { moduleId: "my-module" }), value);
 });
 
-test("translation rendering rejects project-specific or ambiguous source namespaces", () => {
-  for (const value of [{ "old-module": {} }, { __MODULE_ID__: {}, other: {} }, { __MODULE_ID__: [] }, []]) {
+test("translations reject missing, stale, additional and non-object roots", () => {
+  for (const value of [
+    null,
+    {},
+    [],
+    { "old-module": {} },
+    { "my-module": {}, other: {} },
+    { "my-module": [] },
+    { "my-module": "text" },
+  ]) {
     assert.throws(
       () =>
-        renderLanguageSource(Buffer.from(JSON.stringify(value)), { moduleId: "new-module", filename: "lang/en.json" }),
-      /lang\/en.json/u,
+        parseLanguageSource(Buffer.from(JSON.stringify(value)), { moduleId: "my-module", filename: "lang/en.json" }),
+      /lang\/en.json.*my-module/u,
     );
   }
 });
 
-test("the actual runtime builds for a new identity after changing only the three customization files", async (t) => {
+test("the actual runtime builds for a new identity and matching translation roots", async (t) => {
   const parent = path.join(PROJECT_ROOT, ".test-tmp");
   await fs.mkdir(parent, { recursive: true });
   const projectRoot = await fs.mkdtemp(path.join(parent, "actual-runtime-copy-"));
@@ -153,6 +153,14 @@ test("the actual runtime builds for a new identity after changing only the three
     );
   await fs.writeFile(path.join(copiedSource, "scripts/constants.js"), constants);
 
+  for (const { path: filename } of manifest.languages) {
+    const source = JSON.parse(originals.get(filename).toString("utf8"));
+    assert.deepEqual(Object.keys(source), [originalManifest.id]);
+    const updated = Buffer.from(JSON.stringify({ [newId]: source[originalManifest.id] }));
+    await fs.writeFile(path.join(copiedSource, filename), updated);
+    originals.set(filename, updated);
+  }
+
   await runBuild({ projectRoot });
   const output = path.join(projectRoot, "dist", newId);
   assert.ok((await fs.stat(path.join(output, "templates/module-settings.hbs"))).isFile());
@@ -161,10 +169,9 @@ test("the actual runtime builds for a new identity after changing only the three
     originalManifest.version,
   );
   for (const language of manifest.languages) {
-    const translated = JSON.parse(await fs.readFile(path.join(output, language.path), "utf8"));
-    const source = JSON.parse(originals.get(language.path).toString("utf8"));
-    assert.deepEqual(Object.keys(translated), [newId]);
-    assert.deepEqual(translated[newId], source.__MODULE_ID__);
+    const built = await fs.readFile(path.join(output, language.path));
+    assert.deepEqual(built, originals.get(language.path));
+    assert.deepEqual(Object.keys(JSON.parse(built.toString("utf8"))), [newId]);
   }
   const stylesheet = await fs.readFile(path.join(output, "styles/module.css"), "utf8");
   assert.ok(stylesheet.includes(`.${newId}`));

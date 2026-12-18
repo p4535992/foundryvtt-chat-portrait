@@ -1,5 +1,5 @@
 {
-  "__MODULE_ID__": {
+  "chat-portrait": {
     "Settings": {
       "ReportIssue": "Report an issue",
       "ReportIssueHint": "Open the GitHub issue tracker of this module in a new browser tab.",

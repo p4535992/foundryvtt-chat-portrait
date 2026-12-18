@@ -1,5 +1,5 @@
 {
-  "__MODULE_ID__": {
+  "chat-portrait": {
     "form": "Chat Portrait Konfiguration",
     "form-title": "Chat Portrait Konfiguration",
     "form-hint": "Öffnet das Einstellungsmenü. Aktuelle Seite wird beim Speichern neu geladen",

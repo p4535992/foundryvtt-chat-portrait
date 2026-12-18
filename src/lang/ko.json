@@ -1,5 +1,5 @@
 {
-  "__MODULE_ID__": {
+  "chat-portrait": {
     "form": "Chat Portrait 설정",
     "form-title": "Chat Portrait 설정",
     "form-hint": "설정 창을 엽니다. 설정 저장 시 현재 페이지가 새로고침됩니다.",

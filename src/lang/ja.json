@@ -1,5 +1,5 @@
 {
-  "__MODULE_ID__": {
+  "chat-portrait": {
     "form": "Chat Portrait設定",
     "form-title": "チャットポートレートの構成設定",
     "form-hint": "構成ウィンドウを開きます。保存時に現在のページを更新します。",

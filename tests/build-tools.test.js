@@ -8,17 +8,14 @@ import assert from "node:assert/strict";
 import fs from "node:fs/promises";
 import path from "node:path";
 import { EventEmitter } from "node:events";
-import { check, resolveConfig } from "prettier";
 import { cleanModuleDirectory, prepareModuleDirectory } from "../build/clean.js";
 import { createResourcesPlugin, runBuild, syncStaticResources, watchStaticResources } from "../build/build.js";
 import { PROJECT_ROOT, getModuleDirectory, readManifest } from "../build/config.js";
-import { validateProjectIdentity } from "../build/identity.js";
 import { checkSource } from "../build/check-source.js";
 import { checkDistribution } from "../build/check-dist.js";
 import { linkModule } from "../build/link.js";
 import { createFoundryLaunch, startFoundry } from "../build/foundry.js";
 import { getPackJobs, runPacks } from "../build/packs.js";
-import { renameModule } from "../build/rename.js";
 
 /**
  * Create a fixture file and any missing parent directories.
@@ -69,11 +66,10 @@ async function fixture(t) {
     path.join(root, "src/scripts/constants.js"),
     'export const MODULE_ID = "old-module";\nexport const MODULE_TITLE = "Old Module";\nexport const MODULE_VERSION = "0.1.0";\nexport const MODULE_PATH = `modules/${MODULE_ID}`;\n',
   );
-  await write(path.join(root, "src/scripts/main.js"), 'export const prefix = "old-module";\n');
   await write(path.join(root, "src/styles/module.scss"), ".#{$module-id} { color: red; }\n");
   await write(
     path.join(root, "src/lang/en.json"),
-    JSON.stringify({ __MODULE_ID__: { title: "Module settings", literal: "old-module __MODULE_ID__" } }),
+    JSON.stringify({ "old-module": { title: "Module settings", literal: "old-module" } }),
   );
   await write(
     path.join(root, "src/templates/application.hbs"),
@@ -90,22 +86,6 @@ async function fixture(t) {
       main: "module.js",
       license: "SEE LICENSE IN LICENSE",
     }),
-  );
-  await write(
-    path.join(root, "package-lock.json"),
-    JSON.stringify({
-      name: "old-module",
-      version: "0.1.0",
-      lockfileVersion: 3,
-      packages: {
-        "": { name: "old-module", version: "0.1.0", license: "SEE LICENSE IN LICENSE" },
-        "node_modules/unrelated": { version: "1.0.0", description: "old-module" },
-      },
-    }),
-  );
-  await write(
-    path.join(root, "upstream.json"),
-    JSON.stringify({ repository: "example-owner/example-template", note: "old-module" }),
   );
   await write(path.join(root, "README.md"), "# Old Module\nOld description\nhttps://github.com/example/old-module\n");
   await write(path.join(root, "wiki/runtime.md"), "# Old Module runtime\n\nUse old-module.\n");
@@ -160,7 +140,7 @@ test("static copying excludes source code and synchronizes additions and deletio
   );
   await fs.rm(path.join(sourceRoot, "templates/application.hbs"));
   await write(path.join(sourceRoot, "templates/new/nested.hbs"), "New content");
-  await write(path.join(sourceRoot, "lang/en.json"), '{"__MODULE_ID__":{"updated":"yes"}}');
+  await write(path.join(sourceRoot, "lang/en.json"), '{"old-module":{"updated":"yes"}}');
   await syncStaticResources({ sourceRoot, targetRoot, expectedId: "old-module" });
   assert.equal(await exists(path.join(targetRoot, "templates/application.hbs")), false);
   assert.equal(await fs.readFile(path.join(targetRoot, "templates/new/nested.hbs"), "utf8"), "New content");
@@ -223,12 +203,12 @@ test("watcher copies newly created resources and removes deleted resources", asy
   await waitUntil(async () => !(await exists(copied)));
   const language = path.join(sourceRoot, "lang/it.json");
   const copiedLanguage = path.join(targetRoot, "lang/it.json");
-  await write(language, JSON.stringify({ __MODULE_ID__: { title: "First translation" } }));
+  await write(language, JSON.stringify({ "old-module": { title: "First translation" } }));
   await waitUntil(() => exists(copiedLanguage));
   assert.deepEqual(JSON.parse(await fs.readFile(copiedLanguage, "utf8")), {
     "old-module": { title: "First translation" },
   });
-  await write(language, JSON.stringify({ __MODULE_ID__: { title: "Updated translation" } }));
+  await write(language, JSON.stringify({ "old-module": { title: "Updated translation" } }));
   await waitUntil(
     async () => JSON.parse(await fs.readFile(copiedLanguage, "utf8"))["old-module"].title === "Updated translation",
   );
@@ -237,116 +217,22 @@ test("watcher copies newly created resources and removes deleted resources", asy
   assert.deepEqual(errors, []);
 });
 
-test("renaming updates only identity files and generated lock metadata with safely escaped constants", async (t) => {
+test("source checks and static copying reject a stale language root", async (t) => {
   const root = await fixture(t);
-  await validateProjectIdentity({ projectRoot: root });
-  const preserved = [
-    "src/lang/en.json",
-    "src/styles/module.scss",
-    "src/templates/application.hbs",
-    "src/scripts/main.js",
-    "src/assets/image.png",
-    "README.md",
-    "CHANGELOG.md",
-    "wiki/runtime.md",
-    "build/example-helper.js",
-    "upstream.json",
-  ];
-  const before = new Map(
-    await Promise.all(preserved.map(async (file) => [file, await fs.readFile(path.join(root, file))])),
-  );
-  const title = 'New "Module" \\ $& café';
-  const description = "A description with $(), quotes, and café.";
-  const changes = await renameModule({
-    projectRoot: root,
-    id: "new-module",
-    title,
-    description,
-    version: "2.3.4-rc.1",
-    repository: "another-owner/new-repository",
-  });
-  assert.deepEqual(changes.sort(), [
-    "package-lock.json",
-    "package.json",
-    "src/module.json",
-    "src/scripts/constants.js",
-  ]);
-  const { manifest, packageJson, constants } = await validateProjectIdentity({ projectRoot: root });
-  assert.equal(manifest.id, "new-module");
-  assert.equal(manifest.title, title);
-  assert.equal(manifest.description, description);
-  assert.equal(manifest.version, "2.3.4-rc.1");
-  assert.equal(manifest.url, "https://github.com/another-owner/new-repository");
-  assert.equal(manifest.readme, "https://github.com/another-owner/new-repository/blob/main/README.md");
-  assert.equal(manifest.license, "https://github.com/another-owner/new-repository/blob/main/LICENSE");
-  assert.equal(
-    manifest.download,
-    "https://github.com/another-owner/new-repository/releases/download/2.3.4-rc.1/module.zip",
-  );
-  assert.equal(
-    manifest.manifest,
-    "https://github.com/another-owner/new-repository/releases/download/2.3.4-rc.1/module.json",
-  );
-  assert.equal(constants.MODULE_TITLE, title);
-  assert.equal(constants.MODULE_ID, "new-module");
-  assert.equal(packageJson.repository.url, "git+https://github.com/another-owner/new-repository.git");
-  assert.equal(packageJson.homepage, "https://github.com/another-owner/new-repository#readme");
-  assert.equal(packageJson.bugs.url, "https://github.com/another-owner/new-repository/issues");
-  for (const [file, bytes] of before) assert.deepEqual(await fs.readFile(path.join(root, file)), bytes, file);
-  const lock = JSON.parse(await fs.readFile(path.join(root, "package-lock.json"), "utf8"));
-  assert.equal(lock.name, "new-module");
-  assert.equal(lock.version, "2.3.4-rc.1");
-  assert.equal(lock.packages[""].name, "new-module");
-  assert.equal(lock.packages[""].version, "2.3.4-rc.1");
-  assert.deepEqual(lock.packages["node_modules/unrelated"], { version: "1.0.0", description: "old-module" });
+  const sourceRoot = path.join(root, "src");
+  const targetRoot = path.join(root, "dist/old-module");
+  const file = path.join(sourceRoot, "lang/en.json");
+  const invalid = '{"unrelated-module":{"title":"Test"}}';
+  await write(file, invalid);
+  await assert.rejects(checkSource({ projectRoot: root }), /lang\/en.json.*old-module/u);
+  await assert.rejects(syncStaticResources({ sourceRoot, targetRoot }), /lang\/en.json.*old-module/u);
+  assert.equal(await fs.readFile(file, "utf8"), invalid);
 });
 
-test("a fresh rename passes the project formatter without changing unrelated code", async (t) => {
+test("build and hot mode serve the exact source translation bytes", async (t) => {
   const root = await fixture(t);
-  const title = 'A "quoted" title long enough to wrap across lines when the module identity changes';
-  await write(path.join(root, ".prettierrc.json"), JSON.stringify({ printWidth: 55, tabWidth: 2, semi: false }));
-  const constants = path.join(root, "src/scripts/constants.js");
-  const extra = "export const custom =   1; // Preserve unrelated user code.\n";
-  const source = await fs.readFile(constants, "utf8");
-  await fs.writeFile(constants, source.replaceAll(";\n", "\n") + extra);
-  const options = { projectRoot: root, id: "my-custom-module", title };
-  await renameModule(options);
-  for (const relative of ["src/module.json", "package.json", "src/scripts/constants.js"]) {
-    const file = path.join(root, relative);
-    let text = await fs.readFile(file, "utf8");
-    if (file === constants) {
-      assert.ok(text.endsWith(extra));
-      text = text.slice(0, -extra.length);
-    }
-    assert.ok(await check(text, { ...(await resolveConfig(file, { editorconfig: true })), filepath: file }), relative);
-  }
-  assert.deepEqual(await renameModule(options), []);
-});
-
-test("rename validation and dry run leave the project unchanged", async (t) => {
-  const root = await fixture(t);
-  const before = await fs.readFile(path.join(root, "src/module.json"), "utf8");
-  await assert.rejects(renameModule({ projectRoot: root, id: "../outside" }), /--id/);
-  await assert.rejects(renameModule({ projectRoot: root, version: "v1.0.0" }), /semantic version/);
-  const changes = await renameModule({ projectRoot: root, id: "new-module", dryRun: true });
-  assert.ok(changes.includes("src/module.json"));
-  assert.equal(await fs.readFile(path.join(root, "src/module.json"), "utf8"), before);
-  await renameModule({ projectRoot: root, id: "new-module" });
-  assert.equal(readManifest(root).url, "https://github.com/example/old-module");
-});
-
-test("rename refuses computed constants before modifying any identity file", async (t) => {
-  const root = await fixture(t);
-  const constantsFile = path.join(root, "src/scripts/constants.js");
-  const original = await fs.readFile(path.join(root, "src/module.json"));
-  const source = await fs.readFile(constantsFile, "utf8");
-  await fs.writeFile(constantsFile, source.replace('MODULE_TITLE = "Old Module"', 'MODULE_TITLE = "Old" + " Module"'));
-  await assert.rejects(renameModule({ projectRoot: root, id: "new-module" }), /MODULE_TITLE.*string literal/);
-  assert.deepEqual(await fs.readFile(path.join(root, "src/module.json")), original);
-});
-
-test("a copied template builds and serves matching translations after editing only its three identity files", async (t) => {
-  const root = await fixture(t);
+  const authored = Buffer.from('{ "copied-module": { "title": "Module settings", "literal": "old-module" } }\n');
+  await write(path.join(root, "src/lang/en.json"), authored);
   const preserved = [
     "src/lang/en.json",
     "src/styles/module.scss",
@@ -378,8 +264,9 @@ test("a copied template builds and serves matching translations after editing on
   await runBuild({ projectRoot: root });
   const output = getModuleDirectory("dist", root);
   const builtLanguage = await fs.readFile(path.join(output, "lang/en.json"));
+  assert.deepEqual(builtLanguage, authored);
   assert.deepEqual(JSON.parse(builtLanguage.toString("utf8")), {
-    "copied-module": { title: "Module settings", literal: "old-module __MODULE_ID__" },
+    "copied-module": { title: "Module settings", literal: "old-module" },
   });
   const stylesheet = await fs.readFile(path.join(output, "styles/module.css"), "utf8");
   assert.match(stylesheet, /\.copied-module\s*\{/u);
@@ -435,10 +322,13 @@ test("identity mismatches stop a build before cleaning an existing managed outpu
   assert.equal(await fs.readFile(sentinel, "utf8"), "Keep the working build.\n");
 });
 
-test("a watcher configured for the old identity refuses to emit after the project is renamed", async (t) => {
+test("a watcher refuses to emit after the module ID changes", async (t) => {
   const root = await fixture(t);
   const plugin = createResourcesPlugin({ projectRoot: root, watchMode: true });
-  await renameModule({ projectRoot: root, id: "new-module" });
+  for (const relative of ["src/module.json", "package.json", "src/scripts/constants.js", "src/lang/en.json"]) {
+    const file = path.join(root, relative);
+    await write(file, (await fs.readFile(file, "utf8")).replaceAll("old-module", "new-module"));
+  }
   await assert.rejects(plugin.buildStart(), /module id changed.*Stop the watcher/u);
   assert.equal(await exists(path.join(root, "dist/new-module")), false);
 });
