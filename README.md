@@ -12,8 +12,6 @@
 
 ![GitHub all releases](https://img.shields.io/github/downloads/p4535992/foundryvtt-chat-portrait/total?style=for-the-badge)
 
-[![Translation status](https://weblate.foundryvtt-hub.com/widgets/chat-portrait/-/287x66-black.png)](https://weblate.foundryvtt-hub.com/engage/chat-portrait/)
-
 ### If you want to buy me a coffee [![alt-text](https://img.shields.io/badge/-Patreon-%23ff424d?style=for-the-badge)](https://www.patreon.com/p4535992)
 
 ## Summary
