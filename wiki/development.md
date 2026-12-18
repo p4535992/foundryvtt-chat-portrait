@@ -4,7 +4,7 @@
 
 Chat Portrait uses [Foundry VTT Module Template at fccac9c](https://github.com/p4535992/foundryvtt-module-template/tree/fccac9c79d5cc3ba3a327fb2afb4a1d79937a8ba).
 
-Use Node 24 (see `.nvmrc`) and run `npm ci` to install dependencies and enable Prettier on staged files before each local commit. Run `npm run check` for lint, formatting, generated declarations, documentation, tests, production build and distribution verification. The installable output is `dist/chat-portrait/`. For a local world, copy `foundryconfig.example.json` to `foundryconfig.json`, configure your Foundry Data path, run `npm run dev`, then `npm run link`. Use `npm run watch` while editing.
+Use Node.js from `.nvmrc` and the npm version in the `packageManager` field of `package.json`. Run `npm ci` to install dependencies and enable Prettier on staged files before each local commit. Run `npm run check` for lint, formatting, generated declarations, documentation, tests, production build and distribution verification. The installable output is `dist/chat-portrait/`. For a local world, copy `foundryconfig.example.json` to `foundryconfig.json`, configure your Foundry Data path, run `npm run dev`, then `npm run link`. Use `npm run watch` while editing.
 
 Chat Portrait's settings methods retain their original names. The client diagnostic setting uses the key `clientDebug`, and the module settings page offers a **Report an issue** entry that opens the issue tracker declared by `module.json`. Macros can access the module through `game.modules.get("chat-portrait").api`, await `api.whenReady` and use the native query service through `api.socket`.
 
