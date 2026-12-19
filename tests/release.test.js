@@ -58,15 +58,16 @@ function fixture(t, version = TAG) {
     "lang/en.json": JSON.stringify({ EXAMPLE: { Title: "Example" } }) + "\n",
     "templates/example.hbs": "<p>{{title}}</p>\n",
     "assets/example.svg": '<svg xmlns="http://www.w3.org/2000/svg"/>\n',
-    "README.md": "# Example Module\n",
-    "CHANGELOG.md": `# Changelog\n\n## [Unreleased]\n\n## [${version}] - 2026-11-19\n\n### Added\n\n- Add the example module.\n\n## [1.2.2] - 2026-10-01\n\n### Fixed\n\n- Repair a previous version.\n`,
-    LICENSE: "MIT License\n",
   };
   for (const [filename, content] of Object.entries(files)) {
     const absolute = path.join(moduleDirectory, filename);
     fs.mkdirSync(path.dirname(absolute), { recursive: true });
     fs.writeFileSync(absolute, content);
   }
+  fs.writeFileSync(
+    path.join(root, "CHANGELOG.md"),
+    `# Changelog\n\n## [Unreleased]\n\n## [${version}] - 2026-11-19\n\n### Added\n\n- Add the example module.\n\n## [1.2.2] - 2026-10-01\n\n### Fixed\n\n- Repair a previous version.\n`,
+  );
   fs.mkdirSync(path.join(root, "src"));
   fs.writeFileSync(path.join(root, "src", "module.json"), JSON.stringify(manifest));
   fs.writeFileSync(path.join(root, "package.json"), JSON.stringify({ name: manifest.id, version }));
@@ -158,12 +159,19 @@ test("packaging emits an id directory, exact-release URLs, identical manifests, 
   assert.equal(result.manifest.download, "https://github.com/" + REPOSITORY + "/releases/download/1.2.3/module.zip");
   assert.ok([...entries.keys()].every((name) => name.startsWith("example-module/")));
   assert.ok(entries.get("example-module/module.json").equals(external));
-  assert.ok([...entries.keys()].every((name) => !name.startsWith("example-module/wiki/")));
+  assert.deepEqual([...entries.keys()].sort(), [
+    "example-module/assets/example.svg",
+    "example-module/lang/en.json",
+    "example-module/module.js",
+    "example-module/module.json",
+    "example-module/styles/module.css",
+    "example-module/templates/example.hbs",
+  ]);
   assert.equal(entries.has("module.json"), false);
   assert.equal(entries.has("example-module/package.json"), false);
   assert.ok(fs.readFileSync(path.join(input.moduleDirectory, "module.json")).equals(original));
   assert.equal(result.manifest.compatibility.verified, undefined);
-  assert.equal(verifyPackage({ ...result, tag: TAG, repository: REPOSITORY }).fileCount, 9);
+  assert.equal(verifyPackage({ ...result, tag: TAG, repository: REPOSITORY }).fileCount, 6);
   assert.match(
     fs.readFileSync(path.join(input.artifactDirectory, "changelog-section.md"), "utf8"),
     /Add the example module/u,
@@ -179,7 +187,7 @@ test("packaging emits an id directory, exact-release URLs, identical manifests, 
 test("prerelease packaging verifies pinned manifests and rejects a stable-feed substitution", (t) => {
   const input = fixture(t, "1.2.3-rc.1");
   fs.writeFileSync(
-    path.join(input.moduleDirectory, "CHANGELOG.md"),
+    path.join(input.projectRoot, "CHANGELOG.md"),
     "# Changelog\n\n## [1.2.3-rc.1] - 2026-11-19\n\n### Added\n\n- Add the release candidate.\n",
   );
   const result = packageExistingDirectory(input);
@@ -187,7 +195,7 @@ test("prerelease packaging verifies pinned manifests and rejects a stable-feed s
   assert.equal(result.manifest.version, "1.2.3-rc.1");
   assert.equal(result.manifest.manifest, urls.attachedManifest);
   assert.equal(result.manifest.download, urls.download);
-  assert.equal(verifyPackage({ ...result, tag: input.tag, repository: input.repository }).fileCount, 9);
+  assert.equal(verifyPackage({ ...result, tag: input.tag, repository: input.repository }).fileCount, 6);
 
   const archive = decodeZip(fs.readFileSync(result.zipPath));
   const bytes = Buffer.from(JSON.stringify({ ...result.manifest, manifest: urls.stableManifest }));
@@ -215,7 +223,7 @@ test("packaging stamps the manual version only in release artifacts", async (t) 
       ];
       const originals = preservedFiles.map((filename) => fs.readFileSync(filename));
       fs.writeFileSync(
-        path.join(input.moduleDirectory, "CHANGELOG.md"),
+        path.join(input.projectRoot, "CHANGELOG.md"),
         `# Changelog\n\n## [${version}] - 2026-11-19\n\n### Changed\n\n- Package the manually selected version.\n`,
       );
       const result = packageExistingDirectory(input);
@@ -271,6 +279,14 @@ test("development files and source maps cannot leak into release archives", (t) 
   const files = collectModuleFiles(input.moduleDirectory);
   for (const name of [
     "src/feature.js",
+    "tests/fixture.json",
+    "assets/tests/fixture.json",
+    "packs-src/demo/entry.json",
+    "CHANGELOG.md",
+    "README.md",
+    "LICENSE",
+    "THIRD_PARTY_NOTICES.md",
+    "wiki/images/preview.gif",
     "node_modules/dependency/index.js",
     "wiki/runtime.md",
     "module.js.map",
@@ -448,7 +464,7 @@ test("changelog validation rejects missing, empty, duplicate, undated, and inval
 test("a release cannot package Unreleased notes as its version changelog", (t) => {
   const input = fixture(t);
   fs.writeFileSync(
-    path.join(input.moduleDirectory, "CHANGELOG.md"),
+    path.join(input.projectRoot, "CHANGELOG.md"),
     "# Changelog\n\n## [Unreleased]\n\n### Added\n\n- Future work.\n",
   );
   assert.throws(() => packageExistingDirectory(input), /Unreleased does not substitute/u);

@@ -88,6 +88,8 @@ async function fixture(t) {
     }),
   );
   await write(path.join(root, "README.md"), "# Old Module\nOld description\nhttps://github.com/example/old-module\n");
+  await write(path.join(root, "tests/sample.js"), "export {};");
+  await write(path.join(root, "src/assets/tests/fixture.txt"), "fixture");
   await write(path.join(root, "wiki/runtime.md"), "# Old Module runtime\n\nUse old-module.\n");
   await write(path.join(root, "build/example-helper.js"), 'export const moduleId = "old-module";\n');
   await write(
@@ -158,11 +160,10 @@ test("resource mirroring preserves Vite-generated assets in their separate names
   await plugin.writeBundle();
   assert.equal(await fs.readFile(generated, "utf8"), "<svg></svg>");
   assert.equal(await exists(path.join(root, "dist/old-module/assets/image.png")), true);
-  assert.equal(
-    await fs.readFile(path.join(root, "dist/old-module/CHANGELOG.md"), "utf8"),
-    await fs.readFile(path.join(root, "CHANGELOG.md"), "utf8"),
-  );
-  assert.equal(await exists(path.join(root, "dist/old-module/wiki")), false);
+  const excluded = ["wiki", "tests", "assets/tests", "README.md", "CHANGELOG.md", "LICENSE", "THIRD_PARTY_NOTICES.md"];
+  for (const name of excluded) {
+    assert.equal(await exists(path.join(root, "dist/old-module", name)), false, name);
+  }
   assert.equal(await exists(path.join(root, "dist/old-module/docs")), false);
   assert.equal(await exists(path.join(root, "dist/old-module/build")), false);
 });

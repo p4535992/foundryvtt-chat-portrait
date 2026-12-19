@@ -40,19 +40,26 @@ function artifactFixture(t, version = VERSION) {
     "module.js": "export const fixture = true;\n",
     "styles/module.css": ".publication-fixture { display: block; }\n",
     "lang/en.json": "{}\n",
-    "README.md": "# Publication Fixture\n",
-    "CHANGELOG.md": `# Changelog\n\n## [${version}] - 2026-11-19\n\n### Added\n\n- Add the publication fixture.\n`,
-    LICENSE: "MIT License\n",
   };
   for (const [filename, content] of Object.entries(files)) {
     const absolute = path.join(moduleDirectory, filename);
     fs.mkdirSync(path.dirname(absolute), { recursive: true });
     fs.writeFileSync(absolute, content);
   }
+  fs.writeFileSync(
+    path.join(root, "CHANGELOG.md"),
+    `# Changelog\n\n## [${version}] - 2026-11-19\n\n### Added\n\n- Add the publication fixture.\n`,
+  );
   fs.mkdirSync(path.join(root, "src"));
   fs.writeFileSync(path.join(root, "src", "module.json"), JSON.stringify(manifest));
   fs.writeFileSync(path.join(root, "package.json"), JSON.stringify({ name: manifest.id, version }));
-  packageExistingDirectory({ moduleDirectory, artifactDirectory, tag: version, repository: REPOSITORY });
+  packageExistingDirectory({
+    moduleDirectory,
+    artifactDirectory,
+    tag: version,
+    repository: REPOSITORY,
+    projectRoot: root,
+  });
   return { version, channel: "stable", commit: COMMIT, repository: REPOSITORY, artifactDirectory, projectRoot: root };
 }
 
