@@ -212,6 +212,20 @@ test("release preparation requires an explicit tag", () => {
   assert.throws(() => prepareRelease({ repository: REPOSITORY }), /release tag is required/iu);
 });
 
+for (const prepare of [prepareRelease, packageExistingDirectory]) {
+  test(prepare.name + " preserves the previous release when the requested version has no changelog entry", (t) => {
+    const input = fixture(t);
+    packageExistingDirectory(input);
+    const names = ["module.json", "module.zip", "install-section.md", "changelog-section.md"];
+    const previous = names.map((name) => fs.readFileSync(path.join(input.artifactDirectory, name)));
+
+    assert.throws(() => prepare({ ...input, tag: "99.98.97" }), /exactly one section/u);
+    for (const [index, name] of names.entries()) {
+      assert.deepEqual(fs.readFileSync(path.join(input.artifactDirectory, name)), previous[index], name);
+    }
+  });
+}
+
 test("packaging stamps the manual version only in release artifacts", async (t) => {
   for (const version of ["1.3.0", "1.3.0-rc.2"]) {
     await t.test(version, (t) => {
